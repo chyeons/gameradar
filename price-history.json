@@ -1,0 +1,1817 @@
+{
+  "starts_from": "2027-01-01",
+  "updated_at": "2026-12-31T19:00:23+09:00",
+  "note": "2027-01-01(Asia/Seoul) 자정부터 자체 수집한 가격만 기록합니다. 과거 이력은 채우지 않습니다.",
+  "games": {
+    "cat-factorio": [
+      {
+        "date": "2026-12-31",
+        "price": 40000,
+        "discount": 0,
+        "original_price": 40000,
+        "name": "Factorio (팩토리오)",
+        "store": "steam"
+      }
+    ],
+    "deal-bg3": [
+      {
+        "date": "2026-12-31",
+        "price": 42900,
+        "discount": 35,
+        "original_price": 66000,
+        "name": "Baldur's Gate 3 (발더스 게이트 3)",
+        "store": "steam"
+      }
+    ],
+    "deal-cyberpunk-2077": [
+      {
+        "date": "2026-12-31",
+        "price": 19800,
+        "discount": 70,
+        "original_price": 66000,
+        "name": "Cyberpunk 2077",
+        "store": "steam"
+      }
+    ],
+    "deal-elden-ring": [
+      {
+        "date": "2026-12-31",
+        "price": 42120,
+        "discount": 35,
+        "original_price": 64800,
+        "name": "ELDEN RING (엘든 링)",
+        "store": "steam"
+      }
+    ],
+    "deal-gtav": [
+      {
+        "date": "2026-12-31",
+        "price": 18390,
+        "discount": 50,
+        "original_price": 36790,
+        "name": "Grand Theft Auto V 인핸스드",
+        "store": "steam"
+      }
+    ],
+    "deal-palworld": [
+      {
+        "date": "2026-12-31",
+        "price": 22400,
+        "discount": 30,
+        "original_price": 32000,
+        "name": "Palworld / 팰월드",
+        "store": "steam"
+      }
+    ],
+    "deal-rdr2": [
+      {
+        "date": "2026-12-31",
+        "price": 18250,
+        "discount": 75,
+        "original_price": 73000,
+        "name": "Red Dead Redemption 2",
+        "store": "steam"
+      }
+    ],
+    "deal-spiderman": [
+      {
+        "date": "2026-12-31",
+        "price": 25120,
+        "discount": 60,
+        "original_price": 62800,
+        "name": "Marvel’s Spider-Man Remastered",
+        "store": "steam"
+      }
+    ],
+    "deal-sts2": [
+      {
+        "date": "2026-12-31",
+        "price": 21600,
+        "discount": 20,
+        "original_price": 27000,
+        "name": "Slay the Spire 2",
+        "store": "steam"
+      }
+    ],
+    "epic-0caab3799ece4499ab48b80b1cb2776a": [
+      {
+        "date": "2026-12-31",
+        "price": 750,
+        "discount": 25,
+        "original_price": 1000,
+        "name": "The Long Night",
+        "store": "epic"
+      }
+    ],
+    "epic-0cd38258528742218e02abb6c739f64f": [
+      {
+        "date": "2026-12-31",
+        "price": 7650,
+        "discount": 25,
+        "original_price": 10200,
+        "name": "Hamburger Hill",
+        "store": "epic"
+      }
+    ],
+    "epic-135da2ce01d7400c9cb870c20a68b599": [
+      {
+        "date": "2026-12-31",
+        "price": 5040,
+        "discount": 30,
+        "original_price": 7200,
+        "name": "편의점 서바이버즈",
+        "store": "epic"
+      }
+    ],
+    "epic-19ac992919f84bbe9012c7745b692300": [
+      {
+        "date": "2026-12-31",
+        "price": 7140,
+        "discount": 30,
+        "original_price": 10200,
+        "name": "Pass the Boss!",
+        "store": "epic"
+      }
+    ],
+    "epic-1b01105be9534a56ae69588a56c392e8": [
+      {
+        "date": "2026-12-31",
+        "price": 12240,
+        "discount": 20,
+        "original_price": 15300,
+        "name": "Lumi: 안개 속 고양이",
+        "store": "epic"
+      }
+    ],
+    "epic-1e83a13820594c7da0a3840020e2f274": [
+      {
+        "date": "2026-12-31",
+        "price": 3060,
+        "discount": 40,
+        "original_price": 5100,
+        "name": "Monster Truck Online",
+        "store": "epic"
+      }
+    ],
+    "epic-21fe2e10588948518a80e464abe2bfca": [
+      {
+        "date": "2026-12-31",
+        "price": 12240,
+        "discount": 20,
+        "original_price": 15300,
+        "name": "Angelo and Deemon 2: Too Hell of a Quest",
+        "store": "epic"
+      }
+    ],
+    "epic-2ac2af1b7b8346a8acff02ced71823e7": [
+      {
+        "date": "2026-12-31",
+        "price": 2460,
+        "discount": 40,
+        "original_price": 4100,
+        "name": "Little Leaf Cleaner: Autumn Town",
+        "store": "epic"
+      }
+    ],
+    "epic-4871e4c14281449a8684ea3dc6b2ca86": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 20,
+        "original_price": 5100,
+        "name": "카드덱 마피아: 사립 버즈로 학원",
+        "store": "epic"
+      }
+    ],
+    "epic-4dab0fe04d754f41a5019c90cdb24e87": [
+      {
+        "date": "2026-12-31",
+        "price": 2700,
+        "discount": 40,
+        "original_price": 4500,
+        "name": "Rainbow Town: Repaint",
+        "store": "epic"
+      }
+    ],
+    "epic-55b6a94e8a3c497ba76157fb66c2df21": [
+      {
+        "date": "2026-12-31",
+        "price": 10250,
+        "discount": 33,
+        "original_price": 15300,
+        "name": "Vice: Magic City Mayhem",
+        "store": "epic"
+      }
+    ],
+    "epic-84c12f0e3d4d4d389bcedcb9289867ba": [
+      {
+        "date": "2026-12-31",
+        "price": 8160,
+        "discount": 20,
+        "original_price": 10200,
+        "name": "Hard Burn: The Line",
+        "store": "epic"
+      }
+    ],
+    "epic-87085ffb434c46afa60463396b1a4794": [
+      {
+        "date": "2026-12-31",
+        "price": 22400,
+        "discount": 30,
+        "original_price": 32000,
+        "name": "Palworld / 팰월드",
+        "store": "epic"
+      }
+    ],
+    "epic-9e7b92eab41d4c5a82131f6e8069cdb4": [
+      {
+        "date": "2026-12-31",
+        "price": 18400,
+        "discount": 20,
+        "original_price": 23000,
+        "name": "엠버 앤 블레이드",
+        "store": "epic"
+      }
+    ],
+    "epic-a009b720c8254ac1aaa0bcb4f2369405": [
+      {
+        "date": "2026-12-31",
+        "price": 9220,
+        "discount": 25,
+        "original_price": 12300,
+        "name": "Saraab: Beyond the Veil",
+        "store": "epic"
+      }
+    ],
+    "epic-a4117853e3e34cef97f25ec376ef7cd6": [
+      {
+        "date": "2026-12-31",
+        "price": 10090,
+        "discount": 34,
+        "original_price": 15300,
+        "name": "Pumpkin & Almond: Adventures in the Cat Kingdom",
+        "store": "epic"
+      }
+    ],
+    "epic-a7ab089475d041a7bc7dd2dde0972d0f": [
+      {
+        "date": "2026-12-31",
+        "price": 8250,
+        "discount": 25,
+        "original_price": 11000,
+        "name": "스피릿월드: 차사전",
+        "store": "epic"
+      }
+    ],
+    "epic-another-crabs-treasure": [
+      {
+        "date": "2026-12-31",
+        "price": 0,
+        "discount": 100,
+        "original_price": 32000,
+        "name": "Another Crab's Treasure",
+        "store": "epic"
+      }
+    ],
+    "epic-c2e52129e9b342619524ab20c962a4a2": [
+      {
+        "date": "2026-12-31",
+        "price": 4590,
+        "discount": 10,
+        "original_price": 5100,
+        "name": "Falling in love with stockings 8",
+        "store": "epic"
+      }
+    ],
+    "epic-f6032b3d80a245469f83071a2ee98aa1": [
+      {
+        "date": "2026-12-31",
+        "price": 4590,
+        "discount": 10,
+        "original_price": 5100,
+        "name": "Splat Cube",
+        "store": "epic"
+      }
+    ],
+    "epic-two-skateboards": [
+      {
+        "date": "2026-12-31",
+        "price": 0,
+        "discount": 100,
+        "original_price": 2000,
+        "name": "Two Skateboards Driving Simulator",
+        "store": "epic"
+      }
+    ],
+    "nintendo-70010000073326": [
+      {
+        "date": "2026-12-31",
+        "price": 12880,
+        "discount": 20,
+        "original_price": 16100,
+        "name": "Everholm",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000087789": [
+      {
+        "date": "2026-12-31",
+        "price": 5230,
+        "discount": 50,
+        "original_price": 10460,
+        "name": "튜브대작전 (Ready, Set, Plumb!)",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000105545": [
+      {
+        "date": "2026-12-31",
+        "price": 12870,
+        "discount": 34,
+        "original_price": 19500,
+        "name": "Dome Keeper",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000114510": [
+      {
+        "date": "2026-12-31",
+        "price": 8690,
+        "discount": 70,
+        "original_price": 28990,
+        "name": "3D MiniGolf - Makeover-Edition",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000118342": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 96,
+        "original_price": 25270,
+        "name": "Football Legends 2026",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000122182": [
+      {
+        "date": "2026-12-31",
+        "price": 9450,
+        "discount": 10,
+        "original_price": 10500,
+        "name": "You're Nuts! — 나사 빠진 녀석들",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000122585": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 96,
+        "original_price": 26990,
+        "name": "Hentai Protocol: Final Exam",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000123049": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 96,
+        "original_price": 26990,
+        "name": "Hentai Panty: Nothing Hidden",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000127887": [
+      {
+        "date": "2026-12-31",
+        "price": 10750,
+        "discount": 50,
+        "original_price": 21500,
+        "name": "The Alighieri Circle: Dante's Bloodline",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000128087": [
+      {
+        "date": "2026-12-31",
+        "price": 15200,
+        "discount": 20,
+        "original_price": 19000,
+        "name": "Dancin' Divas",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000128194": [
+      {
+        "date": "2026-12-31",
+        "price": 9950,
+        "discount": 15,
+        "original_price": 11710,
+        "name": "Mukuro no Rasen",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000128881": [
+      {
+        "date": "2026-12-31",
+        "price": 10800,
+        "discount": 20,
+        "original_price": 13500,
+        "name": "THE FIRST ZOMBIE",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000129384": [
+      {
+        "date": "2026-12-31",
+        "price": 3490,
+        "discount": 11,
+        "original_price": 3900,
+        "name": "병실 미스터리 : 하얀 방에 숨겨진 진실",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000129557": [
+      {
+        "date": "2026-12-31",
+        "price": 9450,
+        "discount": 30,
+        "original_price": 13500,
+        "name": "BatteryNote",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000132168": [
+      {
+        "date": "2026-12-31",
+        "price": 27200,
+        "discount": 20,
+        "original_price": 34000,
+        "name": "The Precinct",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000132904": [
+      {
+        "date": "2026-12-31",
+        "price": 13190,
+        "discount": 23,
+        "original_price": 17140,
+        "name": "Mamokko",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000135332": [
+      {
+        "date": "2026-12-31",
+        "price": 4590,
+        "discount": 10,
+        "original_price": 5100,
+        "name": "Fantasy of Eden",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000135837": [
+      {
+        "date": "2026-12-31",
+        "price": 3810,
+        "discount": 30,
+        "original_price": 5450,
+        "name": "SWORD FLINGER",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000137584": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "섹시 크리스마스: 산타 보이즈",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000137620": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "궁중 비밀 로맨스: 소년들 사이의 왕관",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000137915": [
+      {
+        "date": "2026-12-31",
+        "price": 6590,
+        "discount": 40,
+        "original_price": 10990,
+        "name": "Minigolf Brake! (미니골프 브레이크!)",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000137963": [
+      {
+        "date": "2026-12-31",
+        "price": 21600,
+        "discount": 20,
+        "original_price": 27000,
+        "name": "STARDUST: Wish of Witch (스타더스트: 별과 마녀)",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000138106": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 98,
+        "original_price": 50000,
+        "name": "Magic Canvas: Coloring Book",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000138118": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 96,
+        "original_price": 25000,
+        "name": "Kids Corner: Jigsaw Puzzle",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000138124": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 50,
+        "original_price": 2000,
+        "name": "Flappy Dino",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000138148": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 50,
+        "original_price": 2000,
+        "name": "Pixel Snake Classic",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000139119": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 98,
+        "original_price": 50000,
+        "name": "Pet Groomer: Puppy Spa",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000139467": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "심령사진 분석실 〜 당신에게는 보이나요? 〜",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000139497": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "성냥개비 IQ 퀴즈 〜번뜩이는 두뇌 퍼즐〜",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000139532": [
+      {
+        "date": "2026-12-31",
+        "price": 3800,
+        "discount": 16,
+        "original_price": 4500,
+        "name": "Rever4 OCHIRO",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000140135": [
+      {
+        "date": "2026-12-31",
+        "price": 3490,
+        "discount": 11,
+        "original_price": 3900,
+        "name": "숏폼 뇌 깨우기 사칙연산 재활 테스트",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000140252": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "둘이 먹다 하나 죽어도!? 독살 추리 게임",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000140647": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "미녀와 함께 피트니스 퍼즐",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000140892": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "사우나 파티 걸즈: 뜨거운 유혹",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000140898": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "사우나 파티 가이즈: 뜨거운 유혹",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141045": [
+      {
+        "date": "2026-12-31",
+        "price": 5000,
+        "discount": 29,
+        "original_price": 7000,
+        "name": "Party Party Time Super",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141052": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "WTF 윈터 게임즈: 애니 스키 소녀들 대폭주",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141069": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "WTF 윈터 게임즈: 애니 스키 훈남들 대폭주",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141115": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "라바콘으로 환생: 사랑의 로드 보이즈",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141244": [
+      {
+        "date": "2026-12-31",
+        "price": 7200,
+        "discount": 40,
+        "original_price": 12000,
+        "name": "RPG-ish ADV A HERO's WAY",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141250": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "어느 게 진짜? 보석 찾기",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141267": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "드래곤과 결혼했다: 애니 미소녀와 데이트",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141273": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "드래곤과 결혼했다: 애니 미소년과 데이트",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141314": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "눈사람 여자친구: 키스하면 녹아버려",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141320": [
+      {
+        "date": "2026-12-31",
+        "price": 13990,
+        "discount": 60,
+        "original_price": 34990,
+        "name": "눈사람 남자친구: 키스하면 녹아버려",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141718": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "즐거운 악수회 당신은 누구의 손을 잡을까?",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000141989": [
+      {
+        "date": "2026-12-31",
+        "price": 14750,
+        "discount": 50,
+        "original_price": 29500,
+        "name": "Lumi: 안개 속의 고양이",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000142339": [
+      {
+        "date": "2026-12-31",
+        "price": 15840,
+        "discount": 20,
+        "original_price": 19800,
+        "name": "캣걸 판타지: 밤하늘의 서약",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000142404": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 93,
+        "original_price": 13490,
+        "name": "Dark Fantasy Girls 2",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000142410": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 93,
+        "original_price": 13490,
+        "name": "Dark Fantasy Girls 3",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000142416": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 93,
+        "original_price": 13490,
+        "name": "Dark Fantasy Girls 4",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000142556": [
+      {
+        "date": "2026-12-31",
+        "price": 2990,
+        "discount": 85,
+        "original_price": 20430,
+        "name": "My Painted Room",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000142665": [
+      {
+        "date": "2026-12-31",
+        "price": 3600,
+        "discount": 10,
+        "original_price": 4000,
+        "name": "돌려라 루팡!",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000143083": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 96,
+        "original_price": 26990,
+        "name": "Hentai Demon Girls",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000143586": [
+      {
+        "date": "2026-12-31",
+        "price": 1000,
+        "discount": 96,
+        "original_price": 26990,
+        "name": "Hentai Santa Girls",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000143610": [
+      {
+        "date": "2026-12-31",
+        "price": 4650,
+        "discount": 38,
+        "original_price": 7500,
+        "name": "Colorail",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000143627": [
+      {
+        "date": "2026-12-31",
+        "price": 1800,
+        "discount": 20,
+        "original_price": 2250,
+        "name": "Canyon Gliding",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000143944": [
+      {
+        "date": "2026-12-31",
+        "price": 20620,
+        "discount": 50,
+        "original_price": 41250,
+        "name": "마계전기 디스가이아7 Nintendo Switch 2 Edition",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000144098": [
+      {
+        "date": "2026-12-31",
+        "price": 2900,
+        "discount": 26,
+        "original_price": 3900,
+        "name": "허둥지둥 여친 바라보게 되는 포토 퍼즐",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000145425": [
+      {
+        "date": "2026-12-31",
+        "price": 5000,
+        "discount": 29,
+        "original_price": 7000,
+        "name": "Make it! Steak",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000146122": [
+      {
+        "date": "2026-12-31",
+        "price": 16570,
+        "discount": 30,
+        "original_price": 23680,
+        "name": "Alter Age - Nintendo Switch 2 Edition",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000146901": [
+      {
+        "date": "2026-12-31",
+        "price": 12400,
+        "discount": 20,
+        "original_price": 15500,
+        "name": "Space Defender: Frontier Squadron",
+        "store": "nintendo"
+      }
+    ],
+    "nintendo-70010000147000": [
+      {
+        "date": "2026-12-31",
+        "price": 6560,
+        "discount": 20,
+        "original_price": 8200,
+        "name": "IROMIZU",
+        "store": "nintendo"
+      }
+    ],
+    "ps-EP0001-CUSA02376_00-AC4ACUNACSYNEMEA": [
+      {
+        "date": "2026-12-31",
+        "price": 26500,
+        "discount": 75,
+        "original_price": 106000,
+        "name": "어쌔신 크리드 트리플 팩 (중국어(간체자), 한국어, 영어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0001-CUSA26430_00-TPGAME0000000000": [
+      {
+        "date": "2026-12-31",
+        "price": 11000,
+        "discount": 50,
+        "original_price": 22000,
+        "name": "Trivial Pursuit Live! 2 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0114-CUSA05179_00-KFGAME0000000001": [
+      {
+        "date": "2026-12-31",
+        "price": 3480,
+        "discount": 90,
+        "original_price": 34800,
+        "name": "Killing Floor 2 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0114-CUSA14538_00-MANEATER00000001": [
+      {
+        "date": "2026-12-31",
+        "price": 6720,
+        "discount": 85,
+        "original_price": 44800,
+        "name": "Maneater PS4 & PS5 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0114-PPSA01862_00-7326010877550040": [
+      {
+        "date": "2026-12-31",
+        "price": 2520,
+        "discount": 85,
+        "original_price": 16800,
+        "name": "Maneater: Truth Quest (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0114-PPSA01862_00-MANEATER00000001": [
+      {
+        "date": "2026-12-31",
+        "price": 6720,
+        "discount": 85,
+        "original_price": 44800,
+        "name": "Maneater PS4 & PS5 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0546-CUSA33974_00-JOSHJOURNEYPS4EU": [
+      {
+        "date": "2026-12-31",
+        "price": 5940,
+        "discount": 45,
+        "original_price": 10800,
+        "name": "Josh Journey: Darkness Totems (중국어(간체자), 한국어, 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP0546-CUSA34501_00-HOST714GAMEPS4EU": [
+      {
+        "date": "2026-12-31",
+        "price": 4760,
+        "discount": 30,
+        "original_price": 6800,
+        "name": "Host 714 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP1549-CUSA25956_00-CLABS0RCM2020102": [
+      {
+        "date": "2026-12-31",
+        "price": 1980,
+        "discount": 90,
+        "original_price": 19800,
+        "name": "Radio Commander (중국어(간체자), 영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP1549-CUSA26060_00-CLABS0CDC2020110": [
+      {
+        "date": "2026-12-31",
+        "price": 1020,
+        "discount": 85,
+        "original_price": 6800,
+        "name": "Car Demolition Clicker (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP1549-CUSA27471_00-CLABS0ORC2021020": [
+      {
+        "date": "2026-12-31",
+        "price": 1980,
+        "discount": 90,
+        "original_price": 19800,
+        "name": "Orbital Racer (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP1549-CUSA29889_00-CLABS0MMS2021071": [
+      {
+        "date": "2026-12-31",
+        "price": 1280,
+        "discount": 90,
+        "original_price": 12800,
+        "name": "Mech Mechanic Simulator (중국어(간체자), 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP1629-PPSA04302_00-COASTFLIGHTSIMEU": [
+      {
+        "date": "2026-12-31",
+        "price": 20880,
+        "discount": 40,
+        "original_price": 34800,
+        "name": "Coastline Flight Simulator (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP1877-CUSA20023_00-GAM062020SPF0001": [
+      {
+        "date": "2026-12-31",
+        "price": 8700,
+        "discount": 75,
+        "original_price": 34800,
+        "name": "스트리트 파워 풋볼 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP2377-PPSA01735_00-PLANETCOASTER000": [
+      {
+        "date": "2026-12-31",
+        "price": 10960,
+        "discount": 80,
+        "original_price": 54800,
+        "name": "플래닛 코스터: 콘솔 에디션 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP2609-CUSA13930_00-WWZDLCAM000000EU": [
+      {
+        "date": "2026-12-31",
+        "price": 5250,
+        "discount": 75,
+        "original_price": 21000,
+        "name": "월드 워 Z 애프터매스 업그레이드 (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP3585-CUSA28595_00-SUPPORTERCHARACT": [
+      {
+        "date": "2026-12-31",
+        "price": 3400,
+        "discount": 50,
+        "original_price": 6800,
+        "name": "Rubber Bandits: 서포터 팩 (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP3877-CUSA20030_00-NAUGHTBASEGAME00": [
+      {
+        "date": "2026-12-31",
+        "price": 2520,
+        "discount": 85,
+        "original_price": 16800,
+        "name": "Naught (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP3877-CUSA20588_00-FLYINGBASEGAME00": [
+      {
+        "date": "2026-12-31",
+        "price": 1620,
+        "discount": 85,
+        "original_price": 10800,
+        "name": "Flying Soldiers (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4001-PPSA01551_00-DIRTFIVEPS5EDITI": [
+      {
+        "date": "2026-12-31",
+        "price": 12960,
+        "discount": 80,
+        "original_price": 64800,
+        "name": "DIRT 5 PS4 & PS5 (중국어(간체자), 한국어, 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4008-PPSA06596_00-TETRA00000000000": [
+      {
+        "date": "2026-12-31",
+        "price": 8640,
+        "discount": 20,
+        "original_price": 10800,
+        "name": "Tetraminos (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4064-CUSA27393_00-KINGOFSEAS000000": [
+      {
+        "date": "2026-12-31",
+        "price": 5560,
+        "discount": 80,
+        "original_price": 27800,
+        "name": "King of Seas (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4064-PPSA01526_00-8116493512326943": [
+      {
+        "date": "2026-12-31",
+        "price": 5200,
+        "discount": 80,
+        "original_price": 26000,
+        "name": "Worms Rumble - Digital Deluxe Edition PS4 & PS5 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4139-PPSA09192_00-CITIESSKYLINESEU": [
+      {
+        "date": "2026-12-31",
+        "price": 12600,
+        "discount": 70,
+        "original_price": 42000,
+        "name": "시티즈: 스카이라인 - 리마스터 (중국어(간체자), 한국어, 영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4295-CUSA13390_00-FLASHBACKEUR0000": [
+      {
+        "date": "2026-12-31",
+        "price": 1160,
+        "discount": 80,
+        "original_price": 5800,
+        "name": "플래시백 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4295-CUSA15162_00-TOKI000000000EUR": [
+      {
+        "date": "2026-12-31",
+        "price": 2160,
+        "discount": 80,
+        "original_price": 10800,
+        "name": "토키 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4365-CUSA16260_00-PYRODOUBLEPACKEU": [
+      {
+        "date": "2026-12-31",
+        "price": 11920,
+        "discount": 60,
+        "original_price": 29800,
+        "name": "코만도스 2 & 프레토리언: HD 리마스터 더블팩 (중국어(간체자), 한국어, 영어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4385-CUSA30891_00-6983803568215690": [
+      {
+        "date": "2026-12-31",
+        "price": 6960,
+        "discount": 80,
+        "original_price": 34800,
+        "name": "Kao the Kangaroo (중국어(간체자), 한국어, 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4385-CUSA30891_00-KAOLVL0100000000": [
+      {
+        "date": "2026-12-31",
+        "price": 1450,
+        "discount": 75,
+        "original_price": 5800,
+        "name": "Kao the Kangaroo: Oh! Well DLC (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4385-PPSA05594_00-7584196509987040": [
+      {
+        "date": "2026-12-31",
+        "price": 6960,
+        "discount": 80,
+        "original_price": 34800,
+        "name": "Kao the Kangaroo (중국어(간체자), 한국어, 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4385-PPSA05594_00-KAOLVL0100000000": [
+      {
+        "date": "2026-12-31",
+        "price": 1450,
+        "discount": 75,
+        "original_price": 5800,
+        "name": "Kao the Kangaroo: Oh! Well DLC (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4389-CUSA11112_00-THQNORDEUDESP000": [
+      {
+        "date": "2026-12-31",
+        "price": 15680,
+        "discount": 65,
+        "original_price": 44800,
+        "name": "데스페라도스 III (중국어(간체자), 한국어, 영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4389-PPSA03803_00-ELEX2EU000000000": [
+      {
+        "date": "2026-12-31",
+        "price": 19440,
+        "discount": 70,
+        "original_price": 64800,
+        "name": "ELEX II PS4 & PS5 (중국어(간체자), 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA07966_00-REALFARMGOLDEU00": [
+      {
+        "date": "2026-12-31",
+        "price": 3876,
+        "discount": 83,
+        "original_price": 22800,
+        "name": "Real Farm - Gold Edition (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA14484_00-MONSTERCROWNEU00": [
+      {
+        "date": "2026-12-31",
+        "price": 2772,
+        "discount": 86,
+        "original_price": 19800,
+        "name": "Monster Crown (중국어(간체자), 한국어, 영어, 일본어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA17501_00-KAZEWILDMASKEU00": [
+      {
+        "date": "2026-12-31",
+        "price": 2772,
+        "discount": 86,
+        "original_price": 19800,
+        "name": "Kaze and the Wild Masks (중국어(간체자), 한국어, 태국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA32391_00-AIROHEARTEU00000": [
+      {
+        "date": "2026-12-31",
+        "price": 3420,
+        "discount": 85,
+        "original_price": 22800,
+        "name": "Airoheart (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA32503_00-SAINTKOTAREU0000": [
+      {
+        "date": "2026-12-31",
+        "price": 3420,
+        "discount": 85,
+        "original_price": 22800,
+        "name": "Saint Kotar (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA33485_00-BUNNYPARKEU00000": [
+      {
+        "date": "2026-12-31",
+        "price": 1920,
+        "discount": 85,
+        "original_price": 12800,
+        "name": "Bunny Park (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-CUSA33487_00-LEMONCAKEEU00000": [
+      {
+        "date": "2026-12-31",
+        "price": 5700,
+        "discount": 75,
+        "original_price": 22800,
+        "name": "Lemon Cake (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-PPSA03534_00-REALFARMNGEU0000": [
+      {
+        "date": "2026-12-31",
+        "price": 5676,
+        "discount": 78,
+        "original_price": 25800,
+        "name": "Real Farm - Premium Edition (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-PPSA06649_00-AIROHEART0000000": [
+      {
+        "date": "2026-12-31",
+        "price": 3420,
+        "discount": 85,
+        "original_price": 22800,
+        "name": "Airoheart (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-PPSA06716_00-SAINTKOTAREU0000": [
+      {
+        "date": "2026-12-31",
+        "price": 3420,
+        "discount": 85,
+        "original_price": 22800,
+        "name": "Saint Kotar (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-PPSA07478_00-BUNNYPARKPS5EU00": [
+      {
+        "date": "2026-12-31",
+        "price": 1920,
+        "discount": 85,
+        "original_price": 12800,
+        "name": "Bunny Park (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4541-PPSA07480_00-LEMONCAKEPS5EU00": [
+      {
+        "date": "2026-12-31",
+        "price": 5700,
+        "discount": 75,
+        "original_price": 22800,
+        "name": "Lemon Cake (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4591-CUSA33989_00-462265413HSPS4EU": [
+      {
+        "date": "2026-12-31",
+        "price": 5160,
+        "discount": 80,
+        "original_price": 25800,
+        "name": "Hazel Sky (중국어(간체자), 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4829-PPSA03749_00-KERBAL0EEPS50000": [
+      {
+        "date": "2026-12-31",
+        "price": 12450,
+        "discount": 75,
+        "original_price": 49800,
+        "name": "Kerbal 우주 프로그램 강화판 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-2230277827949920": [
+      {
+        "date": "2026-12-31",
+        "price": 2790,
+        "discount": 70,
+        "original_price": 9300,
+        "name": "Deep Rock Galactic - Dawn of the Dread Pack (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-3485020448523566": [
+      {
+        "date": "2026-12-31",
+        "price": 2790,
+        "discount": 70,
+        "original_price": 9300,
+        "name": "Deep Rock Galactic - Dark Future Pack (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-3842398008492980": [
+      {
+        "date": "2026-12-31",
+        "price": 2790,
+        "discount": 70,
+        "original_price": 9300,
+        "name": "Deep Rock Galactic - Roughneck Pack (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-9149901069708662": [
+      {
+        "date": "2026-12-31",
+        "price": 2790,
+        "discount": 70,
+        "original_price": 9300,
+        "name": "Deep Rock Galactic - MegaCorp Pack (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-DRGRIVALTECPS5EU": [
+      {
+        "date": "2026-12-31",
+        "price": 2790,
+        "discount": 70,
+        "original_price": 9300,
+        "name": "Deep Rock Galactic - Rival Tech (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-DRGSTARTERPPS5EU": [
+      {
+        "date": "2026-12-31",
+        "price": 3840,
+        "discount": 70,
+        "original_price": 12800,
+        "name": "Deep Rock Galactic - Starter Pack (추가 콘텐츠)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-ROBOTREBELLION00": [
+      {
+        "date": "2026-12-31",
+        "price": 2790,
+        "discount": 70,
+        "original_price": 9300,
+        "name": "Deep Rock Galactic - Robot Rebellion Pack (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP4837-PPSA02962_00-SUPPORTEREUROPS5": [
+      {
+        "date": "2026-12-31",
+        "price": 5940,
+        "discount": 70,
+        "original_price": 19800,
+        "name": "Deep Rock Galactic - Supporter Upgrade (한국어판)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP5872-CUSA16044_00-TAMARIND000001EU": [
+      {
+        "date": "2026-12-31",
+        "price": 9950,
+        "discount": 75,
+        "original_price": 39800,
+        "name": "Tamarin™: Deluxe Edition (중국어(간체자), 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP6853-PPSA05425_00-WWZGAME000000PS5": [
+      {
+        "date": "2026-12-31",
+        "price": 11250,
+        "discount": 75,
+        "original_price": 45000,
+        "name": "월드 워 Z: 애프터매스 PS5 (중국어(간체자), 한국어, 영어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP6853-PPSA05850_00-R2DELUXE00000000": [
+      {
+        "date": "2026-12-31",
+        "price": 11670,
+        "discount": 70,
+        "original_price": 38900,
+        "name": "레드아웃 2 - 디럭스 에디션 (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP6960-PPSA03260_00-1010499476640141": [
+      {
+        "date": "2026-12-31",
+        "price": 2580,
+        "discount": 90,
+        "original_price": 25800,
+        "name": "Eldest Souls (중국어(간체자), 한국어, 영어, 일본어, 중국어(번체자))",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA31867_00-2707693119189858": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "SPACETIME ODISSEY PS4 & PS5 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA31973_00-7369504557742386": [
+      {
+        "date": "2026-12-31",
+        "price": 7680,
+        "discount": 40,
+        "original_price": 12800,
+        "name": "Top Gun Air Combat PS4 & PS5 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA32139_00-0432753763688551": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "International Table Tennis PS4 & PS5 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA33470_00-5135857784014559": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Clay Skeet Shooting PS4 & PS5 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA33776_00-2091976118631433": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Breakin Bricks (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA33903_00-7665627901792307": [
+      {
+        "date": "2026-12-31",
+        "price": 1680,
+        "discount": 40,
+        "original_price": 2800,
+        "name": "Galagi Shooter PS4 & PS5 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA34593_00-4932614555456409": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Bocce (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA35665_00-7568329890190650": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "International Boxing (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA36501_00-5893827646639060": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Offroad Racing (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA36884_00-9916040728399532": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Bubble Bubble Ocean (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA37174_00-0303913024847259": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Urban Street Fighting (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA37452_00-3257587828038641": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "World Soccer Cup 2022 (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA37727_00-6263474854911910": [
+      {
+        "date": "2026-12-31",
+        "price": 7680,
+        "discount": 40,
+        "original_price": 12800,
+        "name": "Hunter Shooting Camp (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA37877_00-1503558463253451": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Free Throw Basketball (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA38305_00-4434531325641824": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Curling (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA39155_00-9395307670636406": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "Superpanda (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA40486_00-0466187692138731": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "WWII Tank Battle Arena (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA41164_00-0361277801754447": [
+      {
+        "date": "2026-12-31",
+        "price": 1680,
+        "discount": 40,
+        "original_price": 2800,
+        "name": "Offroad Moto Bike (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA41203_00-0187700422964711": [
+      {
+        "date": "2026-12-31",
+        "price": 1680,
+        "discount": 40,
+        "original_price": 2800,
+        "name": "Egg Runner (영어)",
+        "store": "playstation"
+      }
+    ],
+    "ps-EP7550-CUSA42558_00-0718859659710858": [
+      {
+        "date": "2026-12-31",
+        "price": 4080,
+        "discount": 40,
+        "original_price": 6800,
+        "name": "3D Table Soccer Foosball (영어)",
+        "store": "playstation"
+      }
+    ],
+    "steam-3321460": [
+      {
+        "date": "2026-12-31",
+        "price": 63840,
+        "discount": 20,
+        "original_price": 79800,
+        "name": "붉은사막 Enhanced",
+        "store": "steam"
+      }
+    ],
+    "steam-3932890": [
+      {
+        "date": "2026-12-31",
+        "price": 52120,
+        "discount": 25,
+        "original_price": 69500,
+        "name": "Escape from Tarkov",
+        "store": "steam"
+      }
+    ],
+    "steam-4435490": [
+      {
+        "date": "2026-12-31",
+        "price": 56000,
+        "discount": 30,
+        "original_price": 80000,
+        "name": "Call of Duty®: Modern Warfare® 4",
+        "store": "steam"
+      }
+    ],
+    "steam-4530370": [
+      {
+        "date": "2026-12-31",
+        "price": 55840,
+        "discount": 20,
+        "original_price": 69800,
+        "name": "Football Manager 27",
+        "store": "steam"
+      }
+    ],
+    "steam-5099290": [
+      {
+        "date": "2026-12-31",
+        "price": 2470,
+        "discount": 25,
+        "original_price": 3300,
+        "name": "Dub Night Live",
+        "store": "steam"
+      }
+    ],
+    "stove-4m33s": [
+      {
+        "date": "2026-12-31",
+        "price": 0,
+        "discount": 100,
+        "original_price": 5900,
+        "name": "우리들의 4분 33초",
+        "store": "stove"
+      }
+    ],
+    "stove-gigabash": [
+      {
+        "date": "2026-12-31",
+        "price": 0,
+        "discount": 100,
+        "original_price": 15000,
+        "name": "기가배시 (GigaBash)",
+        "store": "stove"
+      }
+    ],
+    "stove-infinite-road": [
+      {
+        "date": "2026-12-31",
+        "price": 0,
+        "discount": 100,
+        "original_price": 1100,
+        "name": "무한의 도로",
+        "store": "stove"
+      }
+    ],
+    "stove-tasty-love": [
+      {
+        "date": "2026-12-31",
+        "price": 0,
+        "discount": 100,
+        "original_price": 16000,
+        "name": "맛있는 사랑",
+        "store": "stove"
+      }
+    ]
+  }
+}

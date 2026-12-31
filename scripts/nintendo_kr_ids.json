@@ -1,0 +1,259 @@
+{
+ "updated_at": "2026-12-31",
+ "source": "store.nintendo.co.kr/digital/sale 1~3페이지(nsuid) + api.ec.nintendo.com/v1/price(country=KR)",
+ "items": [
+  {
+   "id": "70010000129557",
+   "name": "BatteryNote"
+  },
+  {
+   "id": "70010000145425",
+   "name": "Make it! Steak"
+  },
+  {
+   "id": "70010000073326",
+   "name": "Everholm"
+  },
+  {
+   "id": "70010000141069",
+   "name": "WTF 윈터 게임즈: 애니 스키 훈남들 대폭주"
+  },
+  {
+   "id": "70010000141052",
+   "name": "WTF 윈터 게임즈: 애니 스키 소녀들 대폭주"
+  },
+  {
+   "id": "70010000140898",
+   "name": "사우나 파티 가이즈: 뜨거운 유혹"
+  },
+  {
+   "id": "70010000139119",
+   "name": "Pet Groomer: Puppy Spa"
+  },
+  {
+   "id": "70010000138106",
+   "name": "Magic Canvas: Coloring Book"
+  },
+  {
+   "id": "70010000142416",
+   "name": "Dark Fantasy Girls 4"
+  },
+  {
+   "id": "70010000142339",
+   "name": "캣걸 판타지: 밤하늘의 서약"
+  },
+  {
+   "id": "70010000140892",
+   "name": "사우나 파티 걸즈: 뜨거운 유혹"
+  },
+  {
+   "id": "70010000143627",
+   "name": "Canyon Gliding"
+  },
+  {
+   "id": "70010000118342",
+   "name": "Football Legends 2026"
+  },
+  {
+   "id": "70010000147000",
+   "name": "IROMIZU"
+  },
+  {
+   "id": "70010000146901",
+   "name": "Space Defender: Frontier Squadron"
+  },
+  {
+   "id": "70010000141989",
+   "name": "Lumi: 안개 속의 고양이"
+  },
+  {
+   "id": "70010000138148",
+   "name": "Pixel Snake Classic"
+  },
+  {
+   "id": "70010000138124",
+   "name": "Flappy Dino"
+  },
+  {
+   "id": "70010000087789",
+   "name": "튜브대작전 (Ready, Set, Plumb!)"
+  },
+  {
+   "id": "70010000141244",
+   "name": "RPG-ish ADV A HERO's WAY"
+  },
+  {
+   "id": "70010000138118",
+   "name": "Kids Corner: Jigsaw Puzzle"
+  },
+  {
+   "id": "70010000141115",
+   "name": "라바콘으로 환생: 사랑의 로드 보이즈"
+  },
+  {
+   "id": "70010000122585",
+   "name": "Hentai Protocol: Final Exam"
+  },
+  {
+   "id": "70010000127887",
+   "name": "The Alighieri Circle: Dante's Bloodline"
+  },
+  {
+   "id": "70010000114510",
+   "name": "3D MiniGolf - Makeover-Edition"
+  },
+  {
+   "id": "70010000132168",
+   "name": "The Precinct"
+  },
+  {
+   "id": "70010000143944",
+   "name": "마계전기 디스가이아7 Nintendo Switch 2 Edition"
+  },
+  {
+   "id": "70010000141267",
+   "name": "드래곤과 결혼했다: 애니 미소녀와 데이트"
+  },
+  {
+   "id": "70010000141273",
+   "name": "드래곤과 결혼했다: 애니 미소년과 데이트"
+  },
+  {
+   "id": "70010000135332",
+   "name": "Fantasy of Eden"
+  },
+  {
+   "id": "70010000143610",
+   "name": "Colorail"
+  },
+  {
+   "id": "70010000146122",
+   "name": "Alter Age - Nintendo Switch 2 Edition"
+  },
+  {
+   "id": "70010000132904",
+   "name": "Mamokko"
+  },
+  {
+   "id": "70010000128881",
+   "name": "THE FIRST ZOMBIE"
+  },
+  {
+   "id": "70010000141314",
+   "name": "눈사람 여자친구: 키스하면 녹아버려"
+  },
+  {
+   "id": "70010000141320",
+   "name": "눈사람 남자친구: 키스하면 녹아버려"
+  },
+  {
+   "id": "70010000141045",
+   "name": "Party Party Time Super"
+  },
+  {
+   "id": "70010000144098",
+   "name": "허둥지둥 여친 바라보게 되는 포토 퍼즐"
+  },
+  {
+   "id": "70010000128087",
+   "name": "Dancin' Divas"
+  },
+  {
+   "id": "70010000142410",
+   "name": "Dark Fantasy Girls 3"
+  },
+  {
+   "id": "70010000123049",
+   "name": "Hentai Panty: Nothing Hidden"
+  },
+  {
+   "id": "70010000128194",
+   "name": "Mukuro no Rasen"
+  },
+  {
+   "id": "70010000129384",
+   "name": "병실 미스터리 : 하얀 방에 숨겨진 진실"
+  },
+  {
+   "id": "70010000137915",
+   "name": "Minigolf Brake! (미니골프 브레이크!)"
+  },
+  {
+   "id": "70010000135837",
+   "name": "SWORD FLINGER"
+  },
+  {
+   "id": "70010000105545",
+   "name": "Dome Keeper"
+  },
+  {
+   "id": "70010000143083",
+   "name": "Hentai Demon Girls"
+  },
+  {
+   "id": "70010000122182",
+   "name": "You're Nuts! — 나사 빠진 녀석들"
+  },
+  {
+   "id": "70010000142556",
+   "name": "My Painted Room"
+  },
+  {
+   "id": "70010000137963",
+   "name": "STARDUST: Wish of Witch (스타더스트: 별과 마녀)"
+  },
+  {
+   "id": "70010000137620",
+   "name": "궁중 비밀 로맨스: 소년들 사이의 왕관"
+  },
+  {
+   "id": "70010000141718",
+   "name": "즐거운 악수회 당신은 누구의 손을 잡을까?"
+  },
+  {
+   "id": "70010000139532",
+   "name": "Rever4 OCHIRO"
+  },
+  {
+   "id": "70010000142404",
+   "name": "Dark Fantasy Girls 2"
+  },
+  {
+   "id": "70010000143586",
+   "name": "Hentai Santa Girls"
+  },
+  {
+   "id": "70010000142665",
+   "name": "돌려라 루팡!"
+  },
+  {
+   "id": "70010000137584",
+   "name": "섹시 크리스마스: 산타 보이즈"
+  },
+  {
+   "id": "70010000140647",
+   "name": "미녀와 함께 피트니스 퍼즐"
+  },
+  {
+   "id": "70010000139467",
+   "name": "심령사진 분석실 〜 당신에게는 보이나요? 〜"
+  },
+  {
+   "id": "70010000139497",
+   "name": "성냥개비 IQ 퀴즈 〜번뜩이는 두뇌 퍼즐〜"
+  },
+  {
+   "id": "70010000141250",
+   "name": "어느 게 진짜? 보석 찾기"
+  },
+  {
+   "id": "70010000140135",
+   "name": "숏폼 뇌 깨우기 사칙연산 재활 테스트"
+  },
+  {
+   "id": "70010000140252",
+   "name": "둘이 먹다 하나 죽어도!? 독살 추리 게임"
+  }
+ ],
+ "note": "닌텐도 한국 e숍 할인 목록(store.nintendo.co.kr/digital/sale)은 AWS WAF JS 챌린지로 일반 HTTP에서 차단됨. 브라우저로 판매 페이지 1~3쪽에서 수집한 nsuid 시드로 공식 가격 API(api.ec.nintendo.com/v1/price?country=KR)를 조회한다."
+}
