@@ -103,8 +103,8 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
     background: var(--card);
     padding: 5px;
     border-radius: 14px;
@@ -139,6 +139,57 @@
     font-weight: 800;
     color: var(--text);
   }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgb(148 163 184 / .24);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    padding: 0 13px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--quiet); }
+  .search-input:focus { border-color: var(--key); }
+  .sort-select {
+    flex-shrink: 0;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgb(148 163 184 / .24);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 10px;
+  }
+  .regular-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgb(148 163 184 / .18);
+    color: var(--quiet);
+  }
+  .players-pill {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-bg);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
   .filters {
     display: flex;
     gap: 8px;
@@ -149,6 +200,7 @@
   }
   .filters::-webkit-scrollbar { display: none; }
   .chip {
+    position: relative;
     appearance: none;
     border: 0;
     background: var(--card);
@@ -368,6 +420,28 @@
     transition: transform 120ms ease-out;
   }
   .btn-detail:active { transform: scale(.96); }
+  .chip-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #F43F5E;
+    margin-left: 5px;
+    vertical-align: middle;
+    animation: gr-blink 1.1s ease-in-out infinite;
+  }
+  .chip.has-new:not(.active) {
+    animation: gr-chip-pulse 1.6s ease-in-out infinite;
+    box-shadow: 0 0 0 1px rgb(244 63 94 / .55);
+  }
+  @keyframes gr-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.75); }
+  }
+  @keyframes gr-chip-pulse {
+    0%, 100% { box-shadow: 0 0 0 1px rgb(244 63 94 / .55); }
+    50% { box-shadow: 0 0 0 3px rgb(244 63 94 / .18); }
+  }
   .empty {
     background: var(--card);
     border-radius: 20px;
@@ -635,6 +709,23 @@
     color: var(--quiet);
     line-height: 1.6;
   }
+  .store-cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--bg);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .store-cmp-table th, .store-cmp-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgb(148 163 184 / .14);
+    text-align: left;
+  }
+  .store-cmp-table tr:last-child td { border-bottom: 0; }
+  .store-cmp-table td.num, .store-cmp-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .store-cmp-best { color: var(--ok); font-weight: 800; }
+  .store-cmp-link { color: var(--key); font-weight: 700; text-decoration: none; }
   .sheet-tips {
     margin: 0;
     padding-left: 18px;
@@ -752,8 +843,21 @@
   </header>
 
   <div class="tabs" role="tablist" aria-label="메인 탭">
-    <button class="tab-btn active" type="button" data-tab="deals">PC·콘솔 할인</button>
-    <button class="tab-btn" type="button" data-tab="free">무료 배포</button>
+    <button class="tab-btn active" type="button" data-tab="deals">할인</button>
+    <button class="tab-btn" type="button" data-tab="free">무료</button>
+    <button class="tab-btn" type="button" data-tab="allgames">전체 게임</button>
+  </div>
+
+  <div class="search-row" id="search-row">
+    <input class="search-input" id="search-input" type="search" placeholder="게임 이름 검색..." aria-label="게임 이름 검색">
+    <select class="sort-select" id="sort-select" aria-label="정렬">
+      <option value="default">기본</option>
+      <option value="newest">신규</option>
+      <option value="popular">인기</option>
+      <option value="discount">할인율</option>
+      <option value="price_desc">가격 높은순</option>
+      <option value="price_asc">가격 낮은순</option>
+    </select>
   </div>
 
   <nav class="filters" aria-label="플랫폼 필터" id="filters"></nav>
@@ -793,6 +897,10 @@
           <h3 class="sheet-section-title">게임 소개</h3>
           <p class="sheet-text" id="sheet-detail"></p>
         </div>
+        <div id="sheet-compare-wrap" style="display:none;">
+          <h3 class="sheet-section-title">플랫폼별 가격 비교</h3>
+          <table class="store-cmp-table" id="sheet-compare"></table>
+        </div>
         <div>
           <h3 class="sheet-section-title">수령 및 참고</h3>
           <ul class="sheet-tips" id="sheet-tips"></ul>
@@ -825,8 +933,10 @@
 const GAMES = [
   {
     id: "epic-another-crabs-treasure",
+    isNew: true,
+    endIso: "2027-01-01T01:00:00+09:00",
     store: "epic",
-    storeName: "에픽게임즈",
+    storeName: "Epic",
     title: "Another Crab's Treasure",
     image: "images/epic-another-crabs-treasure.jpg",
     gallery: [
@@ -837,6 +947,7 @@ const GAMES = [
       "images/epic-another-crabs-treasure-shot-4.jpg"
     ],
     videoUrl: "https://www.youtube.com/watch?v=l_lR8Rbqbq0",
+    videoId: "l_lR8Rbqbq0",
     videoTitle: "공식 런칭 트레일러 보기 (1:23)",
     genre: "소울라이크 · 액션 어드벤처",
     mode: "싱글 플레이",
@@ -857,8 +968,9 @@ const GAMES = [
   },
   {
     id: "stove-gigabash",
+    isNew: true,
     store: "stove",
-    storeName: "스토브",
+    storeName: "STOVE",
     title: "기가배시 (GigaBash)",
     image: "images/stove-gigabash.jpg",
     gallery: [
@@ -869,6 +981,7 @@ const GAMES = [
       "images/stove-gigabash-shot-4.jpg"
     ],
     videoUrl: "https://www.youtube.com/watch?v=kJUeC8NqQqo",
+    videoId: "kJUeC8NqQqo",
     videoTitle: "공식 런칭 트레일러 보기 (1:19)",
     genre: "괴수 난투 액션",
     mode: "1~4인 로컬/온라인 대전",
@@ -889,7 +1002,7 @@ const GAMES = [
   {
     id: "stove-tasty-love",
     store: "stove",
-    storeName: "스토브",
+    storeName: "STOVE",
     title: "맛있는 사랑",
     image: "images/stove-tasty-love.jpg",
     genre: "비주얼 노벨 · 메타픽션",
@@ -910,7 +1023,7 @@ const GAMES = [
   {
     id: "stove-4m33s",
     store: "stove",
-    storeName: "스토브",
+    storeName: "STOVE",
     title: "우리들의 4분 33초",
     image: "images/stove-4m33s.png",
     genre: "비주얼 노벨",
@@ -931,7 +1044,7 @@ const GAMES = [
   {
     id: "epic-two-skateboards",
     store: "epic",
-    storeName: "에픽게임즈",
+    storeName: "Epic",
     title: "Two Skateboards Driving Simulator",
     image: "images/epic-two-skateboards.jpg",
     genre: "캐주얼 · 시뮬레이터",
@@ -952,7 +1065,7 @@ const GAMES = [
   {
     id: "stove-infinite-road",
     store: "stove",
-    storeName: "스토브",
+    storeName: "STOVE",
     title: "무한의 도로",
     image: "images/stove-infinite-road.png",
     genre: "도트 · 캐주얼",
@@ -977,7 +1090,13 @@ const DEALS = [
     id: "deal-cyberpunk-2077",
     rank: 1,
     store: "steam",
-    storeName: "스팀",
+    storeName: "Steam",
+    stores: ["Steam", "Epic", "PS"],
+    platformPrices: [
+      { store: "Steam (실조회 · 최저가)", price: "19,800원", rate: "-70%", best: true, url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/" },
+      { store: "Epic (예시)", price: "23,100원", rate: "-65%", best: false, url: "https://store.epicgames.com/ko/" },
+      { store: "PS (예시)", price: "26,400원", rate: "-60%", best: false, url: "https://store.playstation.com/ko-kr/" }
+    ],
     title: "Cyberpunk 2077",
     image: "images/deal-cyberpunk.jpg",
     gallery: [
@@ -990,15 +1109,14 @@ const DEALS = [
     videoTitle: "공식 트레일러 찾아보기",
     genre: "오픈월드 액션 RPG",
     mode: "싱글 플레이",
-    desc: "나이트 시티를 무대로 펼쳐지는 압도적 스케일의 오픈월드 액션 RPG. 역대급 70% 할인.",
-    detail: "2.0 대규모 업데이트 이후 평가가 크게 반등한 명작 오픈월드 RPG예요. 화려한 도시 연출과 자유도 높은 전투 빌드가 강점이고, 현재 스팀 겨울 세일 70% 할인으로 2만 원 아래까지 내려왔습니다.",
-    tips: [
-      "한국어 자막·음성 모두 공식 지원해요.",
-      "스팀 겨울 세일은 2027-01-05(화) 03:00 마감 예정이에요."
-    ],
+    desc: "미래 도시 배경의 오픈월드 액션 RPG. 2026-12-31 스팀 겨울 세일 70% 할인.",
+    detail: "미래 도시를 자유롭게 탐험하며 스토리를 진행하는 오픈월드 액션 RPG예요. 자세한 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 공식 지원", "스팀 겨울 세일 2027-01-05(화) 03:00 마감 예정"],
     originalPrice: "66,000원",
     salePrice: "19,800원",
+    saleKrw: 19800,
     discount: 70,
+    playersNow: 36511,
     history: {
       lowPrice: "19,800원",
       lowRate: "-70%",
@@ -1021,7 +1139,7 @@ const DEALS = [
     id: "deal-elden-ring",
     rank: 2,
     store: "steam",
-    storeName: "스팀",
+    storeName: "Steam",
     title: "ELDEN RING (엘든 링)",
     image: "images/deal-elden-ring.jpg",
     gallery: [
@@ -1032,17 +1150,16 @@ const DEALS = [
     ],
     videoUrl: "https://www.youtube.com/results?search_query=ELDEN+RING+official+launch+trailer",
     videoTitle: "공식 트레일러 찾아보기",
-    genre: "오픈월드 소울라이크 RPG",
+    genre: "오픈월드 액션 RPG",
     mode: "싱글 · 온라인 협력",
-    desc: "프롬소프트웨어의 오픈월드 액션 RPG 대표작. 정가 대비 35% 할인 중.",
-    detail: "광활한 틈새의 땅을 자유롭게 탐험하며 보스를 공략하는 GOTY 수상작이에요. 막히면 다른 지역부터 돌며 성장해 돌아올 수 있어 기존 소울라이크보다 접근성이 좋습니다.",
-    tips: [
-      "한국어 자막 공식 지원이에요.",
-      "스팀 겨울 세일은 2027-01-05(화) 03:00 마감 예정이에요."
-    ],
+    desc: "오픈월드 액션 RPG 대표작. 2026-12-31 스팀 겨울 세일 35% 할인.",
+    detail: "광활한 필드를 탐험하며 보스를 공략하는 액션 RPG예요. 자세한 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 2027-01-05(화) 03:00 마감 예정"],
     originalPrice: "64,800원",
     salePrice: "42,120원",
+    saleKrw: 42120,
     discount: 35,
+    playersNow: 29951,
     history: {
       lowPrice: "38,880원",
       lowRate: "-40%",
@@ -1065,7 +1182,7 @@ const DEALS = [
     id: "deal-bg3",
     rank: 3,
     store: "steam",
-    storeName: "스팀",
+    storeName: "Steam",
     title: "Baldur's Gate 3 (발더스 게이트 3)",
     image: "images/deal-bg3.jpg",
     gallery: [
@@ -1076,17 +1193,16 @@ const DEALS = [
     ],
     videoUrl: "https://www.youtube.com/results?search_query=Baldurs+Gate+3+official+launch+trailer",
     videoTitle: "공식 트레일러 찾아보기",
-    genre: "턴제 CRPG",
+    genre: "턴제 RPG",
     mode: "싱글 · 온라인 코옵",
-    desc: "선택에 따라 스토리가 완전히 달라지는 턴제 RPG 명작. 35% 할인 중.",
-    detail: "전투가 턴제라 멈춰 놓고 생각하며 즐기기 좋아 직장인·육아 중인 분들에게도 인기가 많아요. 방대한 볼륨과 높은 자유도로 오랫동안 두고두고 즐길 수 있습니다.",
-    tips: [
-      "한국어 자막 공식 지원이에요.",
-      "스팀 겨울 세일은 2027-01-05(화) 03:00 마감 예정이에요."
-    ],
+    desc: "선택형 스토리의 턴제 RPG. 2026-12-31 스팀 겨울 세일 35% 할인.",
+    detail: "선택에 따라 전개가 바뀌는 턴제 전투 RPG예요. 자세한 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 2027-01-05(화) 03:00 마감 예정"],
     originalPrice: "66,000원",
     salePrice: "42,900원",
+    saleKrw: 42900,
     discount: 35,
+    playersNow: 30983,
     history: {
       lowPrice: "42,900원",
       lowRate: "-35%",
@@ -1104,16 +1220,166 @@ const DEALS = [
     deadline: "겨울 세일 · -35%",
     urgency: "soon",
     url: "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/"
+  },
+  {
+    id: "deal-sts2",
+    rank: 4,
+    store: "steam",
+    storeName: "Steam",
+    title: "Slay the Spire 2",
+    image: "images/deal-sts2.jpg",
+    gallery: ["images/deal-sts2.jpg"],
+    genre: "덱빌딩 로그라이크",
+    mode: "싱글 플레이",
+    desc: "인기 덱빌딩 로그라이크 후속작. 2026-12-31 스팀 20% 할인 중.",
+    detail: "현재 실시간 동접 7.9만 명으로 스팀 인기 최상위권인 덱빌딩 로그라이크 신작이에요. 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["스팀 겨울 세일 할인 적용", "정확한 마감 시각은 스토어 페이지에서 확인해 주세요."],
+    originalPrice: "27,000원",
+    salePrice: "21,600원",
+    saleKrw: 21600,
+    discount: 20,
+    playersNow: 79313,
+    ko: true,
+    deadline: "겨울 세일 · -20%",
+    urgency: "soon",
+    url: "https://store.steampowered.com/app/2868840/"
+  },
+  {
+    id: "deal-palworld",
+    rank: 5,
+    store: "steam",
+    storeName: "Steam",
+    title: "Palworld / 팰월드",
+    image: "images/deal-palworld.jpg",
+    gallery: ["images/deal-palworld.jpg"],
+    genre: "오픈월드 서바이벌 크래프팅",
+    mode: "싱글 · 멀티플레이",
+    desc: "생물 수집·건설·전투가 결합된 오픈월드 서바이벌. 30% 할인 중.",
+    detail: "실시간 동접 4.3만 명 이상의 인기 오픈월드 서바이벌 게임이에요. 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 공식 지원", "스팀 겨울 세일 할인 적용"],
+    originalPrice: "32,000원",
+    salePrice: "22,400원",
+    saleKrw: 22400,
+    discount: 30,
+    playersNow: 43841,
+    ko: true,
+    deadline: "겨울 세일 · -30%",
+    urgency: "soon",
+    url: "https://store.steampowered.com/app/1623730/"
+  },
+  {
+    id: "deal-gtav",
+    rank: 6,
+    store: "steam",
+    storeName: "Steam",
+    title: "Grand Theft Auto V 인핸스드",
+    image: "images/deal-gtav.jpg",
+    gallery: ["images/deal-gtav.jpg"],
+    genre: "오픈월드 액션",
+    mode: "싱글 · 온라인",
+    desc: "오픈월드 액션 스테디셀러 인핸스드 에디션. 50% 할인 중.",
+    detail: "실시간 동접 4.2만 명 이상 유지 중인 대표 오픈월드 액션 게임이에요. 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 50% 할인"],
+    originalPrice: "36,780원",
+    salePrice: "18,390원",
+    saleKrw: 18390,
+    discount: 50,
+    playersNow: 42332,
+    ko: true,
+    deadline: "겨울 세일 · -50%",
+    urgency: "soon",
+    url: "https://store.steampowered.com/app/3240220/"
+  },
+  {
+    id: "deal-rdr2",
+    rank: 7,
+    store: "steam",
+    storeName: "Steam",
+    title: "Red Dead Redemption 2",
+    image: "images/deal-rdr2.jpg",
+    gallery: ["images/deal-rdr2.jpg"],
+    genre: "오픈월드 액션 어드벤처",
+    mode: "싱글 · 온라인",
+    desc: "서부 시대 배경 오픈월드 명작. 75% 대형 할인 중.",
+    detail: "높은 몰입감으로 유명한 서부 오픈월드 액션 어드벤처예요. 실시간 동접 3.3만 명 이상! 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 75% 할인"],
+    originalPrice: "73,000원",
+    salePrice: "18,250원",
+    saleKrw: 18250,
+    discount: 75,
+    playersNow: 33113,
+    ko: true,
+    deadline: "겨울 세일 · -75%",
+    urgency: "urgent",
+    url: "https://store.steampowered.com/app/1174180/"
+  },
+  {
+    id: "deal-spiderman",
+    rank: 8,
+    store: "steam",
+    storeName: "Steam",
+    title: "Marvel’s Spider-Man Remastered",
+    image: "images/deal-spiderman.jpg",
+    gallery: ["images/deal-spiderman.jpg"],
+    genre: "액션 어드벤처",
+    mode: "싱글 플레이",
+    desc: "뉴욕을 활공하는 히어로 액션 어드벤처 리마스터. 60% 할인 중.",
+    detail: "웹 스윙 이동과 시원한 전투가 특징인 리마스터 액션 게임이에요. 공식 소개는 스토어 원문에서 확인하세요.",
+    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 60% 할인"],
+    originalPrice: "62,800원",
+    salePrice: "25,120원",
+    saleKrw: 25120,
+    discount: 60,
+    playersNow: 3770,
+    ko: true,
+    deadline: "겨울 세일 · -60%",
+    urgency: "soon",
+    url: "https://store.steampowered.com/app/1817070/"
   }
 ];
 
 let activeTab = sessionStorage.getItem("gr_tab") || "deals";
 let activeFilter = sessionStorage.getItem("fg_filter") || "all";
+let searchQuery = "";
+let sortMode = "default";
 if (["gog", "itch"].includes(activeFilter)) activeFilter = "all";
 let currentDetailId = null;
 
+function fmtPlayers(n) {
+  if (typeof n !== "number" || n <= 0) return "";
+  if (n >= 10000) return `동접 ${(n / 10000).toFixed(1)}만`;
+  return `동접 ${n.toLocaleString()}명`;
+}
+
+const CATALOG_ONLY = [
+  {
+    id: "cat-factorio",
+    store: "steam",
+    storeName: "Steam",
+    title: "Factorio (팩토리오)",
+    image: "images/catalog-1.jpg",
+    gallery: ["images/catalog-1.jpg"],
+    genre: "자동화 · 건설 시뮬레이션",
+    mode: "싱글 · 멀티플레이",
+    desc: "공장 자동화 시뮬레이션 대표작. 현재 할인 없는 정가 판매 중.",
+    detail: "할인하지 않는 대표적인 명작 자동화·건설 게임이에요. '전체 게임' 탭에서는 이렇게 정가 게임도 함께 모아 볼 수 있고, 실제 출시판에선 백엔드 검색으로 전체 카탈로그를 불러올 예정이에요.",
+    tips: ["한국어 공식 지원", "정가 판매 게임 (할인 시 알림 대상)"],
+    originalPrice: "40,000원",
+    salePrice: "40,000원",
+    saleKrw: 40000,
+    discount: 0,
+    isCatalog: true,
+    ko: true,
+    deadline: "정가 판매 중",
+    urgency: "normal",
+    url: "https://store.steampowered.com/app/427520/Factorio/"
+  }
+];
+
+const ALL_ITEMS = [...DEALS, ...GAMES, ...CATALOG_ONLY];
+
 function findItem(id) {
-  return GAMES.find(g => g.id === id) || DEALS.find(g => g.id === id) || null;
+  return ALL_ITEMS.find(g => g.id === id) || null;
 }
 
 function isDealItem(item) {
@@ -1218,6 +1484,13 @@ function openDetail(gameId) {
 
   gallery.innerHTML = imgs.map((src, i) => {
     if (i === 0) {
+      if (game.videoId) {
+        return `
+        <div class="gallery-slide">
+          <iframe src="https://www.youtube-nocookie.com/embed/${game.videoId}?autoplay=1&mute=1&playsinline=1&rel=0" title="${game.title} ${vLabel}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;background:#000;"></iframe>
+        </div>
+      `;
+      }
       return `
         <div class="gallery-slide">
           <a class="gallery-video-link" href="${vUrl}" aria-label="${game.title} ${vLabel}">
@@ -1309,6 +1582,24 @@ function openDetail(gameId) {
   }
 
   document.getElementById("sheet-detail").textContent = game.detail;
+  const cmpWrap = document.getElementById("sheet-compare-wrap");
+  const cmpTbl = document.getElementById("sheet-compare");
+  if (game.platformPrices && game.platformPrices.length) {
+    cmpWrap.style.display = "block";
+    cmpTbl.innerHTML = `
+      <thead><tr><th>플랫폼</th><th class="num">현재가</th><th class="num">할인</th><th class="num">이동</th></tr></thead>
+      <tbody>${game.platformPrices.map(r => `
+        <tr>
+          <td class="${r.best ? "store-cmp-best" : ""}">${r.store}</td>
+          <td class="num ${r.best ? "store-cmp-best" : ""}">${r.price}</td>
+          <td class="num">${r.rate}</td>
+          <td class="num"><a class="store-cmp-link" href="${r.url}">열기</a></td>
+        </tr>`).join("")}
+      </tbody>`;
+  } else {
+    cmpWrap.style.display = "none";
+    cmpTbl.innerHTML = "";
+  }
   document.getElementById("sheet-tips").innerHTML = game.tips.map(t => `<li>${t}</li>`).join("");
 
   const go = document.getElementById("sheet-go");
@@ -1322,6 +1613,14 @@ function openDetail(gameId) {
 
 function closeDetail() {
   currentDetailId = null;
+  // 상세 시트를 닫을 때 갤러리의 iframe(자동재생 영상)을 비워 백그라운드 재생을 멈춘다
+  const gallery = document.getElementById("sheet-gallery");
+  if (gallery) {
+    gallery.onscroll = null;
+    gallery.innerHTML = "";
+  }
+  const dots = document.getElementById("sheet-dots");
+  if (dots) dots.innerHTML = "";
   document.getElementById("detail-backdrop").classList.remove("open");
   document.body.classList.remove("sheet-open");
 }
@@ -1339,6 +1638,8 @@ function renderStats() {
   if (activeTab === "deals") {
     const wished = DEALS.filter(isClaimed).length;
     el.innerHTML = `할인 <strong>${DEALS.length}</strong> · 찜 <strong>${wished}</strong>`;
+  } else if (activeTab === "allgames") {
+    el.innerHTML = `전체 <strong>${ALL_ITEMS.length}</strong>`;
   } else {
     const claimed = GAMES.filter(isClaimed).length;
     const worth = GAMES.reduce((s, g) => s + (g.worthKrw || 0), 0);
@@ -1346,16 +1647,51 @@ function renderStats() {
   }
 }
 
+function isActiveFreeGame(g) {
+  if (!g || !g.isNew) return false;
+  if (g.endIso) {
+    const endMs = Date.parse(g.endIso);
+    if (!Number.isNaN(endMs) && endMs <= Date.now()) return false;
+  }
+  return true;
+}
+
+function storeHasNew(storeKey) {
+  if (activeTab !== "free") return false;
+  if (!["epic", "stove", "steam"].includes(storeKey)) return false;
+  const activeNew = GAMES.filter(g => g.store === storeKey && isActiveFreeGame(g));
+  if (activeNew.length === 0) return false;
+  const seenKey = "gr_seen_new_" + storeKey;
+  const seenIds = (localStorage.getItem(seenKey) || "").split(",").filter(Boolean);
+  return activeNew.some(g => !seenIds.includes(g.id));
+}
+
+function markStoreNewSeen(storeKey) {
+  if (!["epic", "stove", "steam"].includes(storeKey)) return;
+  const ids = GAMES.filter(g => g.store === storeKey && isActiveFreeGame(g)).map(g => g.id);
+  if (ids.length === 0) return;
+  localStorage.setItem("gr_seen_new_" + storeKey, ids.join(","));
+}
+
 function renderFilters() {
   const nav = document.getElementById("filters");
-  const defs = activeTab === "deals"
-    ? [["all", "전체"], ["steam", "스팀"], ["switch", "닌텐도"], ["ps", "플스"], ["wish", "찜만"]]
-    : [["all", "전체"], ["epic", "에픽"], ["stove", "스토브"], ["steam", "스팀"], ["todo", "미수령만"]];
+  let defs;
+  if (activeTab === "deals") {
+    defs = [["all", "전체"], ["steam", "Steam"], ["switch", "Switch"], ["ps", "PS"], ["epic", "Epic"], ["stove", "STOVE"], ["wish", "찜만"]];
+  } else if (activeTab === "allgames") {
+    defs = [["all", "전체"], ["steam", "Steam"], ["switch", "Switch"], ["ps", "PS"], ["epic", "Epic"], ["stove", "STOVE"]];
+  } else {
+    defs = [["all", "전체"], ["epic", "Epic"], ["stove", "STOVE"], ["steam", "Steam"], ["todo", "미수령만"]];
+  }
   if (!defs.some(([k]) => k === activeFilter)) activeFilter = "all";
-  nav.innerHTML = defs.map(([k, label]) => `<button class="chip ${activeFilter === k ? "active" : ""}" data-filter="${k}">${label}</button>`).join("");
+  nav.innerHTML = defs.map(([k, label]) => {
+    const hasNew = storeHasNew(k);
+    return `<button class="chip ${activeFilter === k ? "active" : ""} ${hasNew ? "has-new" : ""}" data-filter="${k}">${label}${hasNew ? `<span class="chip-dot" aria-label="새 게임 있음"></span>` : ""}</button>`;
+  }).join("");
   nav.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => {
       activeFilter = btn.dataset.filter;
+      if (activeTab === "free") markStoreNewSeen(activeFilter);
       sessionStorage.setItem("fg_filter", activeFilter);
       render();
     });
@@ -1368,20 +1704,44 @@ function render() {
   renderFilters();
   const list = document.getElementById("game-list");
 
-  const src = activeTab === "deals" ? DEALS : GAMES;
-  const filtered = src.filter(g => {
+  const src = activeTab === "deals" ? DEALS : (activeTab === "allgames" ? ALL_ITEMS : GAMES);
+  const q = searchQuery.trim().toLowerCase();
+  let filtered = src.filter(g => {
+    if (q && !g.title.toLowerCase().includes(q) && !(g.desc || "").toLowerCase().includes(q)) return false;
     if (activeFilter === "all") return true;
     if (activeFilter === "todo") return !isClaimed(g);
     if (activeFilter === "wish") return isClaimed(g);
     return g.store === activeFilter;
   });
+  filtered = [...filtered].sort((a, b) => {
+    const aPrice = a.isCatalog ? (a.saleKrw || 0) : (typeof a.discount === "number" ? (a.saleKrw || 0) : 0);
+    const bPrice = b.isCatalog ? (b.saleKrw || 0) : (typeof b.discount === "number" ? (b.saleKrw || 0) : 0);
+    const aDisc = typeof a.discount === "number" ? a.discount : 100;
+    const bDisc = typeof b.discount === "number" ? b.discount : 100;
+    const aPop = a.playersNow || (a.rank ? 100000 - a.rank * 1000 : 0);
+    const bPop = b.playersNow || (b.rank ? 100000 - b.rank * 1000 : 0);
+    const aNew = a.isNew ? 1 : 0;
+    const bNew = b.isNew ? 1 : 0;
+    if (sortMode === "popular") return bPop - aPop;
+    if (sortMode === "discount") return bDisc - aDisc;
+    if (sortMode === "price_desc") return bPrice - aPrice;
+    if (sortMode === "price_asc") return aPrice - bPrice;
+    if (sortMode === "newest") return bNew - aNew || (a.rank || 999) - (b.rank || 999);
+    return (a.rank || 999) - (b.rank || 999);
+  });
+  const sortEl = document.getElementById("sort-select");
+  if (sortEl) sortEl.style.display = "";
 
   if (filtered.length === 0) {
     let msg = "조건에 맞는 항목이 아직 없어요.";
-    if (activeTab === "free" && activeFilter === "steam") msg = "지금 확인된 스팀 100% 할인 무료 본편이 없어요.<br>오늘 밤 21:13 첫 정기 점검에서 새로 확인해 채워 둘게요.";
+    if (activeTab === "free" && activeFilter === "steam") msg = "현재 확인된 Steam 무료 게임이 없어요.<br>새 게임이 나오면 위 탭에서 깜빡거려요!";
+    if (activeTab === "free" && activeFilter === "stove") msg = "현재 확인된 STOVE 무료 게임이 없어요.<br>새 게임이 나오면 위 탭에서 깜빡거려요!";
+    if (activeTab === "free" && activeFilter === "epic") msg = "현재 확인된 Epic 무료 게임이 없어요.<br>새 게임이 나오면 위 탭에서 깜빡거려요!";
     if (activeTab === "free" && activeFilter === "todo") msg = "모든 무료 게임을 다 수령 체크하셨어요!";
-    if (activeTab === "deals" && activeFilter === "switch") msg = "닌텐도 e숍 한국 할인은 실제 앱 연동 단계에서 자동 수집으로 채울 예정이에요.";
-    if (activeTab === "deals" && activeFilter === "ps") msg = "PlayStation 스토어 한국 할인은 실제 앱 연동 단계에서 자동 수집으로 채울 예정이에요.";
+    if (activeFilter === "switch") msg = "Switch(닌텐도 e숍) 한국 카탈로그는 실제 앱 백엔드 연동 시 검색·더 보기 방식으로 채워질 예정이에요.";
+    if (activeFilter === "ps") msg = "PS(PlayStation) 한국 카탈로그는 실제 앱 백엔드 연동 시 검색·더 보기 방식으로 채워질 예정이에요.";
+    if (activeTab === "deals" && activeFilter === "epic") msg = "Epic 할인 목록은 실제 앱 백엔드 연동 시 자동 수집으로 채워질 예정이에요.";
+    if (activeTab === "deals" && activeFilter === "stove") msg = "STOVE 할인·쿠폰 목록은 실제 앱 백엔드 연동 시 자동 수집으로 채워질 예정이에요.";
     if (activeTab === "deals" && activeFilter === "wish") msg = "찜한 할인 게임이 없어요. 카드 오른쪽 체크를 눌러 담아 보세요!";
     list.innerHTML = `<div class="empty">${msg}</div>`;
     return;
@@ -1396,7 +1756,10 @@ function render() {
           <img src="${g.image}" alt="${g.title}" loading="lazy">
           <div class="cover-badges">
             ${deal && g.rank ? `<span class="cover-pill rank">인기 #${g.rank}</span>` : ""}
-            <span class="cover-pill">${g.storeName}</span>
+            ${(g.stores && g.stores.length > 1 && activeFilter === "all")
+              ? `<span class="cover-pill">${g.stores.join(" · ")}</span>`
+              : `<span class="cover-pill">${g.storeName}</span>`
+            }
             ${g.ko ? `<span class="cover-pill ko">한글</span>` : ""}
             ${deal ? `<span class="cover-pill urgent">-${g.discount}%</span>` : (g.urgency === "urgent" ? `<span class="cover-pill urgent">오늘 마감</span>` : "")}
           </div>
@@ -1415,9 +1778,11 @@ function render() {
           </div>
           <p class="game-desc">${g.desc}</p>
           <div class="game-price">
-            ${deal
-              ? `<span class="disc-pill">-${g.discount}%</span><span class="strike">${g.originalPrice}</span><span class="deal-price">${g.salePrice}</span>`
-              : `<span class="strike">${g.originalPrice}</span><span class="free">0원 무료 소장</span>`
+            ${g.isCatalog
+              ? `<span class="regular-pill">정가</span><span class="deal-price">${g.salePrice}</span>`
+              : deal
+                ? `<span class="disc-pill">-${g.discount}%</span><span class="strike">${g.originalPrice}</span><span class="deal-price">${g.salePrice}</span>${g.playersNow ? `<span class="players-pill">${fmtPlayers(g.playersNow)}</span>` : ""}`
+                : `<span class="strike">${g.originalPrice}</span><span class="free">0원 무료 소장</span>`
             }
           </div>
           <div class="card-actions">
@@ -1440,6 +1805,15 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     sessionStorage.setItem("fg_filter", "all");
     render();
   });
+});
+
+document.getElementById("search-input").addEventListener("input", (e) => {
+  searchQuery = e.target.value || "";
+  render();
+});
+document.getElementById("sort-select").addEventListener("change", (e) => {
+  sortMode = e.target.value || "rank";
+  render();
 });
 
 render();
