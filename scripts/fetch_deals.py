@@ -236,7 +236,7 @@ def fetch_steam_price(app_id):
 
 STEAM_SEARCH_URL = "https://store.steampowered.com/search/results/"
 STEAM_PAGE_SIZE = 100
-STEAM_MAX_PAGES = 60  # 100개×60 = 6,000건 상한 (2026-12-31 기준 한국 할인 전체 5,406건)
+STEAM_MAX_PAGES = 60  # 100개×60 = 6,000건 상한 (2026-12-31 기준 한국 할인 전체 5,466건)
 
 
 def parse_steam_search_html(html_text):
@@ -599,13 +599,33 @@ NINTENDO_STORE_SALE_URL = "https://store.nintendo.co.kr/digital/sale"
 
 
 def load_nintendo_seed():
+    items = []
     for cand in (SCRIPT_DIR / "nintendo_kr_ids.json", ROOT / "scripts" / "nintendo_kr_ids.json"):
         if cand.exists():
             try:
-                return json.loads(cand.read_text(encoding="utf-8")).get("items") or []
+                items = json.loads(cand.read_text(encoding="utf-8")).get("items") or []
             except Exception:
-                return []
-    return []
+                items = []
+            break
+    # catalog/nintendo.json(전체 카탈로그)에 있으나 시드에 없는 숫자 nsuid도 합집합으로 보강한다.
+    # 2026-12-31: 카탈로그에만 있고 시드에 없던 할인 nsuid 154개가 빠지고 있었다.
+    try:
+        have = {str(it.get("id")) for it in items}
+        added = []
+        for cand in (ROOT / "catalog" / "nintendo.json", ROOT / "app-repo" / "catalog" / "nintendo.json"):
+            if not cand.exists():
+                continue
+            for gi in (json.loads(cand.read_text(encoding="utf-8")).get("items") or []):
+                ns = str(gi.get("id") or "").replace("nintendo-", "")
+                if ns.isdigit() and ns not in have:
+                    have.add(ns)
+                    added.append({"id": ns, "name": gi.get("title")})
+            break
+        if added:
+            items = list(items) + added
+    except Exception:
+        pass
+    return items
 
 
 def fetch_nintendo_deals():
@@ -675,80 +695,129 @@ def fetch_nintendo_deals():
 # PlayStation Store (KR)
 # --------------------------------------------------------------------------
 PS_GQL_URL = "https://web.np.playstation.com/api/graphql/v1/op"
-PS_SALES_CATEGORY = "803cee19-e5a1-4d59-a463-0b6b2701bf7c"
+PS_SALES_CATEGORY = "803cee19-e5a1-4d59-a463-0b6b2701bf7c"   # 스토어 '할인' 기획전 카테고리
+# 2026-12-31: 기획전 카테고리(전체 194건)만으로는 할인 79건밖에 안 잡혔는데, 전체 게임 카테고리
+# (PS5+PS4)를 끝까지 훑으면 실제 할인 상품이 3,366건이었다. 그래서 fetch_catalog.py와 같은 공식
+# categoryGridRetrieve로 PS5 전체 + PS4 전체를 끝까지 넘겨 할인 상품(할인가<정가)을 모으고,
+# 기획전 카테고리(DLC·번들 등 전체 게임 카테고리 밖의 할인)도 합집합으로 더한다.
+PS_CATEGORIES = [
+    ("PS5", "4cbf39e2-5749-4970-ba81-93a489e4570c"),
+    ("PS4", "44d8bb20-653e-431e-8ad0-c0a365f68d2f"),
+]
+PS_PAGE_SIZE = 200
+PS_MAX_PAGES_PER_CAT = 80   # PS5 7,049건(36페이지) + PS4 3,538건(18페이지)이면 끝
+PS_SALES_MAX_PAGES = 5
+PS_IMG_ROLES = ("GAMEHUB_COVER_ART", "PORTRAIT_BANNER", "FOUR_BY_THREE_BANNER", "EDITION_KEY_ART")
 PS_GQL_HASH = "4ce7d410a4db2c8b635a48c1dcec375906ff63b19dadd87e073f8fd0c0481d35"
 PS_HEADERS = {
     "content-type": "application/json",
     "origin": "https://store.playstation.com",
     "x-psn-store-locale-override": "ko-kr",
+    "Accept": "application/json",
 }
 
 
-def fetch_playstation_deals(max_pages: int = 20, size: int = 200):
-    """플레이스테이션 스토어 할인 카테고리 전체 — 공식 GraphQL categoryGridRetrieve
-    size/offset 페이지네이션(pageInfo.isLast까지). 오류·차단 시 모은 것만 반환.
+def _ps_grid(cat_id, offset, size=PS_PAGE_SIZE):
+    """categoryGridRetrieve 한 페이지. 실패하면 StoreError."""
+    variables = {
+        "id": cat_id,
+        "pageArgs": {"size": size, "offset": offset},
+        "sortBy": None, "filterBy": [], "facetOptions": [],
+    }
+    ext = {"persistedQuery": {"version": 1, "sha256Hash": PS_GQL_HASH}}
+    url = (PS_GQL_URL + "?operationName=categoryGridRetrieve&variables="
+           + urllib.parse.quote(json.dumps(variables))
+           + "&extensions=" + urllib.parse.quote(json.dumps(ext)))
+    _, raw, _ = _request(url, headers=PS_HEADERS, timeout=40, retries=0)
+    d = json.loads(raw.decode("utf-8", "replace"))
+    if d.get("errors"):
+        raise StoreError("GraphQL: " + str(d["errors"][0].get("message"))[:120])
+    return (d.get("data") or {}).get("categoryGridRetrieve") or {}
+
+
+def _ps_image(p):
+    media = p.get("media") or []
+    for role in PS_IMG_ROLES:
+        for m in media:
+            if m.get("type") == "IMAGE" and m.get("role") == role and m.get("url"):
+                return m["url"]
+    for m in media:
+        if m.get("type") == "IMAGE" and m.get("url"):
+            return m["url"]
+    return ""
+
+
+def _ps_deal_item(p):
+    """categoryGridRetrieve 상품 → 기존 deals 항목 형식. 할인 중이 아니면 None."""
+    pr = p.get("price") or {}
+    base = krw(pr.get("basePrice"))
+    disc_p = krw(pr.get("discountedPrice"))
+    if not base or disc_p is None or disc_p >= base:
+        return None
+    pct = round((base - disc_p) * 100 / base)
+    if pct <= 0:
+        return None
+    return {
+        "id": f"ps-{p.get('id')}",
+        "store": "playstation",
+        "store_name": "플레이스테이션",
+        "title": p.get("name"),
+        "name": p.get("name"),
+        "price": disc_p,
+        "original_price": base,
+        "discount": pct,
+        "discount_text": pr.get("discountText"),
+        "endIso": None,
+        "platforms": p.get("platforms") or [],
+        "image": _ps_image(p),
+        "url": f"https://store.playstation.com/ko-kr/product/{p.get('id')}",
+    }
+
+
+def fetch_playstation_deals(max_pages_per_cat: int = PS_MAX_PAGES_PER_CAT, size: int = PS_PAGE_SIZE):
+    """플레이스테이션 스토어 할인 전체 — 공식 GraphQL categoryGridRetrieve.
+    PS5 전체 + PS4 전체 카테고리를 size/offset 페이지네이션(pageInfo.isLast까지)으로 끝까지
+    훑어 할인 상품만 모으고, 할인 기획전 카테고리도 합친다(중복은 id로 제거).
+    오류·차단 시 모은 것만 반환하고 meta에 중단 사유를 남긴다.
     """
-    out, seen = [], set()
-    meta = {"total": None, "pages_ok": 0, "error": None, "complete": False}
-    for page in range(max_pages):
-        variables = {
-            "id": PS_SALES_CATEGORY,
-            "pageArgs": {"size": size, "offset": page * size},
-            "sortBy": None, "filterBy": [], "facetOptions": [],
-        }
-        ext = {"persistedQuery": {"version": 1, "sha256Hash": PS_GQL_HASH}}
-        url = (PS_GQL_URL + "?operationName=categoryGridRetrieve&variables="
-               + urllib.parse.quote(json.dumps(variables))
-               + "&extensions=" + urllib.parse.quote(json.dumps(ext)))
-        try:
-            _, raw, _ = _request(url, headers=PS_HEADERS, retries=0)
-            d = json.loads(raw.decode("utf-8", "replace"))
-        except Exception as e:
-            meta["error"] = str(e)
+    out, seen, visited = [], set(), set()
+    meta = {"total": None, "pages_ok": 0, "error": None, "complete": False, "categories": {}}
+    sources = [(label, cid, max_pages_per_cat) for label, cid in PS_CATEGORIES]
+    sources.append(("SALE", PS_SALES_CATEGORY, PS_SALES_MAX_PAGES))
+    for label, cid, mpages in sources:
+        if meta["error"]:
             break
-        if d.get("errors"):
-            meta["error"] = "GraphQL: " + str(d["errors"][0].get("message"))[:120]
-            break
-        cat = (d.get("data") or {}).get("categoryGridRetrieve") or {}
-        products = cat.get("products") or []
-        meta["pages_ok"] += 1
-        for p in products:
-            pid = p.get("id")
-            if pid in seen:
-                continue
-            seen.add(pid)
-            pr = p.get("price") or {}
-            base = krw(pr.get("basePrice"))
-            disc_p = krw(pr.get("discountedPrice"))
-            if base is None or disc_p is None or disc_p >= base:
-                continue
-            pct = round((base - disc_p) * 100 / base) if base else 0
-            img = ""
-            for m in p.get("media") or []:
-                if m.get("type") == "IMAGE" and m.get("role") in ("GAMEHUB_COVER_ART", "PORTRAIT_BANNER", "FOUR_BY_THREE_BANNER"):
-                    img = m.get("url") or ""
-                    break
-            out.append({
-                "id": f"ps-{p.get('id')}",
-                "store": "playstation",
-                "store_name": "플레이스테이션",
-                "title": p.get("name"),
-                "name": p.get("name"),
-                "price": disc_p,
-                "original_price": base,
-                "discount": pct,
-                "discount_text": pr.get("discountText"),
-                "endIso": None,
-                "platforms": p.get("platforms") or [],
-                "image": img,
-                "url": f"https://store.playstation.com/ko-kr/product/{p.get('id')}",
-            })
-        pi = cat.get("pageInfo") or {}
-        if meta["total"] is None and pi.get("totalCount") is not None:
-            meta["total"] = int(pi["totalCount"])
-        if pi.get("isLast") or not products:
-            meta["complete"] = True
-            break
+        offset = 0
+        for _ in range(mpages):
+            try:
+                cat = _ps_grid(cid, offset, size)
+            except Exception as e:
+                meta["error"] = f"{label}: {e}"
+                break
+            products = cat.get("products") or []
+            pi = cat.get("pageInfo") or {}
+            meta["pages_ok"] += 1
+            if pi.get("totalCount") is not None:
+                meta["categories"][label] = int(pi["totalCount"])
+            for p in products:
+                pid = p.get("id")
+                if not pid or pid in visited:
+                    continue
+                visited.add(pid)
+                item = _ps_deal_item(p)
+                if item is None or item["id"] in seen:
+                    continue
+                seen.add(item["id"])
+                out.append(item)
+            if pi.get("isLast") or not products:
+                break
+            offset += len(products)
+            tc = pi.get("totalCount")
+            if tc is not None and offset >= int(tc):
+                break
+    if meta["categories"]:
+        meta["total"] = sum(v for v in meta["categories"].values() if v)
+    meta["complete"] = bool(meta["error"] is None and len(meta["categories"]) == len(sources) and meta["pages_ok"] > 0)
     return out, meta
 
 
@@ -934,11 +1003,13 @@ def _collect_nintendo():
 def _collect_playstation():
     try:
         deals, meta = fetch_playstation_deals()
-        detail = f"공식 GraphQL categoryGridRetrieve(ko-kr 할인 카테고리, 200개×{meta.get('pages_ok', 0)}페이지)"
-        if meta.get("total") is not None:
-            detail += f" · 카테고리 전체 {meta['total']}건 중 할인 {len(deals)}건"
-            if not meta.get("complete"):
-                detail += " (상한/차단으로 부분 수집)"
+        cats = meta.get("categories") or {}
+        detail = (f"공식 GraphQL categoryGridRetrieve(PS5 전체 {cats.get('PS5', '?')} + PS4 전체 {cats.get('PS4', '?')} "
+                  f"+ 할인 기획전 {cats.get('SALE', '?')}, {PS_PAGE_SIZE}개×{meta.get('pages_ok', 0)}페이지) · "
+                  f"카테고리 전체 {meta['total']}건 중 할인 {len(deals)}건" if meta.get("total") is not None else
+                  f"공식 GraphQL categoryGridRetrieve({PS_PAGE_SIZE}개×{meta.get('pages_ok', 0)}페이지) · 할인 {len(deals)}건")
+        if meta.get("total") is not None and not meta.get("complete"):
+            detail += " (상한/차단으로 부분 수집)"
         if meta.get("error"):
             detail += f" · 중단 사유: {meta['error']}"
         return deals, {"ok": bool(deals), "count": len(deals), "total": meta.get("total"),
