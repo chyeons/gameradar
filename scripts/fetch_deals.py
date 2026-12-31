@@ -465,17 +465,17 @@ def fetch_nintendo_deals():
     out = []
     for it in seed:
         p = prices.get(str(it["id"]))
-        if not p or p.get("sales_status") == "not_found":
+        if not p or p.get("sales_status") in ("not_found", "sales_termination"):
             continue
         reg = int((p.get("regular_price") or {}).get("raw_value") or 0)
         dp = p.get("discount_price") or {}
-        disc_val = int(dp.get("raw_value") or 0) if dp else None
-        if disc_val is None:
-            price, discount, end = reg, 0, None
-        else:
-            price = disc_val
-            discount = round((reg - disc_val) * 100 / reg) if reg > 0 else 0
-            end = to_kst_iso(dp.get("end_datetime"))
+        disc_val = int(dp.get("raw_value") or 0) if dp and dp.get("raw_value") is not None else None
+        # 할인 중이 아닌 타이틀은 시드(4,500여 개)에 포함돼 있어도 할인 목록(deals)에는 넣지 않는다.
+        if disc_val is None or reg <= 0:
+            continue
+        price = disc_val
+        discount = round((reg - disc_val) * 100 / reg) if reg > 0 else 0
+        end = to_kst_iso(dp.get("end_datetime"))
         out.append({
             "id": f"nintendo-{it['id']}",
             "store": "nintendo",
@@ -563,67 +563,83 @@ def fetch_playstation_deals(max_pages: int = 2, size: int = 100):
 STOVE_SEARCH_URL = "https://api.onstove.com/store/v2.0/products/search"
 STOVE_HEADERS = {
     "Origin": "https://store.onstove.com",
-    "Referer": "https://store.onstove.com/ko/store/search",
+    "Referer": "https://store.onstove.com/ko/store/search?on_discount=true",
     "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "ko-KR,ko;q=0.9",
+    # STOVE 스토어 웹 클라이언트가 보내는 필수 헤더. 이게 없으면 서버에서 코드 97999만 돌아온다.
+    "X-Nation": "KR",
+    "X-Timezone": "Asia/Seoul",
+    "X-Utc-Offset": "540",
+    "X-Lang": "ko",
+    "X-Client-Lang": "ko-KR",
+    "X-Device-Type": "PC",
 }
+STOVE_PAGE_SIZE = 100
+STOVE_MAX_PAGES = 12
 
 
-def fetch_stove_deals(limit: int = 40):
-    """STOVE 할인 목록(공식 검색 API). 서버 IP에서 API가 오류를 내면 StoreError."""
-    params = {
-        "q": "", "currency_code": "KRW", "page": 1, "size": limit,
-        "direction": "SCORE", "on_discount": "true",
-        "tag_aggregation_size": 0, "genre_aggregation_size": 0,
-    }
-    url = STOVE_SEARCH_URL + "?" + urllib.parse.urlencode(params)
-    _, raw, _ = _request(url, headers=STOVE_HEADERS)
-    d = json.loads(raw.decode("utf-8", "replace"))
-    if isinstance(d, dict) and d.get("code") not in (None, 0, 200):
-        raise StoreError(f"검색 API 오류 코드 {d.get('code')}: {d.get('message')}")
-    items = None
-    if isinstance(d, dict):
-        for key in ("products", "items", "list", "contents", "games"):
-            v = d.get(key)
-            if isinstance(v, list):
-                items = v
-                break
-            if isinstance(v, dict):
-                for k2 in ("products", "items", "list", "contents"):
-                    if isinstance(v.get(k2), list):
-                        items = v[k2]
-                        break
-            if items is not None:
-                break
-        if items is None and isinstance(d.get("data"), dict):
-            for k2 in ("products", "items", "list", "contents"):
-                if isinstance(d["data"].get(k2), list):
-                    items = d["data"][k2]
-                    break
-    if items is None:
-        raise StoreError("검색 API 응답 형식 미확인")
+def _ms_to_kst_iso(ms):
+    try:
+        return to_kst_iso(datetime.fromtimestamp(int(ms) / 1000, tz=timezone.utc).isoformat())
+    except Exception:
+        return None
+
+
+def fetch_stove_deals(max_pages: int = STOVE_MAX_PAGES, page_size: int = STOVE_PAGE_SIZE):
+    """STOVE 할인·무료 목록 전체(공식 검색 API, on_discount=true).
+    페이지당 100개, 962건이면 10페이지. 응답은 value.contents[] + amount{KRW, discount_rate,
+    original_price, sales_price, discount_period{end(ms)}}.
+    """
     out = []
-    for it in items[:limit]:
-        amt = it.get("amount") or {}
-        orig = krw(it.get("original_price") if it.get("original_price") is not None else amt.get("originalPrice"))
-        price = krw(it.get("sales_price") if it.get("sales_price") is not None else (it.get("price") if it.get("price") is not None else amt.get("salesPrice")))
-        pct = it.get("discount_rate") if it.get("discount_rate") is not None else it.get("discount")
-        if pct is None:
-            pct = amt.get("discountRate") or (round((orig - price) * 100 / orig) if orig and price is not None else 0)
-        name = it.get("product_name") or it.get("name") or it.get("title")
-        no = it.get("product_no") or it.get("id")
-        out.append({
-            "id": f"stove-{no}",
-            "store": "stove",
-            "store_name": "STOVE",
-            "title": name,
-            "name": name,
-            "price": price,
-            "original_price": orig,
-            "discount": int(pct or 0),
-            "endIso": None,
-            "image": it.get("title_image_rectangle") or it.get("image") or "",
-            "url": f"https://store.onstove.com/ko/games/{no}",
-        })
+    page = 1
+    total_pages = 1
+    while page <= max_pages:
+        params = {
+            "q": "", "currency_code": "KRW", "page": page, "size": page_size,
+            "direction": "SCORE", "on_discount": "true",
+            "tag_aggregation_size": 0, "genre_aggregation_size": 0,
+        }
+        url = STOVE_SEARCH_URL + "?" + urllib.parse.urlencode(params)
+        _, raw, _ = _request(url, headers=STOVE_HEADERS)
+        d = json.loads(raw.decode("utf-8", "replace"))
+        if isinstance(d, dict) and d.get("code") not in (None, 0, 200):
+            raise StoreError(f"검색 API 오류 코드 {d.get('code')}: {d.get('message')}")
+        val = d.get("value") if isinstance(d, dict) else None
+        if not isinstance(val, dict):
+            raise StoreError("검색 API 응답 형식 미확인")
+        items = val.get("contents") or []
+        total_pages = int(val.get("total_pages") or 1)
+        for it in items:
+            amt = it.get("amount") or {}
+            if amt.get("currency") not in (None, "KRW"):
+                continue
+            orig = krw(amt.get("original_price"))
+            price = krw(amt.get("sales_price"))
+            if price is None:
+                price = orig
+            pct = amt.get("discount_rate")
+            if pct is None:
+                pct = round((orig - price) * 100 / orig) if orig and price is not None else 0
+            dp = amt.get("discount_period") or {}
+            name = it.get("product_name") or it.get("name") or it.get("title")
+            no = it.get("product_no") or it.get("id")
+            out.append({
+                "id": f"stove-{no}",
+                "store": "stove",
+                "store_name": "STOVE",
+                "title": name,
+                "name": name,
+                "price": price,
+                "original_price": orig,
+                "discount": int(pct or 0),
+                "endIso": _ms_to_kst_iso(dp.get("end")) if dp.get("end") else None,
+                "product_type": it.get("product_type"),
+                "image": it.get("title_image_rectangle") or it.get("title_image_square") or it.get("image") or "",
+                "url": f"https://store.onstove.com/ko/games/{no}",
+            })
+        if not items or page >= total_pages:
+            break
+        page += 1
     return out
 
 
@@ -696,9 +712,10 @@ def main():
     nintendo_note = None
     try:
         nintendo_deals, nintendo_note = fetch_nintendo_deals()
+        seed_n = len(load_nintendo_seed())
         status["nintendo"] = {
             "ok": bool(nintendo_deals), "count": len(nintendo_deals),
-            "detail": "공식 가격 API(api.ec.nintendo.com/v1/price?country=KR) nsuid 시드 기반"
+            "detail": f"공식 가격 API(api.ec.nintendo.com/v1/price?country=KR) nsuid 시드 {seed_n}개 중 할인 {len(nintendo_deals)}개"
                       + (f" · {nintendo_note}" if nintendo_note else ""),
         }
     except Exception as e:
@@ -717,18 +734,25 @@ def main():
     # --- STOVE 목록 ---
     stove_list_error = None
     try:
-        stove_deals = fetch_stove_deals(40)
-        status["stove"] = {"ok": bool(stove_deals), "count": len(stove_deals), "detail": "공식 검색 API(on_discount=true)"}
+        stove_deals = fetch_stove_deals()
+        status["stove"] = {"ok": bool(stove_deals), "count": len(stove_deals),
+                            "detail": f"공식 검색 API(on_discount=true, size={STOVE_PAGE_SIZE}, 전체 페이지 수집)"}
     except Exception as e:
         stove_deals = []
         stove_list_error = str(e)
         status["stove"] = {"ok": False, "count": 0, "error": stove_list_error}
+    stove_by_no = {}
+    for it in stove_deals:
+        no = str(it.get("id", "")).replace("stove-", "")
+        if no:
+            stove_by_no[no] = it
 
     # --- 오늘 날짜 가격 스냅샷 ---
     snapshots = {}
     catalog = load_app_catalog(ROOT) or load_app_catalog(out_dir)
     app_steam_ids = {}
     app_epic_slugs = {}
+    app_stove_nos = {}
     stove_page_ok = stove_page_fail = 0
     for blk in catalog:
         gid, store, title = blk["id"], blk["store"], blk["title"]
@@ -736,6 +760,8 @@ def main():
             app_steam_ids[blk["steam_app_id"]] = gid
         if blk.get("epic_slug"):
             app_epic_slugs[blk["epic_slug"]] = gid
+        if blk.get("stove_gameno"):
+            app_stove_nos[str(blk["stove_gameno"])] = gid
         snap = None
         if store == "steam" and blk.get("steam_app_id"):
             try:
@@ -756,12 +782,17 @@ def main():
                                 "discount": 100}
                         break
         elif store == "stove" and blk.get("stove_gameno"):
-            try:
-                snap = fetch_stove_game(blk["stove_gameno"])
-                stove_page_ok += 1
-            except Exception:
-                snap = None
-                stove_page_fail += 1
+            hit = stove_by_no.get(str(blk["stove_gameno"]))
+            if hit:
+                snap = {"price": hit.get("price"), "original_price": hit.get("original_price"),
+                        "discount": hit.get("discount"), "endIso": hit.get("endIso")}
+            else:
+                try:
+                    snap = fetch_stove_game(blk["stove_gameno"])
+                    stove_page_ok += 1
+                except Exception:
+                    snap = None
+                    stove_page_fail += 1
         if snap is None:
             snap = embedded_snap(blk)
         if snap.get("price") is None:
@@ -801,7 +832,8 @@ def main():
     for it in ps_deals:
         add_snap(it.get("id"), it, "playstation")
     for it in stove_deals:
-        add_snap(it.get("id"), it, "stove")
+        no = str(it.get("id", "")).replace("stove-", "")
+        add_snap(app_stove_nos.get(no, it.get("id")), it, "stove")
 
     if stove_list_error is not None:
         status["stove_detail"] = {"ok": stove_page_ok > 0, "app_pages_ok": stove_page_ok,
