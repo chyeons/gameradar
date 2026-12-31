@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-31T20:00:04+09:00",
+  "note": "게임레이더 '전체 게임' 탭용 스토어별 전체 카탈로그(할인 중인 게임 포함 정가 게임 전체). 항목 필드: id, store, title, price(원, 무료=0, 미상=null), original_price, discount(%), url, image, rank. file 경로는 저장소 루트 기준. complete=false는 상한·차단으로 부분 수집했다는 뜻.",
+  "total_count": 34619,
+  "total_size_bytes": 12578108,
+  "stores": {
+    "nintendo": {
+      "count": 4521,
+      "total_reported": 4861,
+      "updated_at": "2026-12-31T19:50:04+09:00",
+      "file": "catalog/nintendo.json",
+      "size_bytes": 1772786,
+      "complete": true,
+      "note": "공식 카탈로그 API(www.nintendo.com/kr/api/software?sftab=all, 24개×203페이지) 보고 4861행 · 받은 행 4861개 중 페이지 경계 중복 377행 제거 → 고유 4484개 + 시드(scripts/nintendo_kr_ids.json) 전용 보충 39개 = 4521개. 가격은 공식 가격 API(api.ec.nintendo.com/v1/price, 50개씩 90배치 성공/0실패). 가격 미상 171건(미출시·패키지 전용·판매종료 등)은 price=null."
+    },
+    "stove": {
+      "count": 5584,
+      "total_reported": 5608,
+      "updated_at": "2026-12-31T19:54:34+09:00",
+      "file": "catalog/stove.json",
+      "size_bytes": 1740631,
+      "complete": true,
+      "note": "STOVE 공식 검색 API(api.onstove.com/store/v2.0/products/search, on_discount 없이 전체, 100개×57페이지) 보고 5608건 · 수집 5584건(중복 1건·식별자 없음 0건 제외). 가격 항목이 없는 STOVE 플랫폼 무료 게임 10건은 price=null."
+    },
+    "epic": {
+      "count": 7978,
+      "total_reported": 7978,
+      "updated_at": "2026-12-31T19:54:34+09:00",
+      "file": "catalog/epic.json",
+      "size_bytes": 2663861,
+      "complete": true,
+      "note": "Epic 공식 GraphQL searchStore(onSale 필터 없음 = 전체, games/edition/base 본편, locale=ko, country=KR, 40개×200페이지) 보고 7978건 · 수집 7978건. 할인 중인 게임은 할인가·할인율 포함, 무료 게임은 price=0. 이 중 1페이지는 스토어 매핑 정보 404 오류로 매핑 없이 재조회(해당 페이지 URL은 urlSlug 기준이라 일부 덜 친절한 주소일 수 있음)."
+    },
+    "playstation": {
+      "count": 10587,
+      "total_reported": 10587,
+      "updated_at": "2026-12-31T19:54:34+09:00",
+      "file": "catalog/ps.json",
+      "size_bytes": 4460145,
+      "complete": true,
+      "note": "PlayStation Store 공식 GraphQL categoryGridRetrieve — PS5 전체(7049) + PS4 전체(3538) 두 카테고리 합집합(중복 제거 0건), 200개×54페이지 · 수집 10587건. 참고: 스토어 '전체 게임' 개념 카테고리는 8012개(개념 단위라 가격 필드 없음). 가격 미상 275건은 price=null."
+    },
+    "steam": {
+      "count": 5949,
+      "total_reported": 6012,
+      "updated_at": "2026-12-31T20:00:04+09:00",
+      "file": "catalog/steam_top.json",
+      "size_bytes": 1940685,
+      "complete": true,
+      "note": "Steam 공식 검색(store.steampowered.com/search/results, category1=998 games, cc=kr, filter=topsellers, specials 필터 없음, 100개×61페이지) 인기순 상위 — topsellers 전체 보고 6012건 중 5949건 수집 (전체). 그 밖의 10만+ 게임은 앱에서 Steam 공식 검색 API 실시간 조회로 커버 예정. 실행 중 목록 순위가 바뀌어 생긴 페이지 경계 중복 63건 제외. 직전 실행에서 5939건을 이어받아 start=6000부터 재개."
+    }
+  }
+}
