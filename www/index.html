@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>게임레이더</title>
+<style>
+  :root {
+    --ground: #F3F7FB;
+    --card: #FFFFFF;
+    --fill: #EDF3F9;
+    --text: #111827;
+    --quiet: #5C6B7A;
+    --faint: #8FA0B2;
+    --key: #1B8EF2;
+    --on-key: #FFFFFF;
+    --ok: #15803D;
+    --ok-bg: #E8F7EE;
+    --warn: #B45309;
+    --warn-bg: #FEF3E2;
+    --urgent: #C81E1E;
+    --urgent-bg: #FDECEC;
+    --scrim: rgb(10 18 28 / .56);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E141B;
+      --card: #161F2A;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F2F6FA;
+      --quiet: #A3B3C4;
+      --faint: #6D7F91;
+      --key: #4DA8FF;
+      --on-key: #081523;
+      --ok: #4ADE80;
+      --ok-bg: rgb(74 222 128 / .14);
+      --warn: #FBBF24;
+      --warn-bg: rgb(251 191 36 / .15);
+      --urgent: #F87171;
+      --urgent-bg: rgb(248 113 113 / .16);
+      --scrim: rgb(0 0 0 / .72);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  body.sheet-open { overflow: hidden; }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 2px 2px;
+    color: var(--text);
+  }
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .hero-pic {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .hero-summary {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    background: var(--card);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hero-summary strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 140ms ease-out, color 140ms ease-out;
+  }
+  .tab-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .disc-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: var(--urgent-bg);
+    color: var(--urgent);
+  }
+  .deal-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 40px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 150ms ease-out;
+  }
+  .card.claimed { opacity: .66; }
+  .cover-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--fill);
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .cover-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cover-btn:active img { opacity: .9; }
+  .cover-badges {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .cover-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgb(15 23 42 / .78);
+    color: #FFFFFF;
+    backdrop-filter: blur(4px);
+  }
+  .cover-pill.urgent { background: rgb(200 30 30 / .9); }
+  .cover-pill.ko { background: rgb(21 128 61 / .9); }
+  .card-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .title-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    transition: opacity 120ms ease-out;
+  }
+  .title-btn:active { opacity: .65; }
+  .title-hint {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .game-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .game-price {
+    font-size: 13px;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .strike { text-decoration: line-through; color: var(--faint); }
+  .free { font-weight: 700; color: var(--key); }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .badge.urgent { background: var(--urgent-bg); color: var(--urgent); }
+  .badge.soon { background: var(--warn-bg); color: var(--warn); }
+  .badge.ko { background: var(--ok-bg); color: var(--ok); }
+  .check-btn {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    margin: -6px -8px 0 0;
+    transition: transform 120ms ease-out;
+  }
+  .check-btn:active { transform: scale(.92); }
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 1.5px solid var(--faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    transition: background 120ms ease-out, border-color 120ms ease-out;
+  }
+  .check-btn[aria-pressed="true"] .check-box {
+    background: var(--key);
+    border-color: var(--key);
+    color: var(--on-key);
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-go {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn-go:active { transform: scale(.97); opacity: .9; }
+  .btn-go.claimed-link {
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .btn-detail {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .btn-detail:active { transform: scale(.96); }
+  .empty {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 18px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: center;
+    line-height: 1.5;
+    padding: 4px 6px 0;
+  }
+  .legal-note {
+    font-size: 11.5px;
+    color: var(--quiet);
+    text-align: center;
+    line-height: 1.5;
+    margin: 4px 0 0;
+  }
+  .ask-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .ask-link {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Detail sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--scrim);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+  }
+  .sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sheet {
+    background: var(--card);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(24px);
+    transition: transform 200ms ease-out;
+    box-shadow: 0 12px 36px rgb(0 0 0 / .28);
+  }
+  .sheet-backdrop.open .sheet { transform: translateY(0); }
+  .sheet-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--fill);
+    flex-shrink: 0;
+  }
+  .gallery {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    background: var(--fill);
+    position: relative;
+  }
+  .gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-video-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+  }
+  .gallery-video-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(8 14 22 / .55) 0%, rgb(8 14 22 / .18) 50%, rgb(8 14 22 / .12) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gallery-play-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: rgb(27 142 242 / .92);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+    transition: transform 120ms ease-out;
+  }
+  .gallery-video-link:active .gallery-play-btn { transform: scale(.92); }
+  .gallery-video-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgb(8 14 22 / .72);
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+  .gallery-counter {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgb(15 23 42 / .72);
+    color: #FFFFFF;
+    pointer-events: none;
+  }
+  .gallery-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .gallery-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .45);
+    transition: width 140ms ease-out, background 140ms ease-out;
+  }
+  .gallery-dot.active {
+    width: 16px;
+    background: #FFFFFF;
+  }
+  .video-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .video-card:active { transform: scale(.98); opacity: .88; }
+  .video-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--key);
+    color: var(--on-key);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .video-copy { flex: 1; min-width: 0; }
+  .video-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .video-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .sheet-close {
+    appearance: none;
+    border: 0;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgb(15 23 42 / .72);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+  .sheet-scroll {
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sheet-title {
+    margin: 6px 0 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .sheet-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sheet-facts {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
+  }
+  .fact-lbl {
+    font-size: 11.5px;
+    color: var(--quiet);
+    margin-bottom: 2px;
+  }
+  .fact-val {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .sheet-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 6px;
+  }
+  .sheet-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.6;
+  }
+  .sheet-tips {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--quiet);
+    line-height: 1.6;
+  }
+  .cover-pill.rank {
+    background: rgb(250 204 21 / .92);
+    color: #111827;
+    font-weight: 800;
+  }
+  .sheet-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    background: var(--fill);
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .sheet-tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    height: 36px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .sheet-tab-btn.active {
+    background: var(--card);
+    color: var(--text);
+  }
+  .price-chart-box {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 12px 8px;
+  }
+  .price-chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .price-chart-head strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .price-chart-svg {
+    width: 100%;
+    height: 150px;
+    display: block;
+  }
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--fill);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .price-table th,
+  .price-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgb(148 163 184 / .16);
+    text-align: left;
+  }
+  .price-table tr:last-child td { border-bottom: 0; }
+  .price-table td.num,
+  .price-table th.num {
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .price-table th {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .price-good { color: var(--ok); }
+  .price-warn { color: var(--warn); }
+  .history-note {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    background: var(--fill);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .sheet-footer {
+    display: flex;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  @media (min-width: 640px) {
+    .list { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .sheet-backdrop { align-items: center; padding: 20px; }
+    .sheet { border-radius: 24px; max-height: 86vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-left">
+      <span class="hero-pic" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:22px;">🎮</span>
+      <h1 class="hero-title">게임레이더</h1>
+    </div>
+    <div class="hero-summary" id="hero-stats"></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="메인 탭">
+    <button class="tab-btn active" type="button" data-tab="deals">PC·콘솔 할인</button>
+    <button class="tab-btn" type="button" data-tab="free">무료 배포</button>
+  </div>
+
+  <nav class="filters" aria-label="플랫폼 필터" id="filters"></nav>
+
+  <main class="list" id="game-list"></main>
+
+  <div class="ask-bar">
+    <a class="ask-link" href="prompt:게임레이더 목록을 최신 무료 게임으로 새로고침해 줘">최신 목록 업데이트 요청</a>
+  </div>
+  <p class="legal-note">본 앱은 각 스토어의 공식 제휴 앱이 아니며, 게임 이미지·상표권은 각 개발사/배급사에 있습니다.</p>
+
+  <p class="note">게임 이미지나 제목을 누르면 상세 정보를 크게 볼 수 있어요.<br>체크 상태는 자동 저장되며, 스팀·스토브는 오늘 밤 21:13 첫 점검부터 반영돼요.</p>
+</div>
+
+<div class="sheet-backdrop" id="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-cover">
+      <div class="gallery" id="sheet-gallery"></div>
+      <div class="gallery-dots" id="sheet-dots"></div>
+      <span class="gallery-counter" id="sheet-counter">1 / 1</span>
+      <button class="sheet-close" type="button" aria-label="닫기" id="sheet-close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="sheet-scroll">
+      <div>
+        <div class="sheet-meta" id="sheet-meta"></div>
+        <h2 class="sheet-title" id="sheet-title"></h2>
+      </div>
+      <div class="sheet-tabs" id="sheet-tabs" style="display:none;">
+        <button class="sheet-tab-btn active" type="button" data-sheet-tab="info">게임 정보</button>
+        <button class="sheet-tab-btn" type="button" data-sheet-tab="history">가격 이력</button>
+      </div>
+      <div id="sheet-pane-info" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sheet-facts" id="sheet-facts"></div>
+        <div>
+          <h3 class="sheet-section-title">게임 소개</h3>
+          <p class="sheet-text" id="sheet-detail"></p>
+        </div>
+        <div>
+          <h3 class="sheet-section-title">수령 및 참고</h3>
+          <ul class="sheet-tips" id="sheet-tips"></ul>
+        </div>
+      </div>
+      <div id="sheet-pane-history" style="display:none; flex-direction:column; gap:12px;">
+        <div class="price-chart-box">
+          <div class="price-chart-head">
+            <strong>가격 추이 (예시)</strong>
+            <span>점선: 역대 최저가</span>
+          </div>
+          <div id="sheet-price-chart"></div>
+        </div>
+        <table class="price-table" id="sheet-price-table"></table>
+        <div>
+          <h3 class="sheet-section-title">최근 할인 기록 (예시)</h3>
+          <table class="price-table" id="sheet-history-rows"></table>
+        </div>
+        <div class="history-note" id="sheet-history-note"></div>
+      </div>
+      <div class="sheet-footer">
+        <button class="btn-detail" type="button" id="sheet-claim-btn"></button>
+        <a class="btn-go" id="sheet-go" href="#">공식 스토어 열기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAMES = [
+  {
+    id: "epic-another-crabs-treasure",
+    store: "epic",
+    storeName: "에픽게임즈",
+    title: "Another Crab's Treasure",
+    image: "images/epic-another-crabs-treasure.jpg",
+    gallery: [
+      "images/epic-another-crabs-treasure.jpg",
+      "images/epic-another-crabs-treasure-shot-1.jpg",
+      "images/epic-another-crabs-treasure-shot-2.jpg",
+      "images/epic-another-crabs-treasure-shot-3.jpg",
+      "images/epic-another-crabs-treasure-shot-4.jpg"
+    ],
+    videoUrl: "https://www.youtube.com/watch?v=l_lR8Rbqbq0",
+    videoTitle: "공식 런칭 트레일러 보기 (1:23)",
+    genre: "소울라이크 · 액션 어드벤처",
+    mode: "싱글 플레이",
+    desc: "소라게 크릴이 쓰레기를 등딱지 삼아 껍질을 되찾는 소울라이크 액션 어드벤처.",
+    detail: "화려하고 유쾌한 바닷속 세계를 배경으로 하지만 전투 손맛은 제법 묵직한 소울라이크 액션 게임이에요. 캔, 컵 같은 주변 쓰레기를 껍질 삼아 방어력과 고유 기술을 바꿔 가며 싸웁니다. 난이도 보조 옵션도 있어서 스토리 위주로 가볍게 즐길 수도 있어요.",
+    tips: [
+      "폰·PC 웹 브라우저에서 에픽 로그인 후 '받기' → 0원 주문하면 영구 소장돼요.",
+      "연말 일일 무료 배포라 2027-01-01 새벽 1시에 다른 게임으로 바뀌어요.",
+      "한국어 자막을 공식 지원해요."
+    ],
+    originalPrice: "32,000원",
+    worthKrw: 32000,
+    ko: true,
+    deadline: "2027-01-01 01:00 마감",
+    urgency: "urgent",
+    url: "https://store.epicgames.com/ko/p/another-crabs-treasure-643c46",
+    presetClaimed: true
+  },
+  {
+    id: "stove-gigabash",
+    store: "stove",
+    storeName: "스토브",
+    title: "기가배시 (GigaBash)",
+    image: "images/stove-gigabash.jpg",
+    gallery: [
+      "images/stove-gigabash.jpg",
+      "images/stove-gigabash-shot-1.jpg",
+      "images/stove-gigabash-shot-2.jpg",
+      "images/stove-gigabash-shot-3.jpg",
+      "images/stove-gigabash-shot-4.jpg"
+    ],
+    videoUrl: "https://www.youtube.com/watch?v=kJUeC8NqQqo",
+    videoTitle: "공식 런칭 트레일러 보기 (1:19)",
+    genre: "괴수 난투 액션",
+    mode: "1~4인 로컬/온라인 대전",
+    desc: "거대한 괴수나 메카가 되어 도시 건물을 부수며 싸우는 시원한 1~4인 난투 액션.",
+    detail: "고전 괴수 특촬물 감성에 파티 격투 게임의 타격감을 더한 액션 게임이에요. 스토리 캠페인 4종과 아케이드, 4인 난투, 2대2 팀전까지 혼자서도 여럿이서도 즐기기 좋습니다. 스토브 유저 평가도 매우 긍정적이에요.",
+    tips: [
+      "스토브 웹 스토어에서 로그인 후 '바로구매' 0원 결제로 영구 소장할 수 있어요.",
+      "종료일이 따로 표기돼 있지 않아 스토어 사정에 따라 조기 종료될 수 있어요.",
+      "한국어 공식 지원! 같은 페이지의 무료 DLC도 함께 챙겨 두세요."
+    ],
+    originalPrice: "15,000원",
+    worthKrw: 15000,
+    ko: true,
+    deadline: "종료일 미표기 · 조기 종료 주의",
+    urgency: "soon",
+    url: "https://store.onstove.com/ko/games/3515"
+  },
+  {
+    id: "stove-tasty-love",
+    store: "stove",
+    storeName: "스토브",
+    title: "맛있는 사랑",
+    image: "images/stove-tasty-love.jpg",
+    genre: "비주얼 노벨 · 메타픽션",
+    mode: "싱글 플레이",
+    desc: "비대면 메신저 연애를 소재로 한 독특한 메타픽션 비주얼 노벨.",
+    detail: "일반적인 달달한 미연시와는 결이 다른 메타픽션 비주얼 노벨이에요. 짧고 강렬한 전개를 좋아하시는 분들 사이에서 입소문이 난 작품이고, IF 미연시 DLC도 1월 3일경까지 함께 무료로 풀려 있어요.",
+    tips: [
+      "스토브 웹 스토어에서 0원 결제로 영구 소장할 수 있어요.",
+      "본편은 종료일 미표기, 관련 DLC(IF - 미연시)는 ~1/3경 마감 예정이에요."
+    ],
+    originalPrice: "16,000원",
+    worthKrw: 16000,
+    ko: true,
+    deadline: "종료일 미표기 · DLC ~1/3",
+    urgency: "normal",
+    url: "https://store.onstove.com/ko/games/994"
+  },
+  {
+    id: "stove-4m33s",
+    store: "stove",
+    storeName: "스토브",
+    title: "우리들의 4분 33초",
+    image: "images/stove-4m33s.png",
+    genre: "비주얼 노벨",
+    mode: "싱글 플레이",
+    desc: "등교를 거부하고 집에 있던 주인공 앞에 찾아온 불청객과 벌어지는 이야기.",
+    detail: "가볍게 읽기 좋은 한국어 비주얼 노벨 인디 작품이에요. 스토브 라운지에서도 무료 추천작으로 자주 언급됩니다.",
+    tips: [
+      "2027-01-03(일)경 마감 예정이라 관심 있으면 미리 받아 두세요.",
+      "스토브 웹 스토어에서 0원 결제로 영구 등록돼요."
+    ],
+    originalPrice: "5,900원",
+    worthKrw: 5900,
+    ko: true,
+    deadline: "2027-01-03경 마감",
+    urgency: "soon",
+    url: "https://store.onstove.com/ko/games/4343"
+  },
+  {
+    id: "epic-two-skateboards",
+    store: "epic",
+    storeName: "에픽게임즈",
+    title: "Two Skateboards Driving Simulator",
+    image: "images/epic-two-skateboards.jpg",
+    genre: "캐주얼 · 시뮬레이터",
+    mode: "싱글 플레이 (컨트롤러 지원)",
+    desc: "두 스케이터가 손잡고 장애물 코스를 통과하는 가벼운 캐주얼 시뮬레이터.",
+    detail: "손을 맞잡은 두 스케이터를 동시에 조종해 넘어지지 않고 결승선까지 통과하는 소규모 인디 게임이에요. 보드·바퀴 같은 커스터마이징 요소가 있고, 사양이 낮아 가벼운 PC에서도 잘 돌아갑니다.",
+    tips: [
+      "일일 무료 배포와 별개인 기간 한정 무료라 2027-01-11 오전까지 넉넉해요.",
+      "영어 인터페이스만 지원하지만 조작이 단순해요."
+    ],
+    originalPrice: "약 2,600원 ($1.99)",
+    worthKrw: 2600,
+    ko: false,
+    deadline: "2027-01-11 오전 마감",
+    urgency: "normal",
+    url: "https://store.epicgames.com/p/two-skateboards-driving-simulator-c0ea1f"
+  },
+  {
+    id: "stove-infinite-road",
+    store: "stove",
+    storeName: "스토브",
+    title: "무한의 도로",
+    image: "images/stove-infinite-road.png",
+    genre: "도트 · 캐주얼",
+    mode: "싱글 플레이",
+    desc: "끝없이 펼쳐진 픽셀 도로 위에서 한계를 시험하는 가벼운 캐주얼 게임.",
+    detail: "잠깐 5분~10분 킬링타임으로 돌리기 좋은 도트 스타일 캐주얼 신작이에요. 복잡한 규칙 없이 바로 시작할 수 있습니다.",
+    tips: [
+      "2027-01-03(일)경 마감 예정이에요.",
+      "스토브 웹 스토어에서 0원 결제로 받을 수 있어요."
+    ],
+    originalPrice: "1,100원",
+    worthKrw: 1100,
+    ko: true,
+    deadline: "2027-01-03경 마감",
+    urgency: "soon",
+    url: "https://store.onstove.com/ko/games/104137"
+  }
+];
+
+const DEALS = [
+  {
+    id: "deal-cyberpunk-2077",
+    rank: 1,
+    store: "steam",
+    storeName: "스팀",
+    title: "Cyberpunk 2077",
+    image: "images/deal-cyberpunk.jpg",
+    gallery: [
+      "images/deal-cyberpunk.jpg",
+      "images/deal-cyberpunk-shot-1.jpg",
+      "images/deal-cyberpunk-shot-2.jpg",
+      "images/deal-cyberpunk-shot-3.jpg"
+    ],
+    videoUrl: "https://www.youtube.com/results?search_query=Cyberpunk+2077+official+trailer",
+    videoTitle: "공식 트레일러 찾아보기",
+    genre: "오픈월드 액션 RPG",
+    mode: "싱글 플레이",
+    desc: "나이트 시티를 무대로 펼쳐지는 압도적 스케일의 오픈월드 액션 RPG. 역대급 70% 할인.",
+    detail: "2.0 대규모 업데이트 이후 평가가 크게 반등한 명작 오픈월드 RPG예요. 화려한 도시 연출과 자유도 높은 전투 빌드가 강점이고, 현재 스팀 겨울 세일 70% 할인으로 2만 원 아래까지 내려왔습니다.",
+    tips: [
+      "한국어 자막·음성 모두 공식 지원해요.",
+      "스팀 겨울 세일은 2027-01-05(화) 03:00 마감 예정이에요."
+    ],
+    originalPrice: "66,000원",
+    salePrice: "19,800원",
+    discount: 70,
+    history: {
+      lowPrice: "19,800원",
+      lowRate: "-70%",
+      diffText: "역대 최저가와 동일",
+      diffGood: true,
+      saleCount: "예시 18회",
+      avgRate: "예시 -52%",
+      rows: [
+        ["2026-12 겨울 세일 (현재)", "19,800원", "-70%"],
+        ["2026-11 가을 세일 (예시)", "26,400원", "-60%"],
+        ["2026-06 여름 세일 (예시)", "33,000원", "-50%"]
+      ]
+    },
+    ko: true,
+    deadline: "겨울 세일 · -70%",
+    urgency: "urgent",
+    url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/"
+  },
+  {
+    id: "deal-elden-ring",
+    rank: 2,
+    store: "steam",
+    storeName: "스팀",
+    title: "ELDEN RING (엘든 링)",
+    image: "images/deal-elden-ring.jpg",
+    gallery: [
+      "images/deal-elden-ring.jpg",
+      "images/deal-elden-ring-shot-1.jpg",
+      "images/deal-elden-ring-shot-2.jpg",
+      "images/deal-elden-ring-shot-3.jpg"
+    ],
+    videoUrl: "https://www.youtube.com/results?search_query=ELDEN+RING+official+launch+trailer",
+    videoTitle: "공식 트레일러 찾아보기",
+    genre: "오픈월드 소울라이크 RPG",
+    mode: "싱글 · 온라인 협력",
+    desc: "프롬소프트웨어의 오픈월드 액션 RPG 대표작. 정가 대비 35% 할인 중.",
+    detail: "광활한 틈새의 땅을 자유롭게 탐험하며 보스를 공략하는 GOTY 수상작이에요. 막히면 다른 지역부터 돌며 성장해 돌아올 수 있어 기존 소울라이크보다 접근성이 좋습니다.",
+    tips: [
+      "한국어 자막 공식 지원이에요.",
+      "스팀 겨울 세일은 2027-01-05(화) 03:00 마감 예정이에요."
+    ],
+    originalPrice: "64,800원",
+    salePrice: "42,120원",
+    discount: 35,
+    history: {
+      lowPrice: "38,880원",
+      lowRate: "-40%",
+      diffText: "+3,240원 비쌈",
+      diffGood: false,
+      saleCount: "예시 11회",
+      avgRate: "예시 -33%",
+      rows: [
+        ["2026-12 겨울 세일 (현재)", "42,120원", "-35%"],
+        ["2026-06 여름 세일 (예시)", "38,880원", "-40%"],
+        ["2025-12 겨울 세일 (예시)", "45,360원", "-30%"]
+      ]
+    },
+    ko: true,
+    deadline: "겨울 세일 · -35%",
+    urgency: "soon",
+    url: "https://store.steampowered.com/app/1245620/ELDEN_RING/"
+  },
+  {
+    id: "deal-bg3",
+    rank: 3,
+    store: "steam",
+    storeName: "스팀",
+    title: "Baldur's Gate 3 (발더스 게이트 3)",
+    image: "images/deal-bg3.jpg",
+    gallery: [
+      "images/deal-bg3.jpg",
+      "images/deal-bg3-shot-1.jpg",
+      "images/deal-bg3-shot-2.jpg",
+      "images/deal-bg3-shot-3.jpg"
+    ],
+    videoUrl: "https://www.youtube.com/results?search_query=Baldurs+Gate+3+official+launch+trailer",
+    videoTitle: "공식 트레일러 찾아보기",
+    genre: "턴제 CRPG",
+    mode: "싱글 · 온라인 코옵",
+    desc: "선택에 따라 스토리가 완전히 달라지는 턴제 RPG 명작. 35% 할인 중.",
+    detail: "전투가 턴제라 멈춰 놓고 생각하며 즐기기 좋아 직장인·육아 중인 분들에게도 인기가 많아요. 방대한 볼륨과 높은 자유도로 오랫동안 두고두고 즐길 수 있습니다.",
+    tips: [
+      "한국어 자막 공식 지원이에요.",
+      "스팀 겨울 세일은 2027-01-05(화) 03:00 마감 예정이에요."
+    ],
+    originalPrice: "66,000원",
+    salePrice: "42,900원",
+    discount: 35,
+    history: {
+      lowPrice: "42,900원",
+      lowRate: "-35%",
+      diffText: "역대 최저가와 동일",
+      diffGood: true,
+      saleCount: "예시 9회",
+      avgRate: "예시 -22%",
+      rows: [
+        ["2026-12 겨울 세일 (현재)", "42,900원", "-35%"],
+        ["2026-11 가을 세일 (예시)", "52,800원", "-20%"],
+        ["2026-06 여름 세일 (예시)", "52,800원", "-20%"]
+      ]
+    },
+    ko: true,
+    deadline: "겨울 세일 · -35%",
+    urgency: "soon",
+    url: "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/"
+  }
+];
+
+let activeTab = sessionStorage.getItem("gr_tab") || "deals";
+let activeFilter = sessionStorage.getItem("fg_filter") || "all";
+if (["gog", "itch"].includes(activeFilter)) activeFilter = "all";
+let currentDetailId = null;
+
+function findItem(id) {
+  return GAMES.find(g => g.id === id) || DEALS.find(g => g.id === id) || null;
+}
+
+function isDealItem(item) {
+  return Boolean(item && item.salePrice);
+}
+
+function isClaimed(game) {
+  const saved = localStorage.getItem("claimed_" + game.id);
+  if (saved !== null) return saved === "1";
+  return Boolean(game.presetClaimed);
+}
+
+function toggleClaimed(gameId) {
+  const game = findItem(gameId);
+  if (!game) return;
+  const next = !isClaimed(game);
+  localStorage.setItem("claimed_" + gameId, next ? "1" : "0");
+  render();
+  if (currentDetailId === gameId) syncDetailClaim(game);
+}
+
+function syncDetailClaim(game) {
+  const claimed = isClaimed(game);
+  const btn = document.getElementById("sheet-claim-btn");
+  const go = document.getElementById("sheet-go");
+  if (isDealItem(game)) {
+    btn.textContent = claimed ? "찜 해제" : "찜하기";
+    go.textContent = "공식 스토어에서 가격 보기";
+  } else {
+    btn.textContent = claimed ? "수령 취소" : "수령 완료 체크";
+    go.textContent = claimed ? "스토어 다시 열기" : "공식 스토어에서 무료 받기";
+  }
+}
+
+function renderPriceChart(game) {
+  const host = document.getElementById("sheet-price-chart");
+  const parseKrw = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
+  const orig = parseKrw(game.originalPrice);
+  const low = parseKrw(game.history.lowPrice);
+  const r = game.history.rows;
+  let pts = [];
+  if (r && r.length > 0) {
+    const labelOf = (txt) => {
+      if (txt.includes("현재")) return "현재";
+      return (txt.match(/\d{4}-(\d{2})/) || [null, ""])[1] ? txt.slice(2, 7).replace("-", ".") : txt.slice(0, 5);
+    };
+    pts = [...r].reverse().map(row => [labelOf(row[0]), parseKrw(row[1])]);
+  } else {
+    pts = [["현재", parseKrw(game.salePrice)]];
+  }
+
+  const W = 320, H = 148;
+  const PL = 48, PR = 14, PT = 14, PB = 26;
+  const cw = W - PL - PR;
+  const ch = H - PT - PB;
+  const maxY = Math.max(orig, ...pts.map(p => p[1])) * 1.04 || 10000;
+  const minY = Math.min(low, ...pts.map(p => p[1])) * 0.85;
+  const range = Math.max(1, maxY - minY);
+  const xAt = (i) => PL + (i / (pts.length - 1)) * cw;
+  const yAt = (v) => PT + ch - ((v - minY) / range) * ch;
+
+  const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(p[1]).toFixed(1)}`).join(" ");
+  const areaD = `${lineD} L ${xAt(pts.length - 1).toFixed(1)} ${(PT + ch).toFixed(1)} L ${xAt(0).toFixed(1)} ${(PT + ch).toFixed(1)} Z`;
+  const lowY = yAt(low).toFixed(1);
+  const origY = yAt(orig).toFixed(1);
+  const fmtMan = (v) => v >= 10000 ? `${(v / 10000).toFixed(v % 10000 === 0 ? 0 : 1)}만` : `${v.toLocaleString()}`;
+
+  const dots = pts.map((p, i) => {
+    const isLast = i === pts.length - 1;
+    const cx = xAt(i).toFixed(1);
+    const cy = yAt(p[1]).toFixed(1);
+    return `
+      <circle cx="${cx}" cy="${cy}" r="${isLast ? 5 : 3.2}" fill="${isLast ? "var(--ok)" : "var(--key)"}" stroke="var(--card)" stroke-width="1.5"/>
+      <text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--quiet)">${p[0]}</text>
+    `;
+  }).join("");
+
+  host.innerHTML = `
+    <svg class="price-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${game.title} 가격 추이 그래프">
+      <line x1="${PL}" y1="${origY}" x2="${W - PR}" y2="${origY}" stroke="var(--quiet)" stroke-opacity=".35" stroke-dasharray="3 3" stroke-width="1"/>
+      <text x="${PL - 6}" y="${Number(origY) + 3}" text-anchor="end" font-size="9.5" fill="var(--quiet)">${fmtMan(orig)}</text>
+      <line x1="${PL}" y1="${lowY}" x2="${W - PR}" y2="${lowY}" stroke="var(--ok)" stroke-opacity=".75" stroke-dasharray="4 3" stroke-width="1.2"/>
+      <text x="${PL - 6}" y="${Number(lowY) + 3}" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--ok)">${fmtMan(low)}</text>
+      <path d="${areaD}" fill="var(--key)" fill-opacity=".12"/>
+      <path d="${lineD}" fill="none" stroke="var(--key)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      ${dots}
+    </svg>
+  `;
+}
+
+function openDetail(gameId) {
+  const game = findItem(gameId);
+  if (!game) return;
+  currentDetailId = gameId;
+
+  const imgs = (game.gallery && game.gallery.length) ? game.gallery : [game.image];
+  const vUrl = game.videoUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(game.title + " gameplay trailer")}`;
+  const vLabel = game.videoTitle || "플레이 영상 보기";
+  const gallery = document.getElementById("sheet-gallery");
+  const dots = document.getElementById("sheet-dots");
+  const counter = document.getElementById("sheet-counter");
+
+  gallery.innerHTML = imgs.map((src, i) => {
+    if (i === 0) {
+      return `
+        <div class="gallery-slide">
+          <a class="gallery-video-link" href="${vUrl}" aria-label="${game.title} ${vLabel}">
+            <img src="${src}" alt="${game.title} 공식 영상">
+            <span class="gallery-video-scrim">
+              <span class="gallery-play-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </span>
+              <span class="gallery-video-badge">${vLabel}</span>
+            </span>
+          </a>
+        </div>
+      `;
+    }
+    return `<div class="gallery-slide"><img src="${src}" alt="${game.title} ${i + 1}"></div>`;
+  }).join("");
+  gallery.scrollLeft = 0;
+
+  if (imgs.length > 1) {
+    dots.style.display = "flex";
+    dots.innerHTML = imgs.map((_, i) => `<span class="gallery-dot ${i === 0 ? "active" : ""}"></span>`).join("");
+    counter.style.display = "inline-block";
+    counter.textContent = `1 / ${imgs.length}`;
+  } else {
+    dots.style.display = "none";
+    dots.innerHTML = "";
+    counter.style.display = "none";
+  }
+
+  gallery.onscroll = () => {
+    const w = gallery.clientWidth || 1;
+    const idx = Math.max(0, Math.min(imgs.length - 1, Math.round(gallery.scrollLeft / w)));
+    counter.textContent = `${idx + 1} / ${imgs.length}`;
+    dots.querySelectorAll(".gallery-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+  };
+
+  document.getElementById("sheet-title").textContent = game.title;
+
+  const urgClass = game.urgency === "urgent" ? "urgent" : (game.urgency === "soon" ? "soon" : "");
+  document.getElementById("sheet-meta").innerHTML = `
+    <span class="badge">${game.storeName}</span>
+    ${game.ko ? `<span class="badge ko">한글 지원</span>` : `<span class="badge">한글 미지원</span>`}
+    <span class="badge ${urgClass}">${game.deadline}</span>
+  `;
+
+  const priceLine = isDealItem(game)
+    ? `${game.originalPrice} → ${game.salePrice} (-${game.discount}%)`
+    : `${game.originalPrice} → 0원`;
+  document.getElementById("sheet-facts").innerHTML = `
+    <div><div class="fact-lbl">가격</div><div class="fact-val">${priceLine}</div></div>
+    <div><div class="fact-lbl">장르</div><div class="fact-val">${game.genre}</div></div>
+    <div><div class="fact-lbl">플레이</div><div class="fact-val">${game.mode}</div></div>
+    <div><div class="fact-lbl">스토어</div><div class="fact-val">${game.storeName}</div></div>
+  `;
+
+  const sheetTabs = document.getElementById("sheet-tabs");
+  const paneInfo = document.getElementById("sheet-pane-info");
+  const paneHist = document.getElementById("sheet-pane-history");
+  if (isDealItem(game) && game.history) {
+    const h = game.history;
+    sheetTabs.style.display = "grid";
+    const setSheetTab = (which) => {
+      sheetTabs.querySelectorAll(".sheet-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.sheetTab === which));
+      paneInfo.style.display = which === "info" ? "flex" : "none";
+      paneHist.style.display = which === "history" ? "flex" : "none";
+    };
+    sheetTabs.querySelectorAll(".sheet-tab-btn").forEach(b => {
+      b.onclick = () => setSheetTab(b.dataset.sheetTab);
+    });
+    document.getElementById("sheet-price-table").innerHTML = `
+      <tr><th>항목</th><th class="num">금액 / 수치</th></tr>
+      <tr><td>현재 할인가</td><td class="num">${game.salePrice} (-${game.discount}%)</td></tr>
+      <tr><td>역대 최저가 (예시)</td><td class="num">${h.lowPrice} (${h.lowRate})</td></tr>
+      <tr><td>최저가 대비 차이</td><td class="num ${h.diffGood ? "price-good" : "price-warn"}">${h.diffText}</td></tr>
+      <tr><td>출시 후 할인 횟수</td><td class="num">${h.saleCount}</td></tr>
+      <tr><td>평균 할인율</td><td class="num">${h.avgRate}</td></tr>
+    `;
+    document.getElementById("sheet-history-rows").innerHTML =
+      `<tr><th>시기</th><th class="num">가격</th><th class="num">할인</th></tr>` +
+      h.rows.map(([d, p, r]) => `<tr><td>${d}</td><td class="num">${p}</td><td class="num">${r}</td></tr>`).join("");
+    document.getElementById("sheet-history-note").textContent =
+      "※ 위 그래프·과거 가격·할인 횟수는 화면 구성 확인용 예시 데이터예요. 현재 할인가만 실제 스팀 기준이며, 출시 시 스팀은 트래커 연동·닌텐도/플스는 자체 일일 누적으로 채웁니다.";
+    renderPriceChart(game);
+    setSheetTab("info");
+  } else {
+    sheetTabs.style.display = "none";
+    paneInfo.style.display = "flex";
+    paneHist.style.display = "none";
+  }
+
+  document.getElementById("sheet-detail").textContent = game.detail;
+  document.getElementById("sheet-tips").innerHTML = game.tips.map(t => `<li>${t}</li>`).join("");
+
+  const go = document.getElementById("sheet-go");
+  go.href = game.url;
+  syncDetailClaim(game);
+
+  document.getElementById("sheet-claim-btn").onclick = () => toggleClaimed(game.id);
+  document.getElementById("detail-backdrop").classList.add("open");
+  document.body.classList.add("sheet-open");
+}
+
+function closeDetail() {
+  currentDetailId = null;
+  document.getElementById("detail-backdrop").classList.remove("open");
+  document.body.classList.remove("sheet-open");
+}
+
+document.getElementById("sheet-close").addEventListener("click", closeDetail);
+document.getElementById("detail-backdrop").addEventListener("click", (e) => {
+  if (e.target.id === "detail-backdrop") closeDetail();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeDetail();
+});
+
+function renderStats() {
+  const el = document.getElementById("hero-stats");
+  if (activeTab === "deals") {
+    const wished = DEALS.filter(isClaimed).length;
+    el.innerHTML = `할인 <strong>${DEALS.length}</strong> · 찜 <strong>${wished}</strong>`;
+  } else {
+    const claimed = GAMES.filter(isClaimed).length;
+    const worth = GAMES.reduce((s, g) => s + (g.worthKrw || 0), 0);
+    el.innerHTML = `무료 <strong>${GAMES.length}</strong> · 체크 <strong>${claimed}</strong> · ${(worth / 10000).toFixed(1)}만`;
+  }
+}
+
+function renderFilters() {
+  const nav = document.getElementById("filters");
+  const defs = activeTab === "deals"
+    ? [["all", "전체"], ["steam", "스팀"], ["switch", "닌텐도"], ["ps", "플스"], ["wish", "찜만"]]
+    : [["all", "전체"], ["epic", "에픽"], ["stove", "스토브"], ["steam", "스팀"], ["todo", "미수령만"]];
+  if (!defs.some(([k]) => k === activeFilter)) activeFilter = "all";
+  nav.innerHTML = defs.map(([k, label]) => `<button class="chip ${activeFilter === k ? "active" : ""}" data-filter="${k}">${label}</button>`).join("");
+  nav.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      sessionStorage.setItem("fg_filter", activeFilter);
+      render();
+    });
+  });
+}
+
+function render() {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+  renderStats();
+  renderFilters();
+  const list = document.getElementById("game-list");
+
+  const src = activeTab === "deals" ? DEALS : GAMES;
+  const filtered = src.filter(g => {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "todo") return !isClaimed(g);
+    if (activeFilter === "wish") return isClaimed(g);
+    return g.store === activeFilter;
+  });
+
+  if (filtered.length === 0) {
+    let msg = "조건에 맞는 항목이 아직 없어요.";
+    if (activeTab === "free" && activeFilter === "steam") msg = "지금 확인된 스팀 100% 할인 무료 본편이 없어요.<br>오늘 밤 21:13 첫 정기 점검에서 새로 확인해 채워 둘게요.";
+    if (activeTab === "free" && activeFilter === "todo") msg = "모든 무료 게임을 다 수령 체크하셨어요!";
+    if (activeTab === "deals" && activeFilter === "switch") msg = "닌텐도 e숍 한국 할인은 실제 앱 연동 단계에서 자동 수집으로 채울 예정이에요.";
+    if (activeTab === "deals" && activeFilter === "ps") msg = "PlayStation 스토어 한국 할인은 실제 앱 연동 단계에서 자동 수집으로 채울 예정이에요.";
+    if (activeTab === "deals" && activeFilter === "wish") msg = "찜한 할인 게임이 없어요. 카드 오른쪽 체크를 눌러 담아 보세요!";
+    list.innerHTML = `<div class="empty">${msg}</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(g => {
+    const claimed = isClaimed(g);
+    const deal = isDealItem(g);
+    return `
+      <article class="card ${!deal && claimed ? "claimed" : ""}">
+        <button class="cover-btn" type="button" aria-label="${g.title} 상세 보기" onclick="openDetail('${g.id}')">
+          <img src="${g.image}" alt="${g.title}" loading="lazy">
+          <div class="cover-badges">
+            ${deal && g.rank ? `<span class="cover-pill rank">인기 #${g.rank}</span>` : ""}
+            <span class="cover-pill">${g.storeName}</span>
+            ${g.ko ? `<span class="cover-pill ko">한글</span>` : ""}
+            ${deal ? `<span class="cover-pill urgent">-${g.discount}%</span>` : (g.urgency === "urgent" ? `<span class="cover-pill urgent">오늘 마감</span>` : "")}
+          </div>
+        </button>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="title-wrap">
+              <button class="title-btn" type="button" onclick="openDetail('${g.id}')">${g.title}</button>
+              <span class="title-hint">${g.deadline} · 누르면 상세 정보</span>
+            </div>
+            <button class="check-btn" type="button" aria-label="${deal ? "찜 체크" : "수령 체크"}" aria-pressed="${claimed}" onclick="toggleClaimed('${g.id}')">
+              <span class="check-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+            </button>
+          </div>
+          <p class="game-desc">${g.desc}</p>
+          <div class="game-price">
+            ${deal
+              ? `<span class="disc-pill">-${g.discount}%</span><span class="strike">${g.originalPrice}</span><span class="deal-price">${g.salePrice}</span>`
+              : `<span class="strike">${g.originalPrice}</span><span class="free">0원 무료 소장</span>`
+            }
+          </div>
+          <div class="card-actions">
+            <button class="btn-detail" type="button" onclick="openDetail('${g.id}')">상세</button>
+            <a class="btn-go ${!deal && claimed ? "claimed-link" : ""}" href="${g.url}">
+              ${deal ? "스토어에서 보기" : (claimed ? "수령 완료 · 다시 열기" : "무료로 받기")}
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    activeFilter = "all";
+    sessionStorage.setItem("gr_tab", activeTab);
+    sessionStorage.setItem("fg_filter", "all");
+    render();
+  });
+});
+
+render();
+</script>
+<script>
+window.renderDeals = (data, source) => {
+  if (!data || !Array.isArray(data.steam_deals)) return;
+  console.log('[게임레이더] loaded deals from', source, data.updated_at);
+  if (typeof render === 'function') render();
+};
+</script>
+<script src="deals.js"></script>
+</body>
+</html>

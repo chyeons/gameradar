@@ -1,0 +1,95 @@
+{
+  "updated_at": "2026-12-31T16:20:52+09:00",
+  "free_games": [
+    {
+      "store": "epic",
+      "title": "Another Crab's Treasure",
+      "original_krw": 0,
+      "end_date": "2026-12-31T16:00:00.000Z",
+      "url": "https://store.epicgames.com/ko/p/another-crabs-treasure-643c46"
+    }
+  ],
+  "steam_deals": [
+    {
+      "store": "steam",
+      "app_id": 1245620,
+      "title": "ELDEN RING",
+      "discount_percent": 35,
+      "original_krw": 64800,
+      "sale_krw": 42120,
+      "url": "https://store.steampowered.com/app/1245620/"
+    },
+    {
+      "store": "steam",
+      "app_id": 1086940,
+      "title": "Baldur's Gate 3",
+      "discount_percent": 35,
+      "original_krw": 66000,
+      "sale_krw": 42900,
+      "url": "https://store.steampowered.com/app/1086940/"
+    },
+    {
+      "store": "steam",
+      "app_id": 5099290,
+      "title": "Dub Night Live",
+      "discount_percent": 25,
+      "original_krw": 3300,
+      "sale_krw": 2470,
+      "url": "https://store.steampowered.com/app/5099290/"
+    },
+    {
+      "store": "steam",
+      "app_id": 1091500,
+      "title": "Cyberpunk 2077",
+      "discount_percent": 70,
+      "original_krw": 66000,
+      "sale_krw": 19800,
+      "url": "https://store.steampowered.com/app/1091500/"
+    },
+    {
+      "store": "steam",
+      "app_id": 1817070,
+      "title": "Marvel’s Spider-Man Remastered",
+      "discount_percent": 60,
+      "original_krw": 62800,
+      "sale_krw": 25120,
+      "url": "https://store.steampowered.com/app/1817070/"
+    },
+    {
+      "store": "steam",
+      "app_id": 3240220,
+      "title": "Grand Theft Auto V 인핸스드",
+      "discount_percent": 50,
+      "original_krw": 36790,
+      "sale_krw": 18390,
+      "url": "https://store.steampowered.com/app/3240220/"
+    },
+    {
+      "store": "steam",
+      "app_id": 1174180,
+      "title": "Red Dead Redemption 2",
+      "discount_percent": 75,
+      "original_krw": 73000,
+      "sale_krw": 18250,
+      "url": "https://store.steampowered.com/app/1174180/"
+    },
+    {
+      "store": "steam",
+      "app_id": 3321460,
+      "title": "붉은사막 Enhanced",
+      "discount_percent": 20,
+      "original_krw": 79800,
+      "sale_krw": 63840,
+      "url": "https://store.steampowered.com/app/3321460/"
+    },
+    {
+      "store": "steam",
+      "app_id": 4530370,
+      "title": "Football Manager 27",
+      "discount_percent": 20,
+      "original_krw": 69800,
+      "sale_krw": 55840,
+      "url": "https://store.steampowered.com/app/4530370/"
+    }
+  ]
+}
