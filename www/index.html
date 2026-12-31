@@ -51,7 +51,7 @@
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
-    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    padding: 0 16px calc(28px + env(safe-area-inset-bottom));
   }
   body.sheet-open { overflow: hidden; }
   .wrap {
@@ -66,7 +66,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 4px 2px 2px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-left: 2px;
+    padding-right: 2px;
+    padding-bottom: 2px;
     color: var(--text);
   }
   .hero-left {
@@ -505,7 +508,7 @@
     background: var(--card);
     width: 100%;
     max-width: 560px;
-    max-height: 90vh;
+    max-height: 92dvh;
     border-radius: 24px 24px 0 0;
     overflow: hidden;
     display: flex;
@@ -643,23 +646,6 @@
   .video-copy { flex: 1; min-width: 0; }
   .video-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
   .video-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
-  .sheet-close {
-    appearance: none;
-    border: 0;
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 40px;
-    height: 40px;
-    border-radius: 999px;
-    background: rgb(15 23 42 / .72);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
-  }
   .sheet-scroll {
     padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
     overflow-y: auto;
@@ -738,88 +724,6 @@
     color: #111827;
     font-weight: 800;
   }
-  .sheet-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    background: var(--fill);
-    padding: 4px;
-    border-radius: 12px;
-  }
-  .sheet-tab-btn {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--quiet);
-    font: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    height: 36px;
-    border-radius: 9px;
-    cursor: pointer;
-  }
-  .sheet-tab-btn.active {
-    background: var(--card);
-    color: var(--text);
-  }
-  .price-chart-box {
-    background: var(--fill);
-    border-radius: 14px;
-    padding: 12px 12px 8px;
-  }
-  .price-chart-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-    font-size: 12px;
-    color: var(--quiet);
-  }
-  .price-chart-head strong {
-    color: var(--text);
-    font-weight: 700;
-  }
-  .price-chart-svg {
-    width: 100%;
-    height: 150px;
-    display: block;
-  }
-  .price-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    background: var(--fill);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-  .price-table th,
-  .price-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid rgb(148 163 184 / .16);
-    text-align: left;
-  }
-  .price-table tr:last-child td { border-bottom: 0; }
-  .price-table td.num,
-  .price-table th.num {
-    text-align: right;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .price-table th {
-    font-size: 12px;
-    color: var(--quiet);
-    font-weight: 600;
-  }
-  .price-good { color: var(--ok); }
-  .price-warn { color: var(--warn); }
-  .history-note {
-    font-size: 12px;
-    color: var(--quiet);
-    line-height: 1.5;
-    background: var(--fill);
-    border-radius: 10px;
-    padding: 9px 11px;
-  }
   .sheet-footer {
     display: flex;
     gap: 8px;
@@ -827,9 +731,102 @@
   }
   @media (min-width: 640px) {
     .list { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .list > .empty, .more-wrap { grid-column: 1 / -1; }
     .sheet-backdrop { align-items: center; padding: 20px; }
     .sheet { border-radius: 24px; max-height: 86vh; }
   }
+
+  /* ---- v0.3 additions ---- */
+  .tab-btn { position: relative; }
+  .tab-dot {
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #F43F5E;
+    animation: gr-blink 1.1s ease-in-out infinite;
+  }
+  .tab-dot[hidden] { display: none; }
+  .list-status {
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: center;
+    line-height: 1.45;
+    padding: 0 4px;
+  }
+  .more-wrap { grid-column: 1 / -1; }
+  .more-btn {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .more-btn:active { transform: scale(.99); }
+  .img-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    background: linear-gradient(135deg, var(--fill), var(--card));
+    color: var(--faint);
+    pointer-events: none;
+  }
+  .no-img { position: relative; }
+  .no-img .img-fallback { display: flex; }
+  .badge.countdown.expired { background: var(--fill); color: var(--quiet); }
+  .gallery-slide iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+    display: block;
+  }
+  /* 상세 시트 상단 핸들 + 닫기(X): 영상(유튜브 컨트롤)과 겹치지 않는 별도 줄 */
+  .sheet-head {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    touch-action: none;
+    cursor: grab;
+    background: var(--card);
+  }
+  .sheet-grab-bar {
+    width: 44px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgb(148 163 184 / .55);
+  }
+  .sheet-close {
+    appearance: none;
+    border: 0;
+    position: absolute;
+    top: 2px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .sheet-close:active { transform: scale(.94); }
 </style>
 </head>
 <body>
@@ -844,12 +841,12 @@
 
   <div class="tabs" role="tablist" aria-label="메인 탭">
     <button class="tab-btn active" type="button" data-tab="deals">할인</button>
-    <button class="tab-btn" type="button" data-tab="free">무료</button>
+    <button class="tab-btn" type="button" data-tab="free">무료<span class="tab-dot" id="free-tab-dot" hidden></span></button>
     <button class="tab-btn" type="button" data-tab="allgames">전체 게임</button>
   </div>
 
   <div class="search-row" id="search-row">
-    <input class="search-input" id="search-input" type="search" placeholder="게임 이름 검색..." aria-label="게임 이름 검색">
+    <input class="search-input" id="search-input" type="search" placeholder="게임 이름 검색..." aria-label="게임 이름 검색" autocomplete="off" enterkeyhint="search">
     <select class="sort-select" id="sort-select" aria-label="정렬">
       <option value="default">기본</option>
       <option value="newest">신규</option>
@@ -861,969 +858,1187 @@
   </div>
 
   <nav class="filters" aria-label="플랫폼 필터" id="filters"></nav>
-
+  <div class="list-status" id="list-status" aria-live="polite"></div>
   <main class="list" id="game-list"></main>
 
   <div class="ask-bar">
-    <a class="ask-link" href="prompt:게임레이더 목록을 최신 무료 게임으로 새로고침해 줘">최신 목록 업데이트 요청</a>
+    <a class="ask-link" href="prompt:게임레이더 목록을 최신 데이터로 새로고침해 줘">최신 목록 업데이트 요청</a>
   </div>
   <p class="legal-note">본 앱은 각 스토어의 공식 제휴 앱이 아니며, 게임 이미지·상표권은 각 개발사/배급사에 있습니다.</p>
 
-  <p class="note">게임 이미지나 제목을 누르면 상세 정보를 크게 볼 수 있어요.<br>체크 상태는 자동 저장되며, 스팀·스토브는 오늘 밤 21:13 첫 점검부터 반영돼요.</p>
+  <p class="note">목록에서 좌우로 밀면 스토어가 바뀌고, 게임을 누르면 상세 정보(공식 트레일러 포함)를 크게 볼 수 있어요.<br>찜·수령 체크는 이 기기에 자동 저장돼요.</p>
 </div>
 
 <div class="sheet-backdrop" id="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-  <div class="sheet">
-    <div class="sheet-cover">
-      <div class="gallery" id="sheet-gallery"></div>
-      <div class="gallery-dots" id="sheet-dots"></div>
-      <span class="gallery-counter" id="sheet-counter">1 / 1</span>
+  <div class="sheet" id="detail-sheet">
+    <div class="sheet-head" id="sheet-grab">
+      <span class="sheet-grab-bar" aria-hidden="true"></span>
       <button class="sheet-close" type="button" aria-label="닫기" id="sheet-close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <div class="sheet-scroll">
+    <div class="sheet-cover">
+      <div class="gallery" id="sheet-gallery"></div>
+      <div class="gallery-dots" id="sheet-dots" style="display:none;"></div>
+      <span class="gallery-counter" id="sheet-counter" style="display:none;">1 / 1</span>
+    </div>
+    <div class="sheet-scroll" id="sheet-scroll">
       <div>
         <div class="sheet-meta" id="sheet-meta"></div>
         <h2 class="sheet-title" id="sheet-title"></h2>
       </div>
-      <div class="sheet-tabs" id="sheet-tabs" style="display:none;">
-        <button class="sheet-tab-btn active" type="button" data-sheet-tab="info">게임 정보</button>
-        <button class="sheet-tab-btn" type="button" data-sheet-tab="history">가격 이력</button>
+      <div class="sheet-facts" id="sheet-facts"></div>
+      <div id="sheet-compare-wrap" style="display:none;">
+        <h3 class="sheet-section-title">플랫폼별 가격 비교</h3>
+        <table class="store-cmp-table" id="sheet-compare"></table>
       </div>
-      <div id="sheet-pane-info" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="sheet-facts" id="sheet-facts"></div>
-        <div>
-          <h3 class="sheet-section-title">게임 소개</h3>
-          <p class="sheet-text" id="sheet-detail"></p>
-        </div>
-        <div id="sheet-compare-wrap" style="display:none;">
-          <h3 class="sheet-section-title">플랫폼별 가격 비교</h3>
-          <table class="store-cmp-table" id="sheet-compare"></table>
-        </div>
-        <div>
-          <h3 class="sheet-section-title">수령 및 참고</h3>
-          <ul class="sheet-tips" id="sheet-tips"></ul>
-        </div>
-      </div>
-      <div id="sheet-pane-history" style="display:none; flex-direction:column; gap:12px;">
-        <div class="price-chart-box">
-          <div class="price-chart-head">
-            <strong>가격 추이 (예시)</strong>
-            <span>점선: 역대 최저가</span>
-          </div>
-          <div id="sheet-price-chart"></div>
-        </div>
-        <table class="price-table" id="sheet-price-table"></table>
-        <div>
-          <h3 class="sheet-section-title">최근 할인 기록 (예시)</h3>
-          <table class="price-table" id="sheet-history-rows"></table>
-        </div>
-        <div class="history-note" id="sheet-history-note"></div>
+      <div>
+        <h3 class="sheet-section-title">참고</h3>
+        <ul class="sheet-tips" id="sheet-tips"></ul>
       </div>
       <div class="sheet-footer">
         <button class="btn-detail" type="button" id="sheet-claim-btn"></button>
-        <a class="btn-go" id="sheet-go" href="#">공식 스토어 열기</a>
+        <a class="btn-go" id="sheet-go" href="#" target="_blank" rel="noopener">공식 스토어 열기</a>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-const GAMES = [
-  {
-    id: "epic-another-crabs-treasure",
-    isNew: true,
-    endIso: "2027-01-01T01:00:00+09:00",
-    store: "epic",
-    storeName: "Epic",
-    title: "Another Crab's Treasure",
-    image: "images/epic-another-crabs-treasure.jpg",
-    gallery: [
-      "images/epic-another-crabs-treasure.jpg",
-      "images/epic-another-crabs-treasure-shot-1.jpg",
-      "images/epic-another-crabs-treasure-shot-2.jpg",
-      "images/epic-another-crabs-treasure-shot-3.jpg",
-      "images/epic-another-crabs-treasure-shot-4.jpg"
-    ],
-    videoUrl: "https://www.youtube.com/watch?v=l_lR8Rbqbq0",
-    videoId: "l_lR8Rbqbq0",
-    videoTitle: "공식 런칭 트레일러 보기 (1:23)",
-    genre: "소울라이크 · 액션 어드벤처",
-    mode: "싱글 플레이",
-    desc: "소라게 크릴이 쓰레기를 등딱지 삼아 껍질을 되찾는 소울라이크 액션 어드벤처.",
-    detail: "화려하고 유쾌한 바닷속 세계를 배경으로 하지만 전투 손맛은 제법 묵직한 소울라이크 액션 게임이에요. 캔, 컵 같은 주변 쓰레기를 껍질 삼아 방어력과 고유 기술을 바꿔 가며 싸웁니다. 난이도 보조 옵션도 있어서 스토리 위주로 가볍게 즐길 수도 있어요.",
-    tips: [
-      "폰·PC 웹 브라우저에서 에픽 로그인 후 '받기' → 0원 주문하면 영구 소장돼요.",
-      "연말 일일 무료 배포라 2027-01-01 새벽 1시에 다른 게임으로 바뀌어요.",
-      "한국어 자막을 공식 지원해요."
-    ],
-    originalPrice: "32,000원",
-    worthKrw: 32000,
-    ko: true,
-    deadline: "2027-01-01 01:00 마감",
-    urgency: "urgent",
-    url: "https://store.epicgames.com/ko/p/another-crabs-treasure-643c46",
-    presetClaimed: true
-  },
-  {
-    id: "stove-gigabash",
-    isNew: true,
-    store: "stove",
-    storeName: "STOVE",
-    title: "기가배시 (GigaBash)",
-    image: "images/stove-gigabash.jpg",
-    gallery: [
-      "images/stove-gigabash.jpg",
-      "images/stove-gigabash-shot-1.jpg",
-      "images/stove-gigabash-shot-2.jpg",
-      "images/stove-gigabash-shot-3.jpg",
-      "images/stove-gigabash-shot-4.jpg"
-    ],
-    videoUrl: "https://www.youtube.com/watch?v=kJUeC8NqQqo",
-    videoId: "kJUeC8NqQqo",
-    videoTitle: "공식 런칭 트레일러 보기 (1:19)",
-    genre: "괴수 난투 액션",
-    mode: "1~4인 로컬/온라인 대전",
-    desc: "거대한 괴수나 메카가 되어 도시 건물을 부수며 싸우는 시원한 1~4인 난투 액션.",
-    detail: "고전 괴수 특촬물 감성에 파티 격투 게임의 타격감을 더한 액션 게임이에요. 스토리 캠페인 4종과 아케이드, 4인 난투, 2대2 팀전까지 혼자서도 여럿이서도 즐기기 좋습니다. 스토브 유저 평가도 매우 긍정적이에요.",
-    tips: [
-      "스토브 웹 스토어에서 로그인 후 '바로구매' 0원 결제로 영구 소장할 수 있어요.",
-      "종료일이 따로 표기돼 있지 않아 스토어 사정에 따라 조기 종료될 수 있어요.",
-      "한국어 공식 지원! 같은 페이지의 무료 DLC도 함께 챙겨 두세요."
-    ],
-    originalPrice: "15,000원",
-    worthKrw: 15000,
-    ko: true,
-    deadline: "종료일 미표기 · 조기 종료 주의",
-    urgency: "soon",
-    url: "https://store.onstove.com/ko/games/3515"
-  },
-  {
-    id: "stove-tasty-love",
-    store: "stove",
-    storeName: "STOVE",
-    title: "맛있는 사랑",
-    image: "images/stove-tasty-love.jpg",
-    genre: "비주얼 노벨 · 메타픽션",
-    mode: "싱글 플레이",
-    desc: "비대면 메신저 연애를 소재로 한 독특한 메타픽션 비주얼 노벨.",
-    detail: "일반적인 달달한 미연시와는 결이 다른 메타픽션 비주얼 노벨이에요. 짧고 강렬한 전개를 좋아하시는 분들 사이에서 입소문이 난 작품이고, IF 미연시 DLC도 1월 3일경까지 함께 무료로 풀려 있어요.",
-    tips: [
-      "스토브 웹 스토어에서 0원 결제로 영구 소장할 수 있어요.",
-      "본편은 종료일 미표기, 관련 DLC(IF - 미연시)는 ~1/3경 마감 예정이에요."
-    ],
-    originalPrice: "16,000원",
-    worthKrw: 16000,
-    ko: true,
-    deadline: "종료일 미표기 · DLC ~1/3",
-    urgency: "normal",
-    url: "https://store.onstove.com/ko/games/994"
-  },
-  {
-    id: "stove-4m33s",
-    store: "stove",
-    storeName: "STOVE",
-    title: "우리들의 4분 33초",
-    image: "images/stove-4m33s.png",
-    genre: "비주얼 노벨",
-    mode: "싱글 플레이",
-    desc: "등교를 거부하고 집에 있던 주인공 앞에 찾아온 불청객과 벌어지는 이야기.",
-    detail: "가볍게 읽기 좋은 한국어 비주얼 노벨 인디 작품이에요. 스토브 라운지에서도 무료 추천작으로 자주 언급됩니다.",
-    tips: [
-      "2027-01-03(일)경 마감 예정이라 관심 있으면 미리 받아 두세요.",
-      "스토브 웹 스토어에서 0원 결제로 영구 등록돼요."
-    ],
-    originalPrice: "5,900원",
-    worthKrw: 5900,
-    ko: true,
-    deadline: "2027-01-03경 마감",
-    urgency: "soon",
-    url: "https://store.onstove.com/ko/games/4343"
-  },
-  {
-    id: "epic-two-skateboards",
-    store: "epic",
-    storeName: "Epic",
-    title: "Two Skateboards Driving Simulator",
-    image: "images/epic-two-skateboards.jpg",
-    genre: "캐주얼 · 시뮬레이터",
-    mode: "싱글 플레이 (컨트롤러 지원)",
-    desc: "두 스케이터가 손잡고 장애물 코스를 통과하는 가벼운 캐주얼 시뮬레이터.",
-    detail: "손을 맞잡은 두 스케이터를 동시에 조종해 넘어지지 않고 결승선까지 통과하는 소규모 인디 게임이에요. 보드·바퀴 같은 커스터마이징 요소가 있고, 사양이 낮아 가벼운 PC에서도 잘 돌아갑니다.",
-    tips: [
-      "일일 무료 배포와 별개인 기간 한정 무료라 2027-01-11 오전까지 넉넉해요.",
-      "영어 인터페이스만 지원하지만 조작이 단순해요."
-    ],
-    originalPrice: "약 2,600원 ($1.99)",
-    worthKrw: 2600,
-    ko: false,
-    deadline: "2027-01-11 오전 마감",
-    urgency: "normal",
-    url: "https://store.epicgames.com/p/two-skateboards-driving-simulator-c0ea1f"
-  },
-  {
-    id: "stove-infinite-road",
-    store: "stove",
-    storeName: "STOVE",
-    title: "무한의 도로",
-    image: "images/stove-infinite-road.png",
-    genre: "도트 · 캐주얼",
-    mode: "싱글 플레이",
-    desc: "끝없이 펼쳐진 픽셀 도로 위에서 한계를 시험하는 가벼운 캐주얼 게임.",
-    detail: "잠깐 5분~10분 킬링타임으로 돌리기 좋은 도트 스타일 캐주얼 신작이에요. 복잡한 규칙 없이 바로 시작할 수 있습니다.",
-    tips: [
-      "2027-01-03(일)경 마감 예정이에요.",
-      "스토브 웹 스토어에서 0원 결제로 받을 수 있어요."
-    ],
-    originalPrice: "1,100원",
-    worthKrw: 1100,
-    ko: true,
-    deadline: "2027-01-03경 마감",
-    urgency: "soon",
-    url: "https://store.onstove.com/ko/games/104137"
-  }
+'use strict';
+
+/* ============================================================
+   게임레이더 v0.3
+   - 할인 10,741 (5개 스토어) · 전체 게임 카탈로그 34,619 (스토어별 지연 로딩) · 무료 1
+   - 50개씩 더 보기 페이징 · 이미지 lazy/onerror 폴백 · 상태 localStorage 영구 저장
+   ============================================================ */
+
+const STORE_LABEL = { steam: 'Steam', nintendo: 'Switch', playstation: 'PS', epic: 'Epic', stove: 'STOVE' };
+const STORE_FULL = { steam: '스팀', nintendo: '닌텐도 e숍', playstation: '플레이스테이션', epic: '에픽게임즈', stove: 'STOVE' };
+const FILTER_STORE = { steam: 'steam', switch: 'nintendo', ps: 'playstation', epic: 'epic', stove: 'stove' };
+const CATALOG_ORDER = ['steam', 'nintendo', 'stove', 'epic', 'playstation'];
+const PAGE_SIZE = 50;
+
+// 공식 YouTube 트레일러 (무음 인라인 자동재생) — 제목 기반 매칭
+const YOUTUBE_TRAILERS = [
+  { videoId: 'l_lR8Rbqbq0', keys: ['anothercrabstreasure', '어나더크랩스트레저'] },
+  { videoId: 'kJUeC8NqQqo', keys: ['gigabash', '기가배시'] },
+  { videoId: 'yW_l5nKLrqM', keys: ['cyberpunk2077', '사이버펑크2077'] },
+  { videoId: 'UhD0_MM4fnU', keys: ['eldenring', '엘든링'] },
+  { videoId: 'XuCfkgaaa08', keys: ['baldursgate3', '발더스게이트3'] }
 ];
 
-const DEALS = [
-  {
-    id: "deal-cyberpunk-2077",
-    rank: 1,
-    store: "steam",
-    storeName: "Steam",
-    stores: ["Steam", "Epic", "PS"],
-    platformPrices: [
-      { store: "Steam (실조회 · 최저가)", price: "19,800원", rate: "-70%", best: true, url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/" },
-      { store: "Epic (예시)", price: "23,100원", rate: "-65%", best: false, url: "https://store.epicgames.com/ko/" },
-      { store: "PS (예시)", price: "26,400원", rate: "-60%", best: false, url: "https://store.playstation.com/ko-kr/" }
-    ],
-    title: "Cyberpunk 2077",
-    image: "images/deal-cyberpunk.jpg",
-    gallery: [
-      "images/deal-cyberpunk.jpg",
-      "images/deal-cyberpunk-shot-1.jpg",
-      "images/deal-cyberpunk-shot-2.jpg",
-      "images/deal-cyberpunk-shot-3.jpg"
-    ],
-    videoUrl: "https://www.youtube.com/results?search_query=Cyberpunk+2077+official+trailer",
-    videoTitle: "공식 트레일러 찾아보기",
-    genre: "오픈월드 액션 RPG",
-    mode: "싱글 플레이",
-    desc: "미래 도시 배경의 오픈월드 액션 RPG. 2026-12-31 스팀 겨울 세일 70% 할인.",
-    detail: "미래 도시를 자유롭게 탐험하며 스토리를 진행하는 오픈월드 액션 RPG예요. 자세한 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 공식 지원", "스팀 겨울 세일 2027-01-05(화) 03:00 마감 예정"],
-    originalPrice: "66,000원",
-    salePrice: "19,800원",
-    saleKrw: 19800,
-    discount: 70,
-    playersNow: 36511,
-    history: {
-      lowPrice: "19,800원",
-      lowRate: "-70%",
-      diffText: "역대 최저가와 동일",
-      diffGood: true,
-      saleCount: "예시 18회",
-      avgRate: "예시 -52%",
-      rows: [
-        ["2026-12 겨울 세일 (현재)", "19,800원", "-70%"],
-        ["2026-11 가을 세일 (예시)", "26,400원", "-60%"],
-        ["2026-06 여름 세일 (예시)", "33,000원", "-50%"]
-      ]
-    },
-    ko: true,
-    deadline: "겨울 세일 · -70%",
-    urgency: "urgent",
-    url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/"
-  },
-  {
-    id: "deal-elden-ring",
-    rank: 2,
-    store: "steam",
-    storeName: "Steam",
-    title: "ELDEN RING (엘든 링)",
-    image: "images/deal-elden-ring.jpg",
-    gallery: [
-      "images/deal-elden-ring.jpg",
-      "images/deal-elden-ring-shot-1.jpg",
-      "images/deal-elden-ring-shot-2.jpg",
-      "images/deal-elden-ring-shot-3.jpg"
-    ],
-    videoUrl: "https://www.youtube.com/results?search_query=ELDEN+RING+official+launch+trailer",
-    videoTitle: "공식 트레일러 찾아보기",
-    genre: "오픈월드 액션 RPG",
-    mode: "싱글 · 온라인 협력",
-    desc: "오픈월드 액션 RPG 대표작. 2026-12-31 스팀 겨울 세일 35% 할인.",
-    detail: "광활한 필드를 탐험하며 보스를 공략하는 액션 RPG예요. 자세한 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 2027-01-05(화) 03:00 마감 예정"],
-    originalPrice: "64,800원",
-    salePrice: "42,120원",
-    saleKrw: 42120,
-    discount: 35,
-    playersNow: 29951,
-    history: {
-      lowPrice: "38,880원",
-      lowRate: "-40%",
-      diffText: "+3,240원 비쌈",
-      diffGood: false,
-      saleCount: "예시 11회",
-      avgRate: "예시 -33%",
-      rows: [
-        ["2026-12 겨울 세일 (현재)", "42,120원", "-35%"],
-        ["2026-06 여름 세일 (예시)", "38,880원", "-40%"],
-        ["2025-12 겨울 세일 (예시)", "45,360원", "-30%"]
-      ]
-    },
-    ko: true,
-    deadline: "겨울 세일 · -35%",
-    urgency: "soon",
-    url: "https://store.steampowered.com/app/1245620/ELDEN_RING/"
-  },
-  {
-    id: "deal-bg3",
-    rank: 3,
-    store: "steam",
-    storeName: "Steam",
-    title: "Baldur's Gate 3 (발더스 게이트 3)",
-    image: "images/deal-bg3.jpg",
-    gallery: [
-      "images/deal-bg3.jpg",
-      "images/deal-bg3-shot-1.jpg",
-      "images/deal-bg3-shot-2.jpg",
-      "images/deal-bg3-shot-3.jpg"
-    ],
-    videoUrl: "https://www.youtube.com/results?search_query=Baldurs+Gate+3+official+launch+trailer",
-    videoTitle: "공식 트레일러 찾아보기",
-    genre: "턴제 RPG",
-    mode: "싱글 · 온라인 코옵",
-    desc: "선택형 스토리의 턴제 RPG. 2026-12-31 스팀 겨울 세일 35% 할인.",
-    detail: "선택에 따라 전개가 바뀌는 턴제 전투 RPG예요. 자세한 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 2027-01-05(화) 03:00 마감 예정"],
-    originalPrice: "66,000원",
-    salePrice: "42,900원",
-    saleKrw: 42900,
-    discount: 35,
-    playersNow: 30983,
-    history: {
-      lowPrice: "42,900원",
-      lowRate: "-35%",
-      diffText: "역대 최저가와 동일",
-      diffGood: true,
-      saleCount: "예시 9회",
-      avgRate: "예시 -22%",
-      rows: [
-        ["2026-12 겨울 세일 (현재)", "42,900원", "-35%"],
-        ["2026-11 가을 세일 (예시)", "52,800원", "-20%"],
-        ["2026-06 여름 세일 (예시)", "52,800원", "-20%"]
-      ]
-    },
-    ko: true,
-    deadline: "겨울 세일 · -35%",
-    urgency: "soon",
-    url: "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/"
-  },
-  {
-    id: "deal-sts2",
-    rank: 4,
-    store: "steam",
-    storeName: "Steam",
-    title: "Slay the Spire 2",
-    image: "images/deal-sts2.jpg",
-    gallery: ["images/deal-sts2.jpg"],
-    genre: "덱빌딩 로그라이크",
-    mode: "싱글 플레이",
-    desc: "인기 덱빌딩 로그라이크 후속작. 2026-12-31 스팀 20% 할인 중.",
-    detail: "현재 실시간 동접 7.9만 명으로 스팀 인기 최상위권인 덱빌딩 로그라이크 신작이에요. 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["스팀 겨울 세일 할인 적용", "정확한 마감 시각은 스토어 페이지에서 확인해 주세요."],
-    originalPrice: "27,000원",
-    salePrice: "21,600원",
-    saleKrw: 21600,
-    discount: 20,
-    playersNow: 79313,
-    ko: true,
-    deadline: "겨울 세일 · -20%",
-    urgency: "soon",
-    url: "https://store.steampowered.com/app/2868840/"
-  },
-  {
-    id: "deal-palworld",
-    rank: 5,
-    store: "steam",
-    storeName: "Steam",
-    title: "Palworld / 팰월드",
-    image: "images/deal-palworld.jpg",
-    gallery: ["images/deal-palworld.jpg"],
-    genre: "오픈월드 서바이벌 크래프팅",
-    mode: "싱글 · 멀티플레이",
-    desc: "생물 수집·건설·전투가 결합된 오픈월드 서바이벌. 30% 할인 중.",
-    detail: "실시간 동접 4.3만 명 이상의 인기 오픈월드 서바이벌 게임이에요. 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 공식 지원", "스팀 겨울 세일 할인 적용"],
-    originalPrice: "32,000원",
-    salePrice: "22,400원",
-    saleKrw: 22400,
-    discount: 30,
-    playersNow: 43841,
-    ko: true,
-    deadline: "겨울 세일 · -30%",
-    urgency: "soon",
-    url: "https://store.steampowered.com/app/1623730/"
-  },
-  {
-    id: "deal-gtav",
-    rank: 6,
-    store: "steam",
-    storeName: "Steam",
-    title: "Grand Theft Auto V 인핸스드",
-    image: "images/deal-gtav.jpg",
-    gallery: ["images/deal-gtav.jpg"],
-    genre: "오픈월드 액션",
-    mode: "싱글 · 온라인",
-    desc: "오픈월드 액션 스테디셀러 인핸스드 에디션. 50% 할인 중.",
-    detail: "실시간 동접 4.2만 명 이상 유지 중인 대표 오픈월드 액션 게임이에요. 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 50% 할인"],
-    originalPrice: "36,780원",
-    salePrice: "18,390원",
-    saleKrw: 18390,
-    discount: 50,
-    playersNow: 42332,
-    ko: true,
-    deadline: "겨울 세일 · -50%",
-    urgency: "soon",
-    url: "https://store.steampowered.com/app/3240220/"
-  },
-  {
-    id: "deal-rdr2",
-    rank: 7,
-    store: "steam",
-    storeName: "Steam",
-    title: "Red Dead Redemption 2",
-    image: "images/deal-rdr2.jpg",
-    gallery: ["images/deal-rdr2.jpg"],
-    genre: "오픈월드 액션 어드벤처",
-    mode: "싱글 · 온라인",
-    desc: "서부 시대 배경 오픈월드 명작. 75% 대형 할인 중.",
-    detail: "높은 몰입감으로 유명한 서부 오픈월드 액션 어드벤처예요. 실시간 동접 3.3만 명 이상! 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 75% 할인"],
-    originalPrice: "73,000원",
-    salePrice: "18,250원",
-    saleKrw: 18250,
-    discount: 75,
-    playersNow: 33113,
-    ko: true,
-    deadline: "겨울 세일 · -75%",
-    urgency: "urgent",
-    url: "https://store.steampowered.com/app/1174180/"
-  },
-  {
-    id: "deal-spiderman",
-    rank: 8,
-    store: "steam",
-    storeName: "Steam",
-    title: "Marvel’s Spider-Man Remastered",
-    image: "images/deal-spiderman.jpg",
-    gallery: ["images/deal-spiderman.jpg"],
-    genre: "액션 어드벤처",
-    mode: "싱글 플레이",
-    desc: "뉴욕을 활공하는 히어로 액션 어드벤처 리마스터. 60% 할인 중.",
-    detail: "웹 스윙 이동과 시원한 전투가 특징인 리마스터 액션 게임이에요. 공식 소개는 스토어 원문에서 확인하세요.",
-    tips: ["한국어 자막 공식 지원", "스팀 겨울 세일 60% 할인"],
-    originalPrice: "62,800원",
-    salePrice: "25,120원",
-    saleKrw: 25120,
-    discount: 60,
-    playersNow: 3770,
-    ko: true,
-    deadline: "겨울 세일 · -60%",
-    urgency: "soon",
-    url: "https://store.steampowered.com/app/1817070/"
-  }
-];
+const LS_KEYS = {
+  claimed: 'gameradar.v03.claimedIds',
+  wish: 'gameradar.v03.wishIds',
+  seenFree: 'gameradar.v03.seenNewFreeIds'
+};
 
-let activeTab = sessionStorage.getItem("gr_tab") || "deals";
-let activeFilter = sessionStorage.getItem("fg_filter") || "all";
-let searchQuery = "";
-let sortMode = "default";
-if (["gog", "itch"].includes(activeFilter)) activeFilter = "all";
+function loadIdSet(key) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+function saveIdSet(key, set) {
+  try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (e) { /* 저장 실패는 무시 */ }
+}
+
+let claimedIds = loadIdSet(LS_KEYS.claimed);       // 무료 게임 '수령 완료' (찜과 완전 분리)
+let wishIds = loadIdSet(LS_KEYS.wish);             // 할인·전체 게임 '찜'
+let seenNewFreeIds = loadIdSet(LS_KEYS.seenFree);  // 이미 확인한 새 무료 게임
+
+const state = {
+  free: [],
+  deals: [],
+  updatedAt: '',
+  source: '',
+  dealsLoaded: false,
+  dealsError: false
+};
+const itemMap = new Map(); // id -> 정규화 아이템 (할인·무료·카탈로그·Steam 검색)
+const cat = { loaded: new Set(), loading: new Set(), failed: new Set(), items: {}, queue: [], queueBusy: false, total: 0 };
+const steamSearch = { query: '', items: [], loading: false, error: false };
+let steamSearchTimer = null;
+let titleIndex = null;
+
+let activeTab = sessionStorage.getItem('gr_tab') || 'deals';
+if (activeTab !== 'deals' && activeTab !== 'free' && activeTab !== 'allgames') activeTab = 'deals';
+let activeFilter = sessionStorage.getItem('fg_filter') || 'all';
+let searchQuery = '';
+let sortMode = 'default';
+let shownCount = PAGE_SIZE;
+let currentItems = [];
+let renderedCount = 0;
 let currentDetailId = null;
+let detailInHistory = false;
+let lastTickSec = 0;
 
+function DATA() { return window.GameRadarData || null; }
+
+/* ---------- 공통 포맷 ---------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+  });
+}
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+function fmtWon(n) {
+  if (n === null || n === undefined) return '';
+  return Number(n).toLocaleString('ko-KR') + '원';
+}
+function fmtDateTime(iso) {
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return String(iso || '');
+  const d = new Date(ms);
+  return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
 function fmtPlayers(n) {
-  if (typeof n !== "number" || n <= 0) return "";
-  if (n >= 10000) return `동접 ${(n / 10000).toFixed(1)}만`;
-  return `동접 ${n.toLocaleString()}명`;
+  if (typeof n !== 'number' || n <= 0) return '';
+  if (n >= 10000) return '동접 ' + (n / 10000).toFixed(1) + '만';
+  return '동접 ' + n.toLocaleString('ko-KR') + '명';
+}
+function cssEscapeId(id) {
+  if (window.CSS && typeof window.CSS.escape === 'function') return window.CSS.escape(id);
+  return String(id).replace(/["\\]/g, '\\$&');
 }
 
-const CATALOG_ONLY = [
-  {
-    id: "cat-factorio",
-    store: "steam",
-    storeName: "Steam",
-    title: "Factorio (팩토리오)",
-    image: "images/catalog-1.jpg",
-    gallery: ["images/catalog-1.jpg"],
-    genre: "자동화 · 건설 시뮬레이션",
-    mode: "싱글 · 멀티플레이",
-    desc: "공장 자동화 시뮬레이션 대표작. 현재 할인 없는 정가 판매 중.",
-    detail: "할인하지 않는 대표적인 명작 자동화·건설 게임이에요. '전체 게임' 탭에서는 이렇게 정가 게임도 함께 모아 볼 수 있고, 실제 출시판에선 백엔드 검색으로 전체 카탈로그를 불러올 예정이에요.",
-    tips: ["한국어 공식 지원", "정가 판매 게임 (할인 시 알림 대상)"],
-    originalPrice: "40,000원",
-    salePrice: "40,000원",
-    saleKrw: 40000,
-    discount: 0,
-    isCatalog: true,
-    ko: true,
-    deadline: "정가 판매 중",
-    urgency: "normal",
-    url: "https://store.steampowered.com/app/427520/Factorio/"
-  }
-];
-
-const ALL_ITEMS = [...DEALS, ...GAMES, ...CATALOG_ONLY];
-
-function findItem(id) {
-  return ALL_ITEMS.find(g => g.id === id) || null;
-}
-
-function isDealItem(item) {
-  return Boolean(item && item.salePrice);
-}
-
-function isClaimed(game) {
-  const saved = localStorage.getItem("claimed_" + game.id);
-  if (saved !== null) return saved === "1";
-  return Boolean(game.presetClaimed);
-}
-
-function toggleClaimed(gameId) {
-  const game = findItem(gameId);
-  if (!game) return;
-  const next = !isClaimed(game);
-  localStorage.setItem("claimed_" + gameId, next ? "1" : "0");
-  render();
-  if (currentDetailId === gameId) syncDetailClaim(game);
-}
-
-function syncDetailClaim(game) {
-  const claimed = isClaimed(game);
-  const btn = document.getElementById("sheet-claim-btn");
-  const go = document.getElementById("sheet-go");
-  if (isDealItem(game)) {
-    btn.textContent = claimed ? "찜 해제" : "찜하기";
-    go.textContent = "공식 스토어에서 가격 보기";
-  } else {
-    btn.textContent = claimed ? "수령 취소" : "수령 완료 체크";
-    go.textContent = claimed ? "스토어 다시 열기" : "공식 스토어에서 무료 받기";
-  }
-}
-
-function renderPriceChart(game) {
-  const host = document.getElementById("sheet-price-chart");
-  const parseKrw = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
-  const orig = parseKrw(game.originalPrice);
-  const low = parseKrw(game.history.lowPrice);
-  const r = game.history.rows;
-  let pts = [];
-  if (r && r.length > 0) {
-    const labelOf = (txt) => {
-      if (txt.includes("현재")) return "현재";
-      return (txt.match(/\d{4}-(\d{2})/) || [null, ""])[1] ? txt.slice(2, 7).replace("-", ".") : txt.slice(0, 5);
-    };
-    pts = [...r].reverse().map(row => [labelOf(row[0]), parseKrw(row[1])]);
-  } else {
-    pts = [["현재", parseKrw(game.salePrice)]];
-  }
-
-  const W = 320, H = 148;
-  const PL = 48, PR = 14, PT = 14, PB = 26;
-  const cw = W - PL - PR;
-  const ch = H - PT - PB;
-  const maxY = Math.max(orig, ...pts.map(p => p[1])) * 1.04 || 10000;
-  const minY = Math.min(low, ...pts.map(p => p[1])) * 0.85;
-  const range = Math.max(1, maxY - minY);
-  const xAt = (i) => PL + (i / (pts.length - 1)) * cw;
-  const yAt = (v) => PT + ch - ((v - minY) / range) * ch;
-
-  const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(p[1]).toFixed(1)}`).join(" ");
-  const areaD = `${lineD} L ${xAt(pts.length - 1).toFixed(1)} ${(PT + ch).toFixed(1)} L ${xAt(0).toFixed(1)} ${(PT + ch).toFixed(1)} Z`;
-  const lowY = yAt(low).toFixed(1);
-  const origY = yAt(orig).toFixed(1);
-  const fmtMan = (v) => v >= 10000 ? `${(v / 10000).toFixed(v % 10000 === 0 ? 0 : 1)}만` : `${v.toLocaleString()}`;
-
-  const dots = pts.map((p, i) => {
-    const isLast = i === pts.length - 1;
-    const cx = xAt(i).toFixed(1);
-    const cy = yAt(p[1]).toFixed(1);
-    return `
-      <circle cx="${cx}" cy="${cy}" r="${isLast ? 5 : 3.2}" fill="${isLast ? "var(--ok)" : "var(--key)"}" stroke="var(--card)" stroke-width="1.5"/>
-      <text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--quiet)">${p[0]}</text>
-    `;
-  }).join("");
-
-  host.innerHTML = `
-    <svg class="price-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${game.title} 가격 추이 그래프">
-      <line x1="${PL}" y1="${origY}" x2="${W - PR}" y2="${origY}" stroke="var(--quiet)" stroke-opacity=".35" stroke-dasharray="3 3" stroke-width="1"/>
-      <text x="${PL - 6}" y="${Number(origY) + 3}" text-anchor="end" font-size="9.5" fill="var(--quiet)">${fmtMan(orig)}</text>
-      <line x1="${PL}" y1="${lowY}" x2="${W - PR}" y2="${lowY}" stroke="var(--ok)" stroke-opacity=".75" stroke-dasharray="4 3" stroke-width="1.2"/>
-      <text x="${PL - 6}" y="${Number(lowY) + 3}" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--ok)">${fmtMan(low)}</text>
-      <path d="${areaD}" fill="var(--key)" fill-opacity=".12"/>
-      <path d="${lineD}" fill="none" stroke="var(--key)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-      ${dots}
-    </svg>
-  `;
-}
-
-function openDetail(gameId) {
-  const game = findItem(gameId);
-  if (!game) return;
-  currentDetailId = gameId;
-
-  const imgs = (game.gallery && game.gallery.length) ? game.gallery : [game.image];
-  const vUrl = game.videoUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(game.title + " gameplay trailer")}`;
-  const vLabel = game.videoTitle || "플레이 영상 보기";
-  const gallery = document.getElementById("sheet-gallery");
-  const dots = document.getElementById("sheet-dots");
-  const counter = document.getElementById("sheet-counter");
-
-  gallery.innerHTML = imgs.map((src, i) => {
-    if (i === 0) {
-      if (game.videoId) {
-        return `
-        <div class="gallery-slide">
-          <iframe src="https://www.youtube-nocookie.com/embed/${game.videoId}?autoplay=1&mute=1&playsinline=1&rel=0" title="${game.title} ${vLabel}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;background:#000;"></iframe>
-        </div>
-      `;
-      }
-      return `
-        <div class="gallery-slide">
-          <a class="gallery-video-link" href="${vUrl}" aria-label="${game.title} ${vLabel}">
-            <img src="${src}" alt="${game.title} 공식 영상">
-            <span class="gallery-video-scrim">
-              <span class="gallery-play-btn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
-              <span class="gallery-video-badge">${vLabel}</span>
-            </span>
-          </a>
-        </div>
-      `;
-    }
-    return `<div class="gallery-slide"><img src="${src}" alt="${game.title} ${i + 1}"></div>`;
-  }).join("");
-  gallery.scrollLeft = 0;
-
-  if (imgs.length > 1) {
-    dots.style.display = "flex";
-    dots.innerHTML = imgs.map((_, i) => `<span class="gallery-dot ${i === 0 ? "active" : ""}"></span>`).join("");
-    counter.style.display = "inline-block";
-    counter.textContent = `1 / ${imgs.length}`;
-  } else {
-    dots.style.display = "none";
-    dots.innerHTML = "";
-    counter.style.display = "none";
-  }
-
-  gallery.onscroll = () => {
-    const w = gallery.clientWidth || 1;
-    const idx = Math.max(0, Math.min(imgs.length - 1, Math.round(gallery.scrollLeft / w)));
-    counter.textContent = `${idx + 1} / ${imgs.length}`;
-    dots.querySelectorAll(".gallery-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+/* ---------- 무료 게임 카운트다운 ---------- */
+function formatCountdown(endIso) {
+  if (!endIso) return null;
+  const ms = Date.parse(endIso) - Date.now();
+  if (Number.isNaN(ms)) return null;
+  if (ms <= 0) return { text: '마감됨', expired: true };
+  const totalSec = Math.floor(ms / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hrs = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return {
+    text: (days > 0 ? days + '일 ' : '') + pad2(hrs) + ':' + pad2(mins) + ':' + pad2(secs) + ' 남음',
+    expired: false
   };
-
-  document.getElementById("sheet-title").textContent = game.title;
-
-  const urgClass = game.urgency === "urgent" ? "urgent" : (game.urgency === "soon" ? "soon" : "");
-  document.getElementById("sheet-meta").innerHTML = `
-    <span class="badge">${game.storeName}</span>
-    ${game.ko ? `<span class="badge ko">한글 지원</span>` : `<span class="badge">한글 미지원</span>`}
-    <span class="badge ${urgClass}">${game.deadline}</span>
-  `;
-
-  const priceLine = isDealItem(game)
-    ? `${game.originalPrice} → ${game.salePrice} (-${game.discount}%)`
-    : `${game.originalPrice} → 0원`;
-  document.getElementById("sheet-facts").innerHTML = `
-    <div><div class="fact-lbl">가격</div><div class="fact-val">${priceLine}</div></div>
-    <div><div class="fact-lbl">장르</div><div class="fact-val">${game.genre}</div></div>
-    <div><div class="fact-lbl">플레이</div><div class="fact-val">${game.mode}</div></div>
-    <div><div class="fact-lbl">스토어</div><div class="fact-val">${game.storeName}</div></div>
-  `;
-
-  const sheetTabs = document.getElementById("sheet-tabs");
-  const paneInfo = document.getElementById("sheet-pane-info");
-  const paneHist = document.getElementById("sheet-pane-history");
-  if (isDealItem(game) && game.history) {
-    const h = game.history;
-    sheetTabs.style.display = "grid";
-    const setSheetTab = (which) => {
-      sheetTabs.querySelectorAll(".sheet-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.sheetTab === which));
-      paneInfo.style.display = which === "info" ? "flex" : "none";
-      paneHist.style.display = which === "history" ? "flex" : "none";
-    };
-    sheetTabs.querySelectorAll(".sheet-tab-btn").forEach(b => {
-      b.onclick = () => setSheetTab(b.dataset.sheetTab);
-    });
-    document.getElementById("sheet-price-table").innerHTML = `
-      <tr><th>항목</th><th class="num">금액 / 수치</th></tr>
-      <tr><td>현재 할인가</td><td class="num">${game.salePrice} (-${game.discount}%)</td></tr>
-      <tr><td>역대 최저가 (예시)</td><td class="num">${h.lowPrice} (${h.lowRate})</td></tr>
-      <tr><td>최저가 대비 차이</td><td class="num ${h.diffGood ? "price-good" : "price-warn"}">${h.diffText}</td></tr>
-      <tr><td>출시 후 할인 횟수</td><td class="num">${h.saleCount}</td></tr>
-      <tr><td>평균 할인율</td><td class="num">${h.avgRate}</td></tr>
-    `;
-    document.getElementById("sheet-history-rows").innerHTML =
-      `<tr><th>시기</th><th class="num">가격</th><th class="num">할인</th></tr>` +
-      h.rows.map(([d, p, r]) => `<tr><td>${d}</td><td class="num">${p}</td><td class="num">${r}</td></tr>`).join("");
-    document.getElementById("sheet-history-note").textContent =
-      "※ 위 그래프·과거 가격·할인 횟수는 화면 구성 확인용 예시 데이터예요. 현재 할인가만 실제 스팀 기준이며, 출시 시 스팀은 트래커 연동·닌텐도/플스는 자체 일일 누적으로 채웁니다.";
-    renderPriceChart(game);
-    setSheetTab("info");
-  } else {
-    sheetTabs.style.display = "none";
-    paneInfo.style.display = "flex";
-    paneHist.style.display = "none";
-  }
-
-  document.getElementById("sheet-detail").textContent = game.detail;
-  const cmpWrap = document.getElementById("sheet-compare-wrap");
-  const cmpTbl = document.getElementById("sheet-compare");
-  if (game.platformPrices && game.platformPrices.length) {
-    cmpWrap.style.display = "block";
-    cmpTbl.innerHTML = `
-      <thead><tr><th>플랫폼</th><th class="num">현재가</th><th class="num">할인</th><th class="num">이동</th></tr></thead>
-      <tbody>${game.platformPrices.map(r => `
-        <tr>
-          <td class="${r.best ? "store-cmp-best" : ""}">${r.store}</td>
-          <td class="num ${r.best ? "store-cmp-best" : ""}">${r.price}</td>
-          <td class="num">${r.rate}</td>
-          <td class="num"><a class="store-cmp-link" href="${r.url}">열기</a></td>
-        </tr>`).join("")}
-      </tbody>`;
-  } else {
-    cmpWrap.style.display = "none";
-    cmpTbl.innerHTML = "";
-  }
-  document.getElementById("sheet-tips").innerHTML = game.tips.map(t => `<li>${t}</li>`).join("");
-
-  const go = document.getElementById("sheet-go");
-  go.href = game.url;
-  syncDetailClaim(game);
-
-  document.getElementById("sheet-claim-btn").onclick = () => toggleClaimed(game.id);
-  document.getElementById("detail-backdrop").classList.add("open");
-  document.body.classList.add("sheet-open");
+}
+function tickCountdowns() {
+  const sec = Math.floor(Date.now() / 1000);
+  if (sec === lastTickSec) return;
+  lastTickSec = sec;
+  let justExpired = false;
+  document.querySelectorAll('[data-end-iso]').forEach(function (el) {
+    const res = formatCountdown(el.dataset.endIso);
+    if (!res) return;
+    if (el.textContent !== res.text) el.textContent = res.text;
+    if (res.expired && !el.classList.contains('expired')) {
+      el.classList.add('expired');
+      justExpired = true;
+    }
+  });
+  if (justExpired) render(); // 0초가 되면 '마감됨' + 새 게임 깜빡임 종료
 }
 
-function closeDetail() {
-  currentDetailId = null;
-  // 상세 시트를 닫을 때 갤러리의 iframe(자동재생 영상)을 비워 백그라운드 재생을 멈춘다
-  const gallery = document.getElementById("sheet-gallery");
-  if (gallery) {
-    gallery.onscroll = null;
-    gallery.innerHTML = "";
-  }
-  const dots = document.getElementById("sheet-dots");
-  if (dots) dots.innerHTML = "";
-  document.getElementById("detail-backdrop").classList.remove("open");
-  document.body.classList.remove("sheet-open");
-}
-
-document.getElementById("sheet-close").addEventListener("click", closeDetail);
-document.getElementById("detail-backdrop").addEventListener("click", (e) => {
-  if (e.target.id === "detail-backdrop") closeDetail();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeDetail();
-});
-
-function renderStats() {
-  const el = document.getElementById("hero-stats");
-  if (activeTab === "deals") {
-    const wished = DEALS.filter(isClaimed).length;
-    el.innerHTML = `할인 <strong>${DEALS.length}</strong> · 찜 <strong>${wished}</strong>`;
-  } else if (activeTab === "allgames") {
-    el.innerHTML = `전체 <strong>${ALL_ITEMS.length}</strong>`;
-  } else {
-    const claimed = GAMES.filter(isClaimed).length;
-    const worth = GAMES.reduce((s, g) => s + (g.worthKrw || 0), 0);
-    el.innerHTML = `무료 <strong>${GAMES.length}</strong> · 체크 <strong>${claimed}</strong> · ${(worth / 10000).toFixed(1)}만`;
-  }
-}
-
-function isActiveFreeGame(g) {
-  if (!g || !g.isNew) return false;
+function isActiveFree(g) {
+  if (!g || g.kind !== 'free') return false;
   if (g.endIso) {
-    const endMs = Date.parse(g.endIso);
-    if (!Number.isNaN(endMs) && endMs <= Date.now()) return false;
+    const ms = Date.parse(g.endIso);
+    if (!Number.isNaN(ms) && ms <= Date.now()) return false;
   }
   return true;
 }
-
-function storeHasNew(storeKey) {
-  if (activeTab !== "free") return false;
-  if (!["epic", "stove", "steam"].includes(storeKey)) return false;
-  const activeNew = GAMES.filter(g => g.store === storeKey && isActiveFreeGame(g));
-  if (activeNew.length === 0) return false;
-  const seenKey = "gr_seen_new_" + storeKey;
-  const seenIds = (localStorage.getItem(seenKey) || "").split(",").filter(Boolean);
-  return activeNew.some(g => !seenIds.includes(g.id));
-}
-
-function markStoreNewSeen(storeKey) {
-  if (!["epic", "stove", "steam"].includes(storeKey)) return;
-  const ids = GAMES.filter(g => g.store === storeKey && isActiveFreeGame(g)).map(g => g.id);
-  if (ids.length === 0) return;
-  localStorage.setItem("gr_seen_new_" + storeKey, ids.join(","));
-}
-
-function renderFilters() {
-  const nav = document.getElementById("filters");
-  let defs;
-  if (activeTab === "deals") {
-    defs = [["all", "전체"], ["steam", "Steam"], ["switch", "Switch"], ["ps", "PS"], ["epic", "Epic"], ["stove", "STOVE"], ["wish", "찜만"]];
-  } else if (activeTab === "allgames") {
-    defs = [["all", "전체"], ["steam", "Steam"], ["switch", "Switch"], ["ps", "PS"], ["epic", "Epic"], ["stove", "STOVE"]];
-  } else {
-    defs = [["all", "전체"], ["epic", "Epic"], ["stove", "STOVE"], ["steam", "Steam"], ["todo", "미수령만"]];
+function hasUnseenFree() {
+  for (let i = 0; i < state.free.length; i++) {
+    if (isActiveFree(state.free[i]) && !seenNewFreeIds.has(state.free[i].id)) return true;
   }
-  if (!defs.some(([k]) => k === activeFilter)) activeFilter = "all";
-  nav.innerHTML = defs.map(([k, label]) => {
-    const hasNew = storeHasNew(k);
-    return `<button class="chip ${activeFilter === k ? "active" : ""} ${hasNew ? "has-new" : ""}" data-filter="${k}">${label}${hasNew ? `<span class="chip-dot" aria-label="새 게임 있음"></span>` : ""}</button>`;
-  }).join("");
-  nav.querySelectorAll(".chip").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.filter;
-      if (activeTab === "free") markStoreNewSeen(activeFilter);
-      sessionStorage.setItem("fg_filter", activeFilter);
-      render();
-    });
-  });
+  return false;
+}
+function storeHasNew(filterKey) {
+  if (activeTab !== 'free') return false;
+  if (filterKey === 'all') return false;
+  const st = FILTER_STORE[filterKey];
+  if (!st) return false;
+  for (let i = 0; i < state.free.length; i++) {
+    const g = state.free[i];
+    if (g.store === st && isActiveFree(g) && !seenNewFreeIds.has(g.id)) return true;
+  }
+  return false;
+}
+function markStoreNewSeen(filterKey) {
+  const st = FILTER_STORE[filterKey];
+  let changed = false;
+  for (let i = 0; i < state.free.length; i++) {
+    const g = state.free[i];
+    if (!isActiveFree(g) || seenNewFreeIds.has(g.id)) continue;
+    if (filterKey === 'all' || g.store === st) { seenNewFreeIds.add(g.id); changed = true; }
+  }
+  if (changed) saveIdSet(LS_KEYS.seenFree, seenNewFreeIds);
 }
 
-function render() {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
-  renderStats();
-  renderFilters();
-  const list = document.getElementById("game-list");
+/* ---------- 탭·필터 구성 ---------- */
+function filterDefs() {
+  if (activeTab === 'deals' || activeTab === 'allgames') {
+    return [['all', '전체', 1], ['steam', 'Steam', 1], ['switch', 'Switch', 1], ['ps', 'PS', 1], ['epic', 'Epic', 1], ['stove', 'STOVE', 1], ['wish', '찜만', 0]];
+  }
+  return [['all', '전체', 1], ['epic', 'Epic', 1], ['stove', 'STOVE', 1], ['steam', 'Steam', 1], ['todo', '미수령', 0]];
+}
+function filterLabel(key) {
+  const d = filterDefs().find(function (x) { return x[0] === key; });
+  return d ? d[1] : '';
+}
 
-  const src = activeTab === "deals" ? DEALS : (activeTab === "allgames" ? ALL_ITEMS : GAMES);
-  const q = searchQuery.trim().toLowerCase();
-  let filtered = src.filter(g => {
-    if (q && !g.title.toLowerCase().includes(q) && !(g.desc || "").toLowerCase().includes(q)) return false;
-    if (activeFilter === "all") return true;
-    if (activeFilter === "todo") return !isClaimed(g);
-    if (activeFilter === "wish") return isClaimed(g);
-    return g.store === activeFilter;
+/* ---------- 카탈로그(전체 게임) 지연 로딩 ---------- */
+function wantedCatalogStores() {
+  if (activeFilter === 'all' || activeFilter === 'wish') return CATALOG_ORDER.slice();
+  const st = FILTER_STORE[activeFilter];
+  return st ? [st] : [];
+}
+function pendingCatalogStores() {
+  return wantedCatalogStores().filter(function (st) { return !cat.loaded.has(st) && !cat.failed.has(st); });
+}
+function ensureCatalogForView() {
+  if (activeTab !== 'allgames') return;
+  const wanted = wantedCatalogStores();
+  // 지금 화면에 필요 없는 대기 항목은 정리
+  cat.queue = cat.queue.filter(function (st) { return wanted.indexOf(st) !== -1; });
+  for (let i = 0; i < wanted.length; i++) {
+    const st = wanted[i];
+    if (cat.loaded.has(st) || cat.loading.has(st) || cat.failed.has(st)) continue;
+    if (cat.queue.indexOf(st) !== -1) continue;
+    cat.queue.push(st);
+  }
+  loadCatalogQueue();
+}
+function loadCatalogQueue() {
+  if (cat.queueBusy) return;
+  const next = cat.queue.shift();
+  if (!next) return;
+  const data = DATA();
+  if (!data || typeof data.loadCatalogStore !== 'function') { cat.queue.unshift(next); return; }
+  cat.loading.add(next);
+  cat.queueBusy = true;
+  data.loadCatalogStore(next).then(function (items) {
+    const storeIdx = CATALOG_ORDER.indexOf(next);
+    const arr = [];
+    for (let i = 0; i < items.length; i++) {
+      const g = items[i];
+      g.order = (storeIdx + 1) * 100000 + i;
+      if (!itemMap.has(g.id)) itemMap.set(g.id, g);
+      arr.push(g);
+    }
+    cat.items[next] = arr;
+    cat.loaded.add(next);
+    cat.loading.delete(next);
+  }).catch(function (err) {
+    console.warn('[게임레이더] 카탈로그 로드 실패: ' + next, err);
+    cat.loading.delete(next);
+    cat.failed.add(next);
+  }).then(function () {
+    cat.queueBusy = false;
+    if (activeTab === 'allgames') {
+      renderStats();
+      renderList();
+    }
+    loadCatalogQueue();
   });
-  filtered = [...filtered].sort((a, b) => {
-    const aPrice = a.isCatalog ? (a.saleKrw || 0) : (typeof a.discount === "number" ? (a.saleKrw || 0) : 0);
-    const bPrice = b.isCatalog ? (b.saleKrw || 0) : (typeof b.discount === "number" ? (b.saleKrw || 0) : 0);
-    const aDisc = typeof a.discount === "number" ? a.discount : 100;
-    const bDisc = typeof b.discount === "number" ? b.discount : 100;
-    const aPop = a.playersNow || (a.rank ? 100000 - a.rank * 1000 : 0);
-    const bPop = b.playersNow || (b.rank ? 100000 - b.rank * 1000 : 0);
-    const aNew = a.isNew ? 1 : 0;
-    const bNew = b.isNew ? 1 : 0;
-    if (sortMode === "popular") return bPop - aPop;
-    if (sortMode === "discount") return bDisc - aDisc;
-    if (sortMode === "price_desc") return bPrice - aPrice;
-    if (sortMode === "price_asc") return aPrice - bPrice;
-    if (sortMode === "newest") return bNew - aNew || (a.rank || 999) - (b.rank || 999);
-    return (a.rank || 999) - (b.rank || 999);
-  });
-  const sortEl = document.getElementById("sort-select");
-  if (sortEl) sortEl.style.display = "";
+}
+function loadedCatalogCount() {
+  let n = 0;
+  for (let i = 0; i < CATALOG_ORDER.length; i++) {
+    const arr = cat.items[CATALOG_ORDER[i]];
+    if (arr) n += arr.length;
+  }
+  return n;
+}
+function currentCatalogItems() {
+  const out = [];
+  if (activeFilter === 'all' || activeFilter === 'wish') {
+    const onlyWish = activeFilter === 'wish';
+    for (let s = 0; s < CATALOG_ORDER.length; s++) {
+      const arr = cat.items[CATALOG_ORDER[s]];
+      if (!arr) continue;
+      for (let i = 0; i < arr.length; i++) {
+        if (!onlyWish || wishIds.has(arr[i].id)) out.push(arr[i]);
+      }
+    }
+    return out;
+  }
+  const st = FILTER_STORE[activeFilter];
+  const arr = st ? cat.items[st] : null;
+  if (!arr) return out;
+  for (let i = 0; i < arr.length; i++) out.push(arr[i]);
+  return out;
+}
 
-  if (filtered.length === 0) {
-    let msg = "조건에 맞는 항목이 아직 없어요.";
-    if (activeTab === "free" && activeFilter === "steam") msg = "현재 확인된 Steam 무료 게임이 없어요.<br>새 게임이 나오면 위 탭에서 깜빡거려요!";
-    if (activeTab === "free" && activeFilter === "stove") msg = "현재 확인된 STOVE 무료 게임이 없어요.<br>새 게임이 나오면 위 탭에서 깜빡거려요!";
-    if (activeTab === "free" && activeFilter === "epic") msg = "현재 확인된 Epic 무료 게임이 없어요.<br>새 게임이 나오면 위 탭에서 깜빡거려요!";
-    if (activeTab === "free" && activeFilter === "todo") msg = "모든 무료 게임을 다 수령 체크하셨어요!";
-    if (activeFilter === "switch") msg = "Switch(닌텐도 e숍) 한국 카탈로그는 실제 앱 백엔드 연동 시 검색·더 보기 방식으로 채워질 예정이에요.";
-    if (activeFilter === "ps") msg = "PS(PlayStation) 한국 카탈로그는 실제 앱 백엔드 연동 시 검색·더 보기 방식으로 채워질 예정이에요.";
-    if (activeTab === "deals" && activeFilter === "epic") msg = "Epic 할인 목록은 실제 앱 백엔드 연동 시 자동 수집으로 채워질 예정이에요.";
-    if (activeTab === "deals" && activeFilter === "stove") msg = "STOVE 할인·쿠폰 목록은 실제 앱 백엔드 연동 시 자동 수집으로 채워질 예정이에요.";
-    if (activeTab === "deals" && activeFilter === "wish") msg = "찜한 할인 게임이 없어요. 카드 오른쪽 체크를 눌러 담아 보세요!";
-    list.innerHTML = `<div class="empty">${msg}</div>`;
+/* ---------- 목록 계산·정렬 ---------- */
+function releasedTs(g) {
+  if (g._relTs !== undefined) return g._relTs;
+  let t = 0;
+  const m = /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/.exec(g.released || '');
+  if (m) t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  g._relTs = t;
+  return t;
+}
+function sortItems(arr) {
+  const out = arr.slice();
+  if (sortMode === 'discount') {
+    out.sort(function (a, b) { return (b.discount || 0) - (a.discount || 0) || a.order - b.order; });
+  } else if (sortMode === 'price_desc') {
+    out.sort(function (a, b) {
+      const ap = a.price, bp = b.price;
+      if (ap == null && bp == null) return a.order - b.order;
+      if (ap == null) return 1;
+      if (bp == null) return -1;
+      return bp - ap || a.order - b.order;
+    });
+  } else if (sortMode === 'price_asc') {
+    out.sort(function (a, b) {
+      const ap = a.price, bp = b.price;
+      if (ap == null && bp == null) return a.order - b.order;
+      if (ap == null) return 1;
+      if (bp == null) return -1;
+      return ap - bp || a.order - b.order;
+    });
+  } else if (sortMode === 'popular') {
+    out.sort(function (a, b) { return (b.playersNow || 0) - (a.playersNow || 0) || a.order - b.order; });
+  } else if (sortMode === 'newest') {
+    out.sort(function (a, b) { return releasedTs(b) - releasedTs(a) || a.order - b.order; });
+  } else {
+    out.sort(function (a, b) { return a.order - b.order; });
+  }
+  return out;
+}
+function computeList() {
+  let src;
+  if (activeTab === 'deals') src = state.deals;
+  else if (activeTab === 'free') src = state.free;
+  else src = currentCatalogItems();
+
+  const rawQ = searchQuery.trim();
+  const q = rawQ.toLowerCase();
+  const filterStore = FILTER_STORE[activeFilter] || null;
+  const out = [];
+  for (let i = 0; i < src.length; i++) {
+    const g = src[i];
+    if (activeTab === 'deals') {
+      if (activeFilter === 'wish') { if (!wishIds.has(g.id)) continue; }
+      else if (filterStore && g.store !== filterStore) continue;
+    } else if (activeTab === 'free') {
+      if (activeFilter === 'todo') { if (claimedIds.has(g.id)) continue; }
+      else if (filterStore && g.store !== filterStore) continue;
+    } else {
+      if (activeFilter === 'wish') { if (!wishIds.has(g.id)) continue; }
+      else if (filterStore && g.store !== filterStore) continue;
+    }
+    if (q && (g.title || '').toLowerCase().indexOf(q) === -1) continue;
+    out.push(g);
+  }
+
+  // '전체 게임' 탭 검색: Steam 공식 검색 API 보조 결과 합치기 (중복 제거)
+  if (activeTab === 'allgames' && rawQ.length >= 2 && steamSearch.query === rawQ && steamSearch.items.length &&
+      (activeFilter === 'all' || activeFilter === 'steam')) {
+    const seen = new Set();
+    for (let i = 0; i < out.length; i++) seen.add(out[i].id);
+    for (let i = 0; i < steamSearch.items.length; i++) {
+      const it = steamSearch.items[i];
+      if (seen.has(it.id)) continue;
+      if (!itemMap.has(it.id)) itemMap.set(it.id, it);
+      seen.add(it.id);
+      out.push(it);
+    }
+  }
+  return sortItems(out);
+}
+
+/* ---------- 카드 렌더 ---------- */
+function hintText(g) {
+  if (g.kind === 'free') {
+    if (g.endIso) {
+      const cd = formatCountdown(g.endIso);
+      return (cd && cd.expired ? '무료 배포 마감됨' : '무료 배포 중') + ' · 누르면 상세 정보';
+    }
+    return '무료 배포 · 누르면 상세 정보';
+  }
+  if (g.kind === 'deal') {
+    return (g.endIso ? fmtDateTime(g.endIso) + '까지' : '할인 중') + ' · 누르면 상세 정보';
+  }
+  if (g.kind === 'catalog') {
+    if (g.discount > 0 && g.price !== 0) return '할인 중 · 누르면 상세 정보';
+    if (g.price === 0) return '무료 · 누르면 상세 정보';
+    return '정가 판매 · 누르면 상세 정보';
+  }
+  return 'Steam 검색 결과 · 누르면 상세 정보';
+}
+function priceRowHtml(g) {
+  if (g.kind === 'free') {
+    const orig = (g.originalPrice && g.originalPrice > 0) ? '<span class="strike">' + fmtWon(g.originalPrice) + '</span>' : '';
+    return orig + '<span class="free">0원 무료 소장</span>';
+  }
+  const d = g.discount || 0;
+  const p = g.price;
+  if (p == null) return '<span class="regular-pill">가격 미상</span>';
+  if (p === 0) {
+    const orig = (g.originalPrice && g.originalPrice > 0) ? '<span class="strike">' + fmtWon(g.originalPrice) + '</span>' : '';
+    return orig + '<span class="free">무료</span>';
+  }
+  if (d > 0 && g.originalPrice != null && g.originalPrice > p) {
+    return '<span class="disc-pill">-' + d + '%</span><span class="strike">' + fmtWon(g.originalPrice) + '</span><span class="deal-price">' + fmtWon(p) + '</span>';
+  }
+  return '<span class="regular-pill">정가</span><span class="deal-price">' + fmtWon(p) + '</span>';
+}
+function cardHtml(g) {
+  const isFree = g.kind === 'free';
+  const marked = isFree ? claimedIds.has(g.id) : wishIds.has(g.id);
+  const d = g.discount || 0;
+  const hasImg = !!g.image;
+  const cd = (isFree && g.endIso) ? formatCountdown(g.endIso) : null;
+  const badges = ['<span class="cover-pill">' + esc(STORE_LABEL[g.store] || g.store) + '</span>'];
+  if (isFree) badges.push('<span class="cover-pill ko">무료</span>');
+  else if (g.price === 0) badges.push('<span class="cover-pill ko">무료</span>');
+  else if (d > 0) badges.push('<span class="cover-pill urgent">-' + d + '%</span>');
+
+  const countdownPill = cd
+    ? '<span class="badge countdown ' + (cd.expired ? 'expired' : 'urgent') + '" data-end-iso="' + esc(g.endIso) + '">' + esc(cd.text) + '</span>'
+    : '';
+
+  const linkHtml = g.url
+    ? '<a class="btn-go' + (isFree && marked ? ' claimed-link' : '') + '" href="' + esc(g.url) + '" target="_blank" rel="noopener">' +
+        (isFree ? (marked ? '수령 완료 · 다시 열기' : '무료로 받기') : '스토어에서 보기') + '</a>'
+    : '<span class="btn-go claimed-link">스토어 링크 없음</span>';
+
+  return '' +
+    '<article class="card' + (isFree && marked ? ' claimed' : '') + '" data-card-id="' + esc(g.id) + '">' +
+      '<button class="cover-btn' + (hasImg ? '' : ' no-img') + '" type="button" aria-label="' + esc(g.title) + ' 상세 보기" data-action="detail" data-id="' + esc(g.id) + '">' +
+        (hasImg ? '<img src="' + esc(g.image) + '" alt="' + esc(g.title) + '" loading="lazy" decoding="async" onerror="grImgFail(this)">' : '') +
+        '<span class="img-fallback" aria-hidden="true">🎮</span>' +
+        '<span class="cover-badges">' + badges.join('') + '</span>' +
+      '</button>' +
+      '<div class="card-body">' +
+        '<div class="card-head">' +
+          '<div class="title-wrap">' +
+            '<button class="title-btn" type="button" data-action="detail" data-id="' + esc(g.id) + '">' + esc(g.title) + '</button>' +
+            '<span class="title-hint">' + esc(hintText(g)) + '</span>' +
+          '</div>' +
+          '<button class="check-btn" type="button" aria-label="' + (isFree ? '수령 완료 체크' : '찜 체크') + '" aria-pressed="' + (marked ? 'true' : 'false') + '" data-action="toggle" data-id="' + esc(g.id) + '">' +
+            '<span class="check-box">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="game-price">' + priceRowHtml(g) + countdownPill + '</div>' +
+        '<div class="card-actions">' +
+          '<button class="btn-detail" type="button" data-action="detail" data-id="' + esc(g.id) + '">상세</button>' +
+          linkHtml +
+        '</div>' +
+      '</div>' +
+    '</article>';
+}
+function moreHtml(remaining) {
+  return '<div class="more-wrap" id="more-wrap"><button class="more-btn" type="button" data-action="more">더 보기 (' + remaining.toLocaleString('ko-KR') + '개 남음)</button></div>';
+}
+
+window.grImgFail = function (img) {
+  if (!img) return;
+  img.onerror = null;
+  const host = img.parentElement;
+  if (host) host.classList.add('no-img');
+  img.style.display = 'none';
+};
+
+/* ---------- 목록·상태 ---------- */
+function emptyMessage() {
+  const q = searchQuery.trim();
+  if (activeTab === 'deals') {
+    if (state.dealsError) return '할인 정보를 불러오지 못했어요.<br>네트워크를 확인한 뒤 앱을 다시 열어 주세요.';
+    if (!state.dealsLoaded) return '할인 정보를 불러오는 중…';
+    if (q) return '‘' + esc(q) + '’에 맞는 할인 게임이 없어요.';
+    if (activeFilter === 'wish') return '찜한 할인 게임이 없어요.<br>카드 오른쪽 체크를 눌러 찜해 보세요!';
+    return '지금은 ' + esc(filterLabel(activeFilter)) + ' 할인 게임이 없어요.';
+  }
+  if (activeTab === 'free') {
+    if (!state.dealsLoaded) return state.dealsError ? '무료 게임 정보를 불러오지 못했어요.' : '무료 게임 정보를 불러오는 중…';
+    if (activeFilter === 'todo') {
+      return state.free.length ? '모든 무료 게임을 수령 체크했어요!' : '지금은 무료 배포 중인 게임이 없어요.<br>새 무료 게임이 나오면 탭이 깜빡여요!';
+    }
+    if (q) return '‘' + esc(q) + '’에 맞는 무료 게임이 없어요.';
+    return '지금은 ' + esc(filterLabel(activeFilter)) + ' 무료 게임이 없어요.<br>새 게임이 나오면 위 탭이 깜빡여요!';
+  }
+  if (q) return '‘' + esc(q) + '’ 검색 결과가 없어요.' + (steamSearch.loading ? '<br>Steam 공식 검색 결과를 기다리는 중…' : '');
+  if (activeFilter === 'wish') return '찜한 게임이 아직 없어요.<br>카드 오른쪽 체크를 눌러 찜해 보세요!';
+  const pending = pendingCatalogStores();
+  if (pending.length > 0 || (!state.dealsLoaded && cat.loaded.size === 0 && !state.dealsError)) return '게임 목록을 불러오는 중…';
+  const wanted = wantedCatalogStores();
+  if (wanted.length && wanted.every(function (st) { return cat.failed.has(st); })) return '게임 목록을 불러오지 못했어요.<br>네트워크를 확인한 뒤 다시 시도해 주세요.';
+  return '지금은 ' + esc(filterLabel(activeFilter)) + ' 게임이 없어요.';
+}
+function updateStatus() {
+  const el = document.getElementById('list-status');
+  if (!el) return;
+  const parts = [];
+  if (activeTab === 'deals') {
+    if (state.dealsLoaded) {
+      parts.push('할인 ' + state.deals.length.toLocaleString('ko-KR') + '개');
+      if (state.updatedAt) parts.push('업데이트 ' + fmtDateTime(state.updatedAt));
+      if (state.source === 'bundle') parts.push('앱 내장 데이터');
+    } else if (state.dealsError) {
+      parts.push('할인 정보를 불러오지 못했어요');
+    }
+  } else if (activeTab === 'free') {
+    if (state.dealsLoaded) parts.push('무료 배포 ' + state.free.length + '개');
+  } else {
+    const loaded = loadedCatalogCount();
+    const total = cat.total || loaded;
+    if (loaded || total) parts.push('불러온 게임 ' + loaded.toLocaleString('ko-KR') + (total ? ' / ' + Number(total).toLocaleString('ko-KR') : '') + '개');
+    const pending = pendingCatalogStores();
+    if (pending.length > 0) parts.push('스토어 불러오는 중… (' + pending.length + ')');
+    else {
+      const wanted = wantedCatalogStores();
+      if (wanted.length && wanted.some(function (st) { return cat.failed.has(st); })) parts.push('일부 스토어를 불러오지 못했어요');
+    }
+    const q = searchQuery.trim();
+    if (q.length >= 2 && (activeFilter === 'all' || activeFilter === 'steam')) {
+      if (steamSearch.loading) parts.push('Steam 공식 검색 중…');
+      else if (steamSearch.query === q && steamSearch.items.length) parts.push('Steam 공식 검색 ' + steamSearch.items.length + '개 포함');
+    }
+  }
+  el.textContent = parts.join(' · ');
+  el.style.display = parts.length ? '' : 'none';
+}
+function renderList() {
+  const list = document.getElementById('game-list');
+  currentItems = computeList();
+  const total = currentItems.length;
+  if (total === 0) {
+    list.innerHTML = '<div class="empty">' + emptyMessage() + '</div>';
+    renderedCount = 0;
+    updateStatus();
     return;
   }
-
-  list.innerHTML = filtered.map(g => {
-    const claimed = isClaimed(g);
-    const deal = isDealItem(g);
-    return `
-      <article class="card ${!deal && claimed ? "claimed" : ""}">
-        <button class="cover-btn" type="button" aria-label="${g.title} 상세 보기" onclick="openDetail('${g.id}')">
-          <img src="${g.image}" alt="${g.title}" loading="lazy">
-          <div class="cover-badges">
-            ${deal && g.rank ? `<span class="cover-pill rank">인기 #${g.rank}</span>` : ""}
-            ${(g.stores && g.stores.length > 1 && activeFilter === "all")
-              ? `<span class="cover-pill">${g.stores.join(" · ")}</span>`
-              : `<span class="cover-pill">${g.storeName}</span>`
-            }
-            ${g.ko ? `<span class="cover-pill ko">한글</span>` : ""}
-            ${deal ? `<span class="cover-pill urgent">-${g.discount}%</span>` : (g.urgency === "urgent" ? `<span class="cover-pill urgent">오늘 마감</span>` : "")}
-          </div>
-        </button>
-        <div class="card-body">
-          <div class="card-head">
-            <div class="title-wrap">
-              <button class="title-btn" type="button" onclick="openDetail('${g.id}')">${g.title}</button>
-              <span class="title-hint">${g.deadline} · 누르면 상세 정보</span>
-            </div>
-            <button class="check-btn" type="button" aria-label="${deal ? "찜 체크" : "수령 체크"}" aria-pressed="${claimed}" onclick="toggleClaimed('${g.id}')">
-              <span class="check-box">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              </span>
-            </button>
-          </div>
-          <p class="game-desc">${g.desc}</p>
-          <div class="game-price">
-            ${g.isCatalog
-              ? `<span class="regular-pill">정가</span><span class="deal-price">${g.salePrice}</span>`
-              : deal
-                ? `<span class="disc-pill">-${g.discount}%</span><span class="strike">${g.originalPrice}</span><span class="deal-price">${g.salePrice}</span>${g.playersNow ? `<span class="players-pill">${fmtPlayers(g.playersNow)}</span>` : ""}`
-                : `<span class="strike">${g.originalPrice}</span><span class="free">0원 무료 소장</span>`
-            }
-          </div>
-          <div class="card-actions">
-            <button class="btn-detail" type="button" onclick="openDetail('${g.id}')">상세</button>
-            <a class="btn-go ${!deal && claimed ? "claimed-link" : ""}" href="${g.url}">
-              ${deal ? "스토어에서 보기" : (claimed ? "수령 완료 · 다시 열기" : "무료로 받기")}
-            </a>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+  if (shownCount < PAGE_SIZE) shownCount = PAGE_SIZE;
+  const end = Math.min(shownCount, total);
+  let html = '';
+  for (let i = 0; i < end; i++) html += cardHtml(currentItems[i]);
+  if (end < total) html += moreHtml(total - end);
+  list.innerHTML = html;
+  renderedCount = end;
+  updateStatus();
+}
+function showMore() {
+  const list = document.getElementById('game-list');
+  const total = currentItems.length;
+  if (renderedCount >= total) return;
+  const end = Math.min(renderedCount + PAGE_SIZE, total);
+  const wrap = document.getElementById('more-wrap');
+  if (wrap) wrap.remove();
+  let html = '';
+  for (let i = renderedCount; i < end; i++) html += cardHtml(currentItems[i]);
+  if (end < total) html += moreHtml(total - end);
+  list.insertAdjacentHTML('beforeend', html);
+  renderedCount = end;
+  updateStatus();
 }
 
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    activeTab = btn.dataset.tab;
-    activeFilter = "all";
-    sessionStorage.setItem("gr_tab", activeTab);
-    sessionStorage.setItem("fg_filter", "all");
-    render();
+/* ---------- 상단 요약 · 필터 ---------- */
+function countWishedDeals() {
+  let n = 0;
+  wishIds.forEach(function (id) {
+    const it = itemMap.get(id);
+    if (it && it.kind === 'deal') n++;
   });
-});
-
-document.getElementById("search-input").addEventListener("input", (e) => {
-  searchQuery = e.target.value || "";
+  return n;
+}
+function renderStats() {
+  const el = document.getElementById('hero-stats');
+  if (!el) return;
+  if (activeTab === 'deals') {
+    const n = state.dealsLoaded ? state.deals.length.toLocaleString('ko-KR') : '…';
+    el.innerHTML = '할인 <strong>' + n + '</strong> · 찜 <strong>' + countWishedDeals() + '</strong>';
+  } else if (activeTab === 'allgames') {
+    const total = cat.total || loadedCatalogCount();
+    el.innerHTML = '전체 <strong>' + Number(total || 0).toLocaleString('ko-KR') + '</strong> · 찜 <strong>' + wishIds.size + '</strong>';
+  } else {
+    let claimed = 0;
+    for (let i = 0; i < state.free.length; i++) if (claimedIds.has(state.free[i].id)) claimed++;
+    el.innerHTML = '무료 <strong>' + state.free.length + '</strong> · 수령 <strong>' + claimed + '</strong>';
+  }
+}
+function renderFilters() {
+  const nav = document.getElementById('filters');
+  if (!nav) return;
+  const defs = filterDefs();
+  if (!defs.some(function (d) { return d[0] === activeFilter; })) activeFilter = 'all';
+  nav.innerHTML = defs.map(function (d) {
+    const k = d[0], label = d[1], sw = d[2];
+    const hasNew = storeHasNew(k);
+    return '<button class="chip' + (activeFilter === k ? ' active' : '') + (hasNew ? ' has-new' : '') + '" type="button" data-filter="' + k + '"' + (sw ? ' data-swipe="1"' : '') + '>' +
+      esc(label) + (hasNew ? '<span class="chip-dot" aria-label="새 무료 게임 있음"></span>' : '') + '</button>';
+  }).join('');
+  nav.querySelectorAll('.chip').forEach(function (btn) {
+    btn.addEventListener('click', function () { selectFilter(btn.dataset.filter); });
+  });
+}
+function selectFilter(filterKey) {
+  activeFilter = filterKey;
+  shownCount = PAGE_SIZE;
+  if (activeTab === 'free') markStoreNewSeen(filterKey);
+  sessionStorage.setItem('fg_filter', activeFilter);
+  if (activeTab === 'allgames') ensureCatalogForView();
+  if (activeTab === 'allgames' && searchQuery.trim().length >= 2) scheduleSteamSearch(searchQuery);
   render();
-});
-document.getElementById("sort-select").addEventListener("change", (e) => {
-  sortMode = e.target.value || "rank";
+  const activeChip = document.querySelector('#filters .chip.active');
+  if (activeChip && activeChip.scrollIntoView) {
+    try { activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+  }
+}
+function switchTab(tab) {
+  activeTab = tab;
+  activeFilter = 'all';
+  searchQuery = '';
+  const input = document.getElementById('search-input');
+  if (input) input.value = '';
+  shownCount = PAGE_SIZE;
+  steamSearch.query = '';
+  steamSearch.items = [];
+  steamSearch.loading = false;
+  if (steamSearchTimer) { clearTimeout(steamSearchTimer); steamSearchTimer = null; }
+  sessionStorage.setItem('gr_tab', activeTab);
+  sessionStorage.setItem('fg_filter', activeFilter);
+  if (activeTab === 'free') markStoreNewSeen('all');
+  if (activeTab === 'allgames') ensureCatalogForView();
   render();
-});
+}
+function render() {
+  document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === activeTab); });
+  const freeDot = document.getElementById('free-tab-dot');
+  if (freeDot) freeDot.hidden = !(activeTab !== 'free' && hasUnseenFree());
+  renderStats();
+  renderFilters();
+  renderList();
+}
 
-render();
-</script>
-<script>
-window.renderDeals = (data, source) => {
-  if (!data || !Array.isArray(data.steam_deals)) return;
-  console.log('[게임레이더] loaded deals from', source, data.updated_at);
-  if (typeof render === 'function') render();
+/* ---------- 찜 · 수령 체크 ---------- */
+function toggleMark(id) {
+  const g = itemMap.get(id);
+  if (!g) return;
+  const isFree = g.kind === 'free';
+  if (isFree) {
+    if (claimedIds.has(id)) claimedIds.delete(id); else claimedIds.add(id);
+    saveIdSet(LS_KEYS.claimed, claimedIds);
+  } else {
+    if (wishIds.has(id)) wishIds.delete(id); else wishIds.add(id);
+    saveIdSet(LS_KEYS.wish, wishIds);
+  }
+  updateCardMark(id);
+  renderStats();
+  if (currentDetailId === id) syncDetailMark(g);
+  if (activeFilter === 'wish' || activeFilter === 'todo') renderList();
+}
+function updateCardMark(id) {
+  const card = document.querySelector('.card[data-card-id="' + cssEscapeId(id) + '"]');
+  if (!card) return;
+  const g = itemMap.get(id);
+  if (!g) return;
+  const isFree = g.kind === 'free';
+  const on = isFree ? claimedIds.has(id) : wishIds.has(id);
+  card.classList.toggle('claimed', isFree && on);
+  const btn = card.querySelector('.check-btn');
+  if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const go = card.querySelector('.btn-go');
+  if (go && isFree && g.url) {
+    go.classList.toggle('claimed-link', on);
+    go.textContent = on ? '수령 완료 · 다시 열기' : '무료로 받기';
+  }
+}
+
+/* ---------- YouTube 트레일러 제목 매칭 ---------- */
+function trailerIdForTitle(title) {
+  const raw = String(title || '').toLowerCase();
+  const noParen = raw.replace(/\s*[\(\[].*$/, ' ');
+  const core = noParen.split(/\s*[:：|]\s*|\s+-\s+/)[0];
+  const norm = function (s) { return s.replace(/[^0-9a-z가-힣]/g, ''); };
+  const nCore = norm(core);
+  const nBare = norm(noParen);
+  const nFull = norm(raw);
+  for (let i = 0; i < YOUTUBE_TRAILERS.length; i++) {
+    const t = YOUTUBE_TRAILERS[i];
+    for (let k = 0; k < t.keys.length; k++) {
+      const key = t.keys[k];
+      if (nCore === key || nBare === key || nFull === key) return t.videoId;
+    }
+  }
+  return null;
+}
+function normalizeTitle(t) {
+  return String(t || '').toLowerCase()
+    .replace(/\s*[\(\[].*$/, ' ')
+    .replace(/[^0-9a-z가-힣]/g, '');
+}
+function ensureTitleIndex() {
+  if (titleIndex) return titleIndex;
+  titleIndex = new Map();
+  const add = function (it) {
+    if (!it || it.kind === 'search') return;
+    const k = normalizeTitle(it.title);
+    if (!k) return;
+    let arr = titleIndex.get(k);
+    if (!arr) { arr = []; titleIndex.set(k, arr); }
+    for (let i = 0; i < arr.length; i++) if (arr[i].id === it.id) return;
+    arr.push(it);
+  };
+  for (let i = 0; i < state.deals.length; i++) add(state.deals[i]);
+  for (let i = 0; i < state.free.length; i++) add(state.free[i]);
+  return titleIndex;
+}
+function crossStoreRows(g) {
+  const map = ensureTitleIndex();
+  const key = normalizeTitle(g.title);
+  const base = (key && map.get(key)) ? map.get(key) : [];
+  const rows = [];
+  const seen = new Set();
+  const push = function (it) {
+    if (!it || it.kind === 'search') return;
+    if (seen.has(it.id)) return;
+    seen.add(it.id);
+    rows.push(it);
+  };
+  push(g);
+  for (let i = 0; i < base.length; i++) push(base[i]);
+  if (rows.length < 2) return [];
+  rows.sort(function (a, b) {
+    const ap = a.price == null ? Number.MAX_SAFE_INTEGER : a.price;
+    const bp = b.price == null ? Number.MAX_SAFE_INTEGER : b.price;
+    return ap - bp || a.order - b.order;
+  });
+  return rows;
+}
+
+/* ---------- 상세 시트 ---------- */
+function syncDetailMark(g) {
+  const isFree = g.kind === 'free';
+  const on = isFree ? claimedIds.has(g.id) : wishIds.has(g.id);
+  const btn = document.getElementById('sheet-claim-btn');
+  if (btn) {
+    btn.textContent = isFree ? (on ? '수령 취소' : '수령 완료 체크') : (on ? '찜 해제' : '찜하기');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  const go = document.getElementById('sheet-go');
+  if (go && g.url) go.textContent = isFree ? (on ? '스토어 다시 열기' : '공식 스토어에서 무료 받기') : '공식 스토어 열기';
+}
+function priceTextOf(g) {
+  if (g.kind === 'free') return (g.originalPrice && g.originalPrice > 0) ? fmtWon(g.originalPrice) + ' → 0원' : '0원 (무료)';
+  if (g.price == null) return '가격 미상';
+  if (g.price === 0) return '무료';
+  if (g.discount > 0 && g.originalPrice != null && g.originalPrice > g.price) return fmtWon(g.originalPrice) + ' → ' + fmtWon(g.price) + ' (-' + g.discount + '%)';
+  return fmtWon(g.price);
+}
+function openDetail(id) {
+  const g = itemMap.get(id);
+  if (!g) return;
+  currentDetailId = id;
+
+  const gallery = document.getElementById('sheet-gallery');
+  const dots = document.getElementById('sheet-dots');
+  const counter = document.getElementById('sheet-counter');
+  const videoId = trailerIdForTitle(g.title);
+  const slides = [];
+
+  if (videoId) {
+    slides.push(
+      '<div class="gallery-slide"><iframe src="https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&mute=1&playsinline=1&rel=0" ' +
+      'title="' + esc(g.title) + ' 공식 트레일러" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    );
+    if (g.image) {
+      slides.push('<div class="gallery-slide"><img src="' + esc(g.image) + '" alt="' + esc(g.title) + '" onerror="grImgFail(this)"><span class="img-fallback" aria-hidden="true">🎮</span></div>');
+    }
+  } else {
+    const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(g.title + ' 공식 트레일러');
+    slides.push(
+      '<div class="gallery-slide"><a class="gallery-video-link' + (g.image ? '' : ' no-img') + '" href="' + esc(searchUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(g.title) + ' 공식 트레일러 검색">' +
+        (g.image ? '<img src="' + esc(g.image) + '" alt="' + esc(g.title) + '" onerror="grImgFail(this)">' : '') +
+        '<span class="img-fallback" aria-hidden="true">🎮</span>' +
+        '<span class="gallery-video-scrim">' +
+          '<span class="gallery-play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>' +
+          '<span class="gallery-video-badge">공식 트레일러 찾아보기</span>' +
+        '</span>' +
+      '</a></div>'
+    );
+  }
+  gallery.innerHTML = slides.join('');
+  gallery.scrollLeft = 0;
+  const slideCount = slides.length;
+  if (slideCount > 1) {
+    dots.style.display = 'flex';
+    dots.innerHTML = slides.map(function (_, i) { return '<span class="gallery-dot' + (i === 0 ? ' active' : '') + '"></span>'; }).join('');
+    counter.style.display = 'inline-block';
+    counter.textContent = '1 / ' + slideCount;
+    gallery.onscroll = function () {
+      const w = gallery.clientWidth || 1;
+      const idx = Math.max(0, Math.min(slideCount - 1, Math.round(gallery.scrollLeft / w)));
+      counter.textContent = (idx + 1) + ' / ' + slideCount;
+      dots.querySelectorAll('.gallery-dot').forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+    };
+  } else {
+    dots.style.display = 'none';
+    dots.innerHTML = '';
+    counter.style.display = 'none';
+    gallery.onscroll = null;
+  }
+
+  document.getElementById('sheet-title').textContent = g.title;
+
+  // 메타 배지
+  const meta = ['<span class="badge">' + esc(STORE_FULL[g.store] || g.store) + '</span>'];
+  if (g.discount > 0 && g.price !== 0) meta.push('<span class="badge urgent">-' + g.discount + '%</span>');
+  if (g.kind === 'free') {
+    if (g.endIso) {
+      const cd = formatCountdown(g.endIso);
+      if (cd && cd.expired) meta.push('<span class="badge">무료 배포 마감됨</span>');
+      else if (cd) meta.push('<span class="badge urgent"><span data-end-iso="' + esc(g.endIso) + '">' + esc(cd.text) + '</span></span>');
+    } else {
+      meta.push('<span class="badge">무료 배포</span>');
+    }
+  } else if (g.endIso) {
+    const ended = Date.parse(g.endIso) <= Date.now();
+    meta.push('<span class="badge ' + (ended ? '' : 'soon') + '">' + (ended ? '할인 종료됨' : esc(fmtDateTime(g.endIso)) + ' 마감') + '</span>');
+  }
+  document.getElementById('sheet-meta').innerHTML = meta.join('');
+
+  // 사실 정보 (가격 추이 그래프·최저가 표시는 v0.3에서 제외)
+  const facts = [];
+  facts.push(['가격', priceTextOf(g)]);
+  if (g.discount > 0 && g.price !== 0) facts.push(['할인율', '-' + g.discount + '%']);
+  facts.push(['스토어', STORE_FULL[g.store] || g.store]);
+  if (g.kind === 'free') {
+    if (g.endIso) facts.push(['무료 종료', fmtDateTime(g.endIso)]);
+  } else if (g.endIso) {
+    facts.push(['할인 종료', fmtDateTime(g.endIso)]);
+  } else if (g.kind === 'deal') {
+    facts.push(['할인 종료', '종료일 미표기']);
+  }
+  if (g.playersNow) facts.push(['동시접속', fmtPlayers(g.playersNow)]);
+  if (g.reviewDesc && g.reviewTotal) {
+    facts.push(['스팀 리뷰', g.reviewDesc + (g.reviewPercent != null ? ' · ' + g.reviewPercent + '%' : '') + ' (' + Number(g.reviewTotal).toLocaleString('ko-KR') + '개)']);
+  }
+  if (g.released) facts.push(['출시일', g.released]);
+  if (g.platforms && g.platforms.length) facts.push(['플랫폼', g.platforms.join(' · ')]);
+  if (g.salesStatus === 'preorder') facts.push(['판매 상태', '예약 판매']);
+  if (g.productType && g.productType !== 'GAME') {
+    facts.push(['유형', g.productType === 'COLLECTION' ? '컬렉션' : (g.productType === 'UTILITY' ? '유틸리티' : g.productType)]);
+  }
+  document.getElementById('sheet-facts').innerHTML = facts.map(function (f) {
+    return '<div><div class="fact-lbl">' + esc(f[0]) + '</div><div class="fact-val">' + esc(f[1]) + '</div></div>';
+  }).join('');
+
+  // 플랫폼별 가격 비교 (같은 이름으로 다른 스토어에서 실제로 찾은 경우에만 표시)
+  const cmpWrap = document.getElementById('sheet-compare-wrap');
+  const cmpTbl = document.getElementById('sheet-compare');
+  const rows = crossStoreRows(g);
+  if (rows.length >= 2) {
+    let bestPrice = null;
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].price == null) continue;
+      if (bestPrice === null || rows[i].price < bestPrice) bestPrice = rows[i].price;
+    }
+    const pricedCount = rows.filter(function (r) { return r.price != null; }).length;
+    cmpWrap.style.display = 'block';
+    cmpTbl.innerHTML = '<thead><tr><th>스토어</th><th class="num">현재가</th><th class="num">할인</th><th class="num">이동</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        const best = pricedCount >= 2 && r.price != null && r.price === bestPrice;
+        const p = r.price == null ? '가격 미상' : (r.price === 0 ? '무료' : fmtWon(r.price));
+        const name = esc(STORE_LABEL[r.store] || r.store) + (r.id === g.id ? ' · 지금' : '');
+        return '<tr><td class="' + (best ? 'store-cmp-best' : '') + '">' + name + '</td>' +
+          '<td class="num ' + (best ? 'store-cmp-best' : '') + '">' + esc(p) + '</td>' +
+          '<td class="num">' + (r.discount > 0 ? '-' + r.discount + '%' : '-') + '</td>' +
+          '<td class="num">' + (r.url ? '<a class="store-cmp-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">열기</a>' : '-') + '</td></tr>';
+      }).join('') + '</tbody>';
+  } else {
+    cmpWrap.style.display = 'none';
+    cmpTbl.innerHTML = '';
+  }
+
+  // 참고
+  const tips = [];
+  if (g.kind === 'free') {
+    tips.push('0원 주문(또는 받기)으로 계정에 영구 소장할 수 있어요.');
+    if (g.endIso) tips.push(fmtDateTime(g.endIso) + '에 무료 배포가 끝나요. 그 전에 받아 두세요.');
+    tips.push('스토어 사정에 따라 예고 없이 조기 종료될 수 있어요.');
+  } else if (g.kind === 'deal') {
+    tips.push('스토어에서 할인가로 바로 구매할 수 있어요.');
+    if (g.endIso) tips.push(fmtDateTime(g.endIso) + '까지 할인돼요.');
+    else tips.push('할인 종료 시각은 스토어 페이지에서 확인해 주세요.');
+    tips.push('할인은 스토어 사정에 따라 예고 없이 끝날 수 있어요.');
+  } else if (g.kind === 'catalog') {
+    if (g.discount > 0 && g.price !== 0) tips.push('지금 할인 중이에요. 할인가와 종료 시각은 스토어 페이지에서 확인할 수 있어요.');
+    else if (g.price === 0) tips.push('무료로 받을 수 있는 게임이에요.');
+    else tips.push('지금은 할인 중이 아니에요(정가 판매).');
+  } else {
+    tips.push('Steam 공식 검색에서 찾은 게임이에요.');
+    tips.push('가격·할인 정보는 스토어 페이지에서 확인해 주세요.');
+  }
+  document.getElementById('sheet-tips').innerHTML = tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+  // 하단 버튼
+  const go = document.getElementById('sheet-go');
+  if (g.url) {
+    go.style.display = '';
+    go.href = g.url;
+    go.textContent = g.kind === 'free' ? '공식 스토어에서 무료 받기' : '공식 스토어 열기';
+  } else {
+    go.style.display = 'none';
+    go.removeAttribute('href');
+  }
+  syncDetailMark(g);
+  document.getElementById('sheet-claim-btn').onclick = function () { toggleMark(g.id); };
+
+  const scroller = document.getElementById('sheet-scroll');
+  if (scroller) scroller.scrollTop = 0;
+  document.getElementById('detail-backdrop').classList.add('open');
+  document.body.classList.add('sheet-open');
+
+  // 안드로이드 뒤로가기 = 상세 닫기 (history 폴백)
+  if (!detailInHistory) {
+    try {
+      history.pushState({ grDetail: g.id }, '');
+      detailInHistory = true;
+    } catch (e) { detailInHistory = false; }
+  }
+}
+
+function closeDetail(opts) {
+  opts = opts || {};
+  if (!currentDetailId) return;
+  currentDetailId = null;
+  // 상세 시트를 닫을 때 갤러리의 iframe(자동재생 영상)을 비워 백그라운드 재생을 멈춘다
+  const gallery = document.getElementById('sheet-gallery');
+  if (gallery) {
+    gallery.onscroll = null;
+    gallery.innerHTML = '';
+  }
+  const dots = document.getElementById('sheet-dots');
+  if (dots) dots.innerHTML = '';
+  const sheet = document.getElementById('detail-sheet');
+  if (sheet) { sheet.style.transition = ''; sheet.style.transform = ''; }
+  document.getElementById('detail-backdrop').classList.remove('open');
+  document.body.classList.remove('sheet-open');
+  if (!opts.fromHistory && detailInHistory) {
+    detailInHistory = false;
+    try { history.back(); } catch (e) {}
+  } else if (opts.fromHistory) {
+    detailInHistory = false;
+  }
+}
+
+/* ---------- 안드로이드 뒤로가기 (Capacitor App 플러그인 있으면 우선 등록) ---------- */
+function setupBackButton() {
+  try {
+    const Cap = window.Capacitor;
+    const App = Cap && Cap.Plugins && Cap.Plugins.App;
+    if (App && typeof App.addListener === 'function') {
+      App.addListener('backButton', function () {
+        if (currentDetailId) { closeDetail(); return; }
+        if (typeof App.minimizeApp === 'function') App.minimizeApp();
+        else if (typeof App.exitApp === 'function') App.exitApp();
+      });
+    }
+  } catch (e) {
+    console.warn('[게임레이더] backButton 리스너 등록 건너뜀', e);
+  }
+}
+
+/* ---------- 좌우 스와이프로 플랫폼 칩 전환 ---------- */
+function attachFilterSwipe() {
+  const listEl = document.getElementById('game-list');
+  if (!listEl) return;
+  let sx = 0, sy = 0, tracking = false;
+  listEl.addEventListener('touchstart', function (e) {
+    if (document.body.classList.contains('sheet-open')) return;
+    if (!e.touches || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  listEl.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    // 가로 이동이 세로 이동보다 훨씬 클 때만 전환 (스크롤과 충돌 방지)
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const chips = Array.from(document.querySelectorAll('#filters .chip[data-swipe="1"]'));
+    const idx = chips.findIndex(function (c) { return c.classList.contains('active'); });
+    if (idx < 0) return;
+    const nextIdx = dx < 0 ? Math.min(chips.length - 1, idx + 1) : Math.max(0, idx - 1);
+    if (nextIdx === idx) return;
+    chips[nextIdx].click();
+  }, { passive: true });
+  listEl.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+}
+
+/* ---------- 상세 시트 아래로 끌어내려 닫기 ---------- */
+function attachSheetPullClose() {
+  const sheet = document.getElementById('detail-sheet');
+  const head = document.getElementById('sheet-grab');
+  const cover = document.querySelector('.sheet-cover');
+  const scroller = document.getElementById('sheet-scroll');
+  if (!sheet || !head) return;
+  let sy = 0, tracking = false, fromScroll = false;
+  const start = function (e, viaScroll) {
+    if (!currentDetailId) return;
+    if (!e.touches || e.touches.length !== 1) return;
+    if (viaScroll && scroller && scroller.scrollTop > 0) return;
+    sy = e.touches[0].clientY;
+    tracking = true;
+    fromScroll = viaScroll;
+    sheet.style.transition = 'none';
+  };
+  const move = function (e) {
+    if (!tracking || !e.touches || !e.touches.length) return;
+    if (fromScroll && scroller && scroller.scrollTop > 0) { sheet.style.transform = ''; return; }
+    const dy = e.touches[0].clientY - sy;
+    if (dy > 0) sheet.style.transform = 'translateY(' + dy + 'px)';
+    else sheet.style.transform = '';
+  };
+  const end = function (e) {
+    if (!tracking) return;
+    tracking = false;
+    sheet.style.transition = '';
+    let dy = 0;
+    if (e.changedTouches && e.changedTouches.length) dy = e.changedTouches[0].clientY - sy;
+    sheet.style.transform = '';
+    if (dy > 90) closeDetail();
+  };
+  [head, cover].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('touchstart', function (e) { start(e, false); }, { passive: true });
+    el.addEventListener('touchmove', move, { passive: true });
+    el.addEventListener('touchend', end, { passive: true });
+    el.addEventListener('touchcancel', end, { passive: true });
+  });
+  if (scroller) {
+    scroller.addEventListener('touchstart', function (e) { start(e, true); }, { passive: true });
+    scroller.addEventListener('touchmove', move, { passive: true });
+    scroller.addEventListener('touchend', end, { passive: true });
+    scroller.addEventListener('touchcancel', end, { passive: true });
+  }
+}
+
+/* ---------- 검색 · 정렬 · 목록 클릭 ---------- */
+function scheduleSteamSearch(raw) {
+  if (steamSearchTimer) { clearTimeout(steamSearchTimer); steamSearchTimer = null; }
+  const q = String(raw || '').trim();
+  if (q.length < 2) {
+    steamSearch.query = '';
+    steamSearch.items = [];
+    steamSearch.loading = false;
+    return;
+  }
+  const data = DATA();
+  if (!data || typeof data.searchSteam !== 'function') return;
+  steamSearch.query = q;
+  steamSearch.items = [];
+  steamSearch.loading = true;
+  steamSearch.error = false;
+  steamSearchTimer = setTimeout(function () {
+    steamSearchTimer = null;
+    data.searchSteam(q).then(function (items) {
+      if (steamSearch.query !== q) return;
+      steamSearch.loading = false;
+      steamSearch.items = Array.isArray(items) ? items : [];
+      if (activeTab === 'allgames') { renderList(); }
+    }).catch(function () {
+      // CORS·네트워크 실패 시 조용히 무시하고 카탈로그 결과만 표시
+      if (steamSearch.query !== q) return;
+      steamSearch.loading = false;
+      steamSearch.items = [];
+      steamSearch.error = true;
+      if (activeTab === 'allgames') { renderList(); }
+    });
+  }, 350);
+}
+function onSearchInput(e) {
+  searchQuery = e.target.value || '';
+  shownCount = PAGE_SIZE;
+  if (activeTab === 'allgames') scheduleSteamSearch(searchQuery);
+  render();
+}
+function onSortChange(e) {
+  sortMode = e.target.value || 'default';
+  shownCount = PAGE_SIZE;
+  renderList();
+}
+function onListClick(e) {
+  const t = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!t) return;
+  const action = t.dataset.action;
+  if (action === 'more') { showMore(); return; }
+  const id = t.dataset.id;
+  if (!id) return;
+  if (action === 'detail') openDetail(id);
+  else if (action === 'toggle') toggleMark(id);
+}
+
+/* ---------- deals.js 연동 지점 ---------- */
+window.renderDeals = function (payload, source) {
+  if (!payload || !Array.isArray(payload.deals)) return;
+  state.deals = payload.deals;
+  state.free = Array.isArray(payload.free) ? payload.free : [];
+  state.updatedAt = payload.updatedAt || '';
+  state.source = source || '';
+  state.dealsLoaded = true;
+  state.dealsError = false;
+  for (let i = 0; i < state.free.length; i++) itemMap.set(state.free[i].id, state.free[i]);
+  for (let i = 0; i < state.deals.length; i++) itemMap.set(state.deals[i].id, state.deals[i]);
+  titleIndex = null;
+  const data = DATA();
+  if (data && typeof data.loadCatalogIndex === 'function') {
+    data.loadCatalogIndex().then(function () {
+      const total = data.getCatalogTotal ? data.getCatalogTotal() : 0;
+      if (total) { cat.total = total; if (activeTab === 'allgames') renderStats(); }
+    }).catch(function () {});
+  }
+  render();
+  if (activeTab === 'allgames') ensureCatalogForView();
 };
+window.renderDealsError = function () {
+  state.dealsError = true;
+  render();
+};
+
+/* ---------- 초기화 ---------- */
+function init() {
+  setupBackButton();
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+  });
+  const input = document.getElementById('search-input');
+  if (input) input.addEventListener('input', onSearchInput);
+  const sortEl = document.getElementById('sort-select');
+  if (sortEl) sortEl.addEventListener('change', onSortChange);
+  const list = document.getElementById('game-list');
+  if (list) list.addEventListener('click', onListClick);
+  document.getElementById('sheet-close').addEventListener('click', function () { closeDetail(); });
+  document.getElementById('detail-backdrop').addEventListener('click', function (e) {
+    if (e.target.id === 'detail-backdrop') closeDetail();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(); });
+  window.addEventListener('popstate', function () {
+    if (currentDetailId) {
+      detailInHistory = false;
+      closeDetail({ fromHistory: true });
+    }
+  });
+  attachFilterSwipe();
+  attachSheetPullClose();
+  setInterval(tickCountdowns, 1000);
+  render();
+  if (activeTab === 'allgames') ensureCatalogForView();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 </script>
 <script src="deals.js"></script>
 </body>
