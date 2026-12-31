@@ -3,15 +3,17 @@
 
 한 번 실행할 때마다:
   - deals.json          : 5개 스토어의 현재 가격·할인 목록
-  - price-history.json  : 오늘(KST) 날짜의 게임별 가격 스냅샷 누적
+  - price-history.json  : 게임별 가격 스냅샷 — 직전 기록과 price·discount가 달라진 날만 추가(변경분 저장, 첫 수집은 항상 추가)
 
 2027-01-01(KST) 자정부터 자체 수집한 값만 쌓는다. 과거 이력은 가져오지 않는다.
-스토어 하나가 실패해도 다른 스토어 수집은 계속된다(수집기별 try/except).
-요청 사이 지연 + 평범한 브라우저 User-Agent 사용, 하루 1회 실행 전제.
+스토어 하나가 실패해도 다른 스토어 수집은 계속된다(수집기별 try/except, 5개 스토어는 병렬 수집).
+요청 사이 지연(호스트별 잠금) + 평범한 브라우저 User-Agent 사용, 하루 1회 실행 전제.
 """
 import argparse
+import html as html_lib
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -34,7 +36,7 @@ HEADERS = {
 
 # 호스트별 최소 요청 간격(초) — 차단(403/429) 회피용
 MIN_INTERVAL = {
-    "store.steampowered.com": 0.4,
+    "store.steampowered.com": 1.2,
     "store-site-backend-static.ak.epicgames.com": 1.0,
     "store.epicgames.com": 1.0,
     "api.ec.nintendo.com": 1.0,
@@ -45,6 +47,17 @@ MIN_INTERVAL = {
     "store.onstove.com": 1.2,
 }
 _last_request = {}
+_host_locks = {}
+_host_locks_guard = threading.Lock()
+
+
+def _host_lock(host):
+    """호스트별 요청 간격을 지키기 위한 잠금(스토어를 병렬로 수집해도 같은 호스트에는 한 번에 하나만)."""
+    with _host_locks_guard:
+        lk = _host_locks.get(host)
+        if lk is None:
+            lk = _host_locks[host] = threading.Lock()
+        return lk
 
 
 class StoreError(Exception):
@@ -61,27 +74,28 @@ ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
 def _request(url, data=None, headers=None, timeout=20, retries=1):
     host = urllib.parse.urlparse(url).netloc
     interval = MIN_INTERVAL.get(host, 0.6)
-    last = _last_request.get(host)
-    if last is not None:
-        wait = interval - (time.monotonic() - last)
-        if wait > 0:
-            time.sleep(wait)
     h = dict(HEADERS)
     if headers:
         h.update(headers)
-    for attempt in range(retries + 1):
-        _last_request[host] = time.monotonic()
-        try:
-            req = urllib.request.Request(url, data=data, headers=h)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read(), r.headers.get("Content-Type", "")
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 429) or attempt >= retries:
-                raise StoreError(f"HTTP {e.code}")
-        except Exception as e:  # timeout, URLError, ...
-            if attempt >= retries:
-                raise StoreError(f"{type(e).__name__}: {e}")
-        time.sleep(2.0)
+    with _host_lock(host):
+        last = _last_request.get(host)
+        if last is not None:
+            wait = interval - (time.monotonic() - last)
+            if wait > 0:
+                time.sleep(wait)
+        for attempt in range(retries + 1):
+            _last_request[host] = time.monotonic()
+            try:
+                req = urllib.request.Request(url, data=data, headers=h)
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return r.status, r.read(), r.headers.get("Content-Type", "")
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429) or attempt >= retries:
+                    raise StoreError(f"HTTP {e.code}")
+            except Exception as e:  # timeout, URLError, ...
+                if attempt >= retries:
+                    raise StoreError(f"{type(e).__name__}: {e}")
+            time.sleep(2.0)
     raise StoreError("request failed")
 
 
@@ -220,7 +234,143 @@ def fetch_steam_price(app_id):
     }
 
 
-def fetch_steam_deals(limit: int = 15):
+STEAM_SEARCH_URL = "https://store.steampowered.com/search/results/"
+STEAM_PAGE_SIZE = 100
+STEAM_MAX_PAGES = 60  # 100개×60 = 6,000건 상한 (2026-12-31 기준 한국 할인 전체 5,406건)
+
+
+def parse_steam_search_html(html_text):
+    """스팀 검색 결과 HTML(results_html)에서 할인 게임 행을 파싱한다.
+    행마다: data-ds-appid, <span class="title">, discount_block의 data-discount·
+    data-price-final(원×100), discount_original_price, 사용자 평가 툴팁.
+    """
+    items = []
+    chunks = re.split(r'(?=<a href="https?://store\.steampowered\.com/app/\d+/)', html_text)
+    for seg in chunks[1:]:
+        head = seg[:1800]
+        if "search_result_row" not in head:
+            continue
+        m_app = re.search(r'data-ds-appid="(\d+)"', head)
+        if not m_app:
+            continue  # 꾸러미(package) 등 app id가 없는 행은 건너뜀
+        aid = int(m_app.group(1))
+        m_title = re.search(r'<span class="title">(.*?)</span>', seg, re.S)
+        title = html_lib.unescape(m_title.group(1)).strip() if m_title else None
+        if not title:
+            continue
+        m_disc = re.search(r'data-discount="(\d+)"', seg)
+        disc = int(m_disc.group(1)) if m_disc else 0
+        if disc <= 0:
+            continue
+        sale = orig = None
+        m_final = re.search(r'data-price-final="(\d+)"', seg)
+        if m_final:
+            sale = int(m_final.group(1)) // 100  # 스팀 원화 가격은 ×100 단위로 내려온다
+        m_orig = re.search(r'discount_original_price[^>]*>\s*([^<]+)<', seg)
+        if m_orig:
+            orig = krw(m_orig.group(1))
+        if sale is None and orig is None:
+            continue
+        if sale is None:
+            sale = round(orig * (100 - disc) / 100) if orig else 0
+        if not orig or orig <= sale:
+            orig = round(sale * 100 / (100 - disc)) if disc < 100 else sale
+        m_img = re.search(r'<div class="search_capsule"><img src="([^"]+)"', seg)
+        img = html_lib.unescape(m_img.group(1)) if m_img else \
+            f"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{aid}/header.jpg"
+        m_rel = re.search(r'search_released[^>]*>\s*([^<]*)<', seg)
+        released = m_rel.group(1).strip() if m_rel else None
+        rdesc, rtotal, rpct = "", 0, None
+        m_rev = re.search(r'<span class="search_review_summary[^"]*" data-tooltip-html="([^"]*)"', seg)
+        if m_rev:
+            tip = html_lib.unescape(m_rev.group(1))
+            rdesc = tip.split("<br>")[0].strip()
+            m_cnt = re.search(r'평가\s*([\d,]+)개 중 (\d+)%', tip)
+            if m_cnt:
+                rtotal = int(m_cnt.group(1).replace(",", ""))
+                rpct = int(m_cnt.group(2))
+        items.append({
+            "app_id": aid, "title": title, "discount": disc, "price": sale,
+            "original_price": orig, "image": img, "released": released,
+            "review_desc": rdesc, "review_total": rtotal, "review_percent": rpct,
+        })
+    return items
+
+
+def _steam_row(item, rank):
+    return {
+        "id": f"steam-{item['app_id']}",
+        "rank": rank,
+        "store": "steam",
+        "store_name": "스팀",
+        "app_id": item["app_id"],
+        "title": item["title"],
+        "name": item["title"],
+        "discount_percent": item["discount"],
+        "discount": item["discount"],
+        "original_krw": item["original_price"],
+        "original_price": item["original_price"],
+        "sale_krw": item["price"],
+        "price": item["price"],
+        "players_now": None,
+        "review_desc": item.get("review_desc") or "",
+        "review_total": item.get("review_total") or 0,
+        "review_percent": item.get("review_percent"),
+        "released": item.get("released"),
+        "endIso": None,
+        "image": item["image"],
+        "url": f"https://store.steampowered.com/app/{item['app_id']}/",
+    }
+
+
+def fetch_steam_deals(max_pages: int = STEAM_MAX_PAGES, page_size: int = STEAM_PAGE_SIZE):
+    """한국(cc=kr) 스팀 할인 게임 전체 목록 — 공식 스토어 검색(특가 필터, 인기순) 페이지네이션.
+    응답 JSON {total_count, results_html}. 429/403 등 차단 시 그때까지 모은 것만 반환하고
+    meta에 부분 수집 사실을 기록한다(재시도로 두드리지 않음).
+    """
+    out, seen = [], set()
+    meta = {"total_count": None, "pages_ok": 0, "error": None, "complete": False}
+    start = 0
+    for _ in range(max_pages):
+        qs = urllib.parse.urlencode({
+            "specials": 1, "category1": 998, "cc": "kr", "l": "korean",
+            "filter": "topsellers", "start": start, "count": page_size, "infinite": 1,
+        })
+        d = None
+        for attempt in range(2):
+            try:
+                _, raw, _ = _request(STEAM_SEARCH_URL + "?" + qs,
+                                     headers={"Accept": "application/json,text/html,*/*"}, retries=0)
+                d = json.loads(raw.decode("utf-8", "replace"))
+                break
+            except Exception as e:
+                if "429" in str(e) and attempt == 0:
+                    # 스팀 요청 한도 초과 → 30초 쉬고 같은 페이지 한 번만 다시 시도(그래도 막히면 중단)
+                    meta["cooled_down"] = True
+                    time.sleep(30)
+                    continue
+                meta["error"] = str(e)
+                break
+        if d is None:
+            break
+        if meta["total_count"] is None:
+            meta["total_count"] = int(d.get("total_count") or 0)
+        rows = parse_steam_search_html(d.get("results_html") or "")
+        meta["pages_ok"] += 1
+        for it in rows:
+            if it["app_id"] in seen:
+                continue
+            seen.add(it["app_id"])
+            out.append(_steam_row(it, len(out) + 1))
+        start += page_size
+        if not rows or (meta["total_count"] and start >= meta["total_count"]):
+            meta["complete"] = True
+            break
+    return out, meta
+
+
+def fetch_steam_featured(limit: int = 15):
+    """대체용: featuredcategories 특가·베스트셀러(기존 방식)."""
     url = "https://store.steampowered.com/api/featuredcategories/?cc=kr&l=korean"
     data = get_json(url)
     specials = data.get("specials", {}).get("items", [])
@@ -280,20 +430,24 @@ EPIC_GQL_HEADERS = {
     "Origin": "https://store.epicgames.com",
     "Referer": "https://store.epicgames.com/ko/",
 }
-EPIC_GQL_QUERY = """query searchStoreQuery($country: String!, $locale: String, $keywords: String, $onSale: Boolean, $count: Int, $sortBy: String, $sortDir: String, $category: String) {
-  Catalog { searchStore(country:$country, locale:$locale, keywords:$keywords, onSale:$onSale, count:$count, sortBy:$sortBy, sortDir:$sortDir, category:$category) {
+EPIC_PAGE_SIZE = 40   # searchStore가 한 번에 최대 40개까지만 돌려준다(100 요청해도 40)
+EPIC_MAX_PAGES = 90   # 40개×90 = 3,600건 상한 (2026-12-31 기준 할인 본편 2,438건)
+EPIC_GQL_QUERY = """query searchStoreQuery($country: String!, $locale: String, $keywords: String, $onSale: Boolean, $count: Int, $start: Int, $sortBy: String, $sortDir: String, $category: String) {
+  Catalog { searchStore(country:$country, locale:$locale, keywords:$keywords, onSale:$onSale, count:$count, start:$start, sortBy:$sortBy, sortDir:$sortDir, category:$category) {
+    paging { count total }
     elements { id title productSlug urlSlug offerType effectiveDate catalogNs { mappings { pageSlug pageType } } price(country:$country) { totalPrice { originalPrice discountPrice discount currencyCode } } promotions { promotionalOffers { promotionalOffers { startDate endDate discountSetting { discountPercentage } } } } keyImages { type url } }
   } }
 }"""
 
 
-def _epic_search(variables):
+def _epic_search(variables, retries=1):
     body = json.dumps({"query": EPIC_GQL_QUERY, "variables": variables}).encode("utf-8")
-    _, raw, _ = _request(EPIC_GQL_URL, data=body, headers=EPIC_GQL_HEADERS)
+    _, raw, _ = _request(EPIC_GQL_URL, data=body, headers=EPIC_GQL_HEADERS, retries=retries)
     d = json.loads(raw.decode("utf-8", "replace"))
     if d.get("errors"):
         raise StoreError("GraphQL: " + str(d["errors"][0].get("message"))[:120])
-    return ((d.get("data") or {}).get("Catalog") or {}).get("searchStore", {}).get("elements") or []
+    ss = ((d.get("data") or {}).get("Catalog") or {}).get("searchStore") or {}
+    return ss.get("elements") or [], ss.get("paging") or {}
 
 
 def _epic_slug(el):
@@ -366,41 +520,65 @@ def fetch_epic_free():
     return out
 
 
-def fetch_epic_deals(limit: int = 30):
-    els = _epic_search({
-        "country": "KR", "locale": "ko", "onSale": True, "count": limit,
-        "sortBy": "effectiveDate", "sortDir": "DESC", "category": "games/edition/base",
-    })
-    out = []
-    for el in els:
-        tp = ((el.get("price") or {}).get("totalPrice")) or {}
-        orig = int(tp.get("originalPrice") or 0)
-        disc_p = int(tp.get("discountPrice") or 0)
-        if orig <= 0 or disc_p >= orig:
-            continue
-        pct = round((orig - disc_p) * 100 / orig)
-        if pct <= 0:
-            continue
-        slug = _epic_slug(el)
-        out.append({
-            "id": f"epic-{el.get('id')}",
-            "store": "epic",
-            "store_name": "에픽게임즈",
-            "title": el.get("title"),
-            "name": el.get("title"),
-            "price": disc_p,
-            "original_price": orig,
-            "discount": pct,
-            "endIso": _epic_end(el),
-            "slug": slug,
-            "image": _epic_image(el),
-            "url": f"https://store.epicgames.com/ko/p/{slug}" if slug else "https://store.epicgames.com/ko/",
-        })
-    return out
+def fetch_epic_deals(max_pages: int = EPIC_MAX_PAGES, page_size: int = EPIC_PAGE_SIZE):
+    """에픽게임즈 할인 목록 전체 — 공식 GraphQL searchStore(onSale=true, 본편 games/edition/base)
+    count/start 페이지네이션. paging.total까지 끝까지 넘긴다. 오류·차단 시 모은 것만 반환.
+    """
+    out, seen = [], set()
+    meta = {"total": None, "pages_ok": 0, "error": None, "complete": False}
+    start = 0
+    for _ in range(max_pages):
+        try:
+            els, paging = _epic_search({
+                "country": "KR", "locale": "ko", "onSale": True, "count": page_size, "start": start,
+                "sortBy": "effectiveDate", "sortDir": "DESC", "category": "games/edition/base",
+            }, retries=0)
+        except Exception as e:
+            meta["error"] = str(e)
+            break
+        if paging.get("total") is not None:
+            meta["total"] = int(paging["total"])
+        meta["pages_ok"] += 1
+        for el in els:
+            eid = el.get("id")
+            if eid in seen:
+                continue
+            tp = ((el.get("price") or {}).get("totalPrice")) or {}
+            orig = int(tp.get("originalPrice") or 0)
+            disc_p = int(tp.get("discountPrice") or 0)
+            if orig <= 0 or disc_p >= orig:
+                continue
+            pct = round((orig - disc_p) * 100 / orig)
+            if pct <= 0:
+                continue
+            seen.add(eid)
+            slug = _epic_slug(el)
+            out.append({
+                "id": f"epic-{eid}",
+                "store": "epic",
+                "store_name": "에픽게임즈",
+                "title": el.get("title"),
+                "name": el.get("title"),
+                "price": disc_p,
+                "original_price": orig,
+                "discount": pct,
+                "endIso": _epic_end(el),
+                "slug": slug,
+                "image": _epic_image(el),
+                "url": f"https://store.epicgames.com/ko/p/{slug}" if slug else "https://store.epicgames.com/ko/",
+            })
+        if not els:
+            meta["complete"] = True
+            break
+        start += len(els)
+        if meta["total"] is not None and start >= meta["total"]:
+            meta["complete"] = True
+            break
+    return out, meta
 
 
 def fetch_epic_price_by_keyword(title):
-    els = _epic_search({"country": "KR", "locale": "ko", "keywords": title, "count": 10, "category": "games/edition/base"})
+    els, _ = _epic_search({"country": "KR", "locale": "ko", "keywords": title, "count": 10, "category": "games/edition/base"})
     norm = lambda s: re.sub(r"[^a-z0-9가-힣]", "", (s or "").lower())
     for el in els:
         if norm(el.get("title")) != norm(title):
@@ -506,8 +684,12 @@ PS_HEADERS = {
 }
 
 
-def fetch_playstation_deals(max_pages: int = 2, size: int = 100):
-    out = []
+def fetch_playstation_deals(max_pages: int = 20, size: int = 200):
+    """플레이스테이션 스토어 할인 카테고리 전체 — 공식 GraphQL categoryGridRetrieve
+    size/offset 페이지네이션(pageInfo.isLast까지). 오류·차단 시 모은 것만 반환.
+    """
+    out, seen = [], set()
+    meta = {"total": None, "pages_ok": 0, "error": None, "complete": False}
     for page in range(max_pages):
         variables = {
             "id": PS_SALES_CATEGORY,
@@ -518,13 +700,23 @@ def fetch_playstation_deals(max_pages: int = 2, size: int = 100):
         url = (PS_GQL_URL + "?operationName=categoryGridRetrieve&variables="
                + urllib.parse.quote(json.dumps(variables))
                + "&extensions=" + urllib.parse.quote(json.dumps(ext)))
-        _, raw, _ = _request(url, headers=PS_HEADERS)
-        d = json.loads(raw.decode("utf-8", "replace"))
+        try:
+            _, raw, _ = _request(url, headers=PS_HEADERS, retries=0)
+            d = json.loads(raw.decode("utf-8", "replace"))
+        except Exception as e:
+            meta["error"] = str(e)
+            break
         if d.get("errors"):
-            raise StoreError("GraphQL: " + str(d["errors"][0].get("message"))[:120])
+            meta["error"] = "GraphQL: " + str(d["errors"][0].get("message"))[:120]
+            break
         cat = (d.get("data") or {}).get("categoryGridRetrieve") or {}
         products = cat.get("products") or []
+        meta["pages_ok"] += 1
         for p in products:
+            pid = p.get("id")
+            if pid in seen:
+                continue
+            seen.add(pid)
             pr = p.get("price") or {}
             base = krw(pr.get("basePrice"))
             disc_p = krw(pr.get("discountedPrice"))
@@ -552,9 +744,12 @@ def fetch_playstation_deals(max_pages: int = 2, size: int = 100):
                 "url": f"https://store.playstation.com/ko-kr/product/{p.get('id')}",
             })
         pi = cat.get("pageInfo") or {}
+        if meta["total"] is None and pi.get("totalCount") is not None:
+            meta["total"] = int(pi["totalCount"])
         if pi.get("isLast") or not products:
+            meta["complete"] = True
             break
-    return out
+    return out, meta
 
 
 # --------------------------------------------------------------------------
@@ -666,6 +861,102 @@ def fetch_stove_game(gameno):
 
 
 # --------------------------------------------------------------------------
+# 스토어별 수집 래퍼 (병렬 실행용 — 스토어마다 호스트가 달라 서로 기다리지 않는다)
+# --------------------------------------------------------------------------
+def _collect_steam():
+    try:
+        deals, meta = fetch_steam_deals()
+        if not deals:
+            raise StoreError(meta.get("error") or "검색 결과 없음")
+        total = meta.get("total_count")
+        detail = f"공식 스토어 검색(specials=1, cc=kr, 인기순, {STEAM_PAGE_SIZE}개×{meta['pages_ok']}페이지)"
+        if total is not None:
+            detail += f" · 할인 전체 {total}건 중 {len(deals)}건 수집"
+            if not meta.get("complete"):
+                detail += " (상한/차단으로 부분 수집)"
+        if meta.get("error"):
+            detail += f" · 중단 사유: {meta['error']}"
+        return deals, {"ok": True, "count": len(deals), "total": total,
+                       "complete": bool(meta.get("complete")), "detail": detail}
+    except Exception as e:
+        try:
+            deals = fetch_steam_featured(15)
+            return deals, {"ok": bool(deals), "count": len(deals),
+                           "detail": f"검색 API 실패({e}) → featuredcategories 특가·베스트셀러 대체"}
+        except Exception as e2:
+            return [], {"ok": False, "count": 0, "error": f"검색 API: {e} / 대체: {e2}"}
+
+
+def _collect_epic():
+    free_games, epic_deals = [], []
+    free_err = deals_err = None
+    meta = {}
+    try:
+        free_games = fetch_epic_free()
+    except Exception as e:
+        free_err = str(e)
+    try:
+        epic_deals, meta = fetch_epic_deals()
+    except Exception as e:
+        deals_err = str(e)
+    detail = "freeGamesPromotions(무료) + 공식 GraphQL searchStore(onSale, 본편 games/edition/base, 전체 페이지)"
+    if meta.get("total") is not None:
+        detail += f" · 할인 전체 {meta['total']}건 중 {len(epic_deals)}건 수집"
+        if not meta.get("complete"):
+            detail += " (상한/차단으로 부분 수집)"
+    if meta.get("error"):
+        detail += f" · 중단 사유: {meta['error']}"
+    status = {
+        "ok": free_err is None or deals_err is None,
+        "count": len(free_games) + len(epic_deals),
+        "free": len(free_games), "deals": len(epic_deals),
+        "total": meta.get("total"), "complete": bool(meta.get("complete")),
+        "detail": detail,
+        "error": "; ".join(x for x in [free_err, deals_err] if x) or None,
+    }
+    return free_games, epic_deals, status
+
+
+def _collect_nintendo():
+    try:
+        deals, note = fetch_nintendo_deals()
+        seed_n = len(load_nintendo_seed())
+        status = {
+            "ok": bool(deals), "count": len(deals),
+            "detail": f"공식 가격 API(api.ec.nintendo.com/v1/price?country=KR) nsuid 시드 {seed_n}개 중 할인 {len(deals)}개"
+                      + (f" · {note}" if note else ""),
+        }
+        return deals, status
+    except Exception as e:
+        return [], {"ok": False, "count": 0, "error": str(e)}
+
+
+def _collect_playstation():
+    try:
+        deals, meta = fetch_playstation_deals()
+        detail = f"공식 GraphQL categoryGridRetrieve(ko-kr 할인 카테고리, 200개×{meta.get('pages_ok', 0)}페이지)"
+        if meta.get("total") is not None:
+            detail += f" · 카테고리 전체 {meta['total']}건 중 할인 {len(deals)}건"
+            if not meta.get("complete"):
+                detail += " (상한/차단으로 부분 수집)"
+        if meta.get("error"):
+            detail += f" · 중단 사유: {meta['error']}"
+        return deals, {"ok": bool(deals), "count": len(deals), "total": meta.get("total"),
+                       "complete": bool(meta.get("complete")), "detail": detail}
+    except Exception as e:
+        return [], {"ok": False, "count": 0, "error": str(e)}
+
+
+def _collect_stove():
+    try:
+        deals = fetch_stove_deals()
+        return deals, {"ok": bool(deals), "count": len(deals),
+                       "detail": f"공식 검색 API(on_discount=true, size={STOVE_PAGE_SIZE}, 전체 페이지 수집)"}, None
+    except Exception as e:
+        return [], {"ok": False, "count": 0, "error": str(e)}, str(e)
+
+
+# --------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------
 def main():
@@ -682,65 +973,21 @@ def main():
     status = {}
     free_games, steam_deals, epic_deals, nintendo_deals, ps_deals, stove_deals = [], [], [], [], [], []
 
-    # --- 스팀 ---
-    try:
-        steam_deals = fetch_steam_deals(15)
-        status["steam"] = {"ok": True, "count": len(steam_deals), "detail": "featuredcategories 특가·베스트셀러"}
-    except Exception as e:
-        steam_deals = []
-        status["steam"] = {"ok": False, "count": 0, "error": str(e)}
+    # 5개 스토어는 호스트가 서로 달라 병렬로 수집한다(호스트별 요청 간격은 _request가 잠금으로 보장).
+    # 닌텐도(약 91요청×1초)가 가장 길어 전체 벽시계 시간은 대략 그 수준에서 결정된다.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        fut_steam = pool.submit(_collect_steam)
+        fut_epic = pool.submit(_collect_epic)
+        fut_nintendo = pool.submit(_collect_nintendo)
+        fut_ps = pool.submit(_collect_playstation)
+        fut_stove = pool.submit(_collect_stove)
+        steam_deals, status["steam"] = fut_steam.result()
+        free_games, epic_deals, status["epic"] = fut_epic.result()
+        nintendo_deals, status["nintendo"] = fut_nintendo.result()
+        ps_deals, status["playstation"] = fut_ps.result()
+        stove_deals, status["stove"], stove_list_error = fut_stove.result()
 
-    # --- 에픽 (무료 배포 + 할인 목록) ---
-    epic_free_err = epic_deals_err = None
-    try:
-        free_games = fetch_epic_free()
-    except Exception as e:
-        epic_free_err = str(e)
-    try:
-        epic_deals = fetch_epic_deals(30)
-    except Exception as e:
-        epic_deals_err = str(e)
-    epic_ok = epic_free_err is None or epic_deals_err is None
-    status["epic"] = {
-        "ok": epic_ok, "count": len(free_games) + len(epic_deals),
-        "free": len(free_games), "deals": len(epic_deals),
-        "detail": "freeGamesPromotions(무료) + 공식 GraphQL searchStore(onSale)",
-        "error": "; ".join(x for x in [epic_free_err, epic_deals_err] if x) or None,
-    }
-
-    # --- 닌텐도 ---
-    nintendo_note = None
-    try:
-        nintendo_deals, nintendo_note = fetch_nintendo_deals()
-        seed_n = len(load_nintendo_seed())
-        status["nintendo"] = {
-            "ok": bool(nintendo_deals), "count": len(nintendo_deals),
-            "detail": f"공식 가격 API(api.ec.nintendo.com/v1/price?country=KR) nsuid 시드 {seed_n}개 중 할인 {len(nintendo_deals)}개"
-                      + (f" · {nintendo_note}" if nintendo_note else ""),
-        }
-    except Exception as e:
-        nintendo_deals = []
-        status["nintendo"] = {"ok": False, "count": 0, "error": str(e)}
-
-    # --- 플레이스테이션 ---
-    try:
-        ps_deals = fetch_playstation_deals()
-        status["playstation"] = {"ok": bool(ps_deals), "count": len(ps_deals),
-                                 "detail": "공식 GraphQL categoryGridRetrieve(ko-kr 할인 카테고리)"}
-    except Exception as e:
-        ps_deals = []
-        status["playstation"] = {"ok": False, "count": 0, "error": str(e)}
-
-    # --- STOVE 목록 ---
-    stove_list_error = None
-    try:
-        stove_deals = fetch_stove_deals()
-        status["stove"] = {"ok": bool(stove_deals), "count": len(stove_deals),
-                            "detail": f"공식 검색 API(on_discount=true, size={STOVE_PAGE_SIZE}, 전체 페이지 수집)"}
-    except Exception as e:
-        stove_deals = []
-        stove_list_error = str(e)
-        status["stove"] = {"ok": False, "count": 0, "error": stove_list_error}
     stove_by_no = {}
     for it in stove_deals:
         no = str(it.get("id", "")).replace("stove-", "")
@@ -851,12 +1098,27 @@ def main():
             hist = {}
     hist["starts_from"] = HISTORY_STARTS_FROM
     hist["updated_at"] = now_iso
-    hist["note"] = "2027-01-01(Asia/Seoul) 자정부터 자체 수집한 가격만 기록합니다. 과거 이력은 채우지 않습니다."
+    hist["note"] = ("2027-01-01(Asia/Seoul) 자정부터 자체 수집한 가격만 기록합니다. 과거 이력은 채우지 않습니다. "
+                    "용량 절약을 위해 직전 기록과 price·discount가 달라진 날만 새 스냅샷을 추가합니다(첫 수집은 항상 추가).")
     games = hist.get("games") if isinstance(hist.get("games"), dict) else {}
+    history_changed = history_unchanged = 0
     for gid, snap in snapshots.items():
-        rows = [r for r in games.get(gid) or [] if r.get("date") != today]
-        rows.append(snap)
-        rows.sort(key=lambda r: str(r.get("date") or ""))
+        rows = list(games.get(gid) or [])
+        last = rows[-1] if rows else None
+        if last is None:
+            # 첫 수집은 무조건 기록
+            rows.append(snap)
+            history_changed += 1
+        elif last.get("price") != snap["price"] or last.get("discount") != snap["discount"]:
+            # 직전 기록과 가격·할인율이 바뀐 날만 새 스냅샷 추가(같은 날 재실행이면 오늘 행만 교체)
+            if last.get("date") == today:
+                rows[-1] = snap
+            else:
+                rows.append(snap)
+            history_changed += 1
+        else:
+            # 가격 그대로 → 새 이력 남기지 않음(용량 절약)
+            history_unchanged += 1
         games[gid] = rows
     hist["games"] = dict(sorted(games.items()))
     history_path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -881,7 +1143,7 @@ def main():
         (out_dir / "latest_deals.json").write_text(text, encoding="utf-8")
 
     # --- 콘솔 요약 ---
-    print(f"OK date={today} updated={now_iso} history_games={len(hist['games'])} today_snapshots={len(snapshots)}")
+    print(f"OK date={today} updated={now_iso} history_games={len(hist['games'])} today_snapshots={len(snapshots)} history_changed={history_changed} history_unchanged={history_unchanged}")
     for store in ("steam", "epic", "nintendo", "playstation", "stove"):
         s = status.get(store) or {}
         if s.get("ok"):
