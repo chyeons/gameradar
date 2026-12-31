@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -597,6 +598,43 @@ def fetch_epic_price_by_keyword(title):
 NINTENDO_PRICE_URL = "https://api.ec.nintendo.com/v1/price?country=KR&lang=ko&ids={ids}"
 NINTENDO_STORE_SALE_URL = "https://store.nintendo.co.kr/digital/sale"
 
+# 닌텐도 공식 hardwareCategory(닌텐도 한국 소프트웨어 API) → 앱 platforms 값
+NINTENDO_HW_TO_PLATFORM = {
+    "Nintendo Switch": "Switch",
+    "Nintendo Switch 2": "Switch 2",
+    "Nintendo Switch 2 Edition": "Switch 2",
+}
+
+
+def load_nintendo_hw():
+    """nsuid → hardwareCategory 매핑(scripts/nintendo_kr_hw.json).
+    www.nintendo.com/kr/api/software?sftab=all|download|package 의 hardwareCategory를 nsuid별로
+    합집합한 파일이다(2026-12-31 전 페이지 수집). 파일이 없으면 빈 dict → 제목 추정으로만 분류한다."""
+    for cand in (SCRIPT_DIR / "nintendo_kr_hw.json", ROOT / "scripts" / "nintendo_kr_hw.json"):
+        if cand.exists():
+            try:
+                items = json.loads(cand.read_text(encoding="utf-8")).get("items") or {}
+                return {str(k): str(v) for k, v in items.items() if v}
+            except Exception:
+                return {}
+    return {}
+
+
+def nintendo_platform_fields(nsuid, title, hw_map):
+    """nsuid·제목 → (platforms, hardware_category, hardware_source).
+    공식 API hardwareCategory가 있으면 그대로(nintendo_api),
+    없으면 제목의 'Switch 2 Edition'/'Switch 2' 문구로만 추정(title_fallback).
+    """
+    hw = hw_map.get(str(nsuid))
+    if hw in NINTENDO_HW_TO_PLATFORM:
+        return [NINTENDO_HW_TO_PLATFORM[hw]], hw, "nintendo_api"
+    t = str(title or "").lower()
+    if "switch 2 edition" in t or "switch2 edition" in t:
+        return ["Switch 2"], "Nintendo Switch 2 Edition", "title_fallback"
+    if re.search(r"switch\s*2", t):
+        return ["Switch 2"], "Nintendo Switch 2", "title_fallback"
+    return ["Switch"], "Nintendo Switch", "title_fallback"
+
 
 def load_nintendo_seed():
     items = []
@@ -652,6 +690,7 @@ def fetch_nintendo_deals():
     seed = load_nintendo_seed()
     if not seed:
         raise StoreError(list_note or "nsuid 시드 없음")
+    hw_map = load_nintendo_hw()
 
     prices = {}
     ids = [it["id"] for it in seed]
@@ -674,17 +713,23 @@ def fetch_nintendo_deals():
         price = disc_val
         discount = round((reg - disc_val) * 100 / reg) if reg > 0 else 0
         end = to_kst_iso(dp.get("end_datetime"))
+        title = it.get("name") or f"닌텐도 e숍 {it['id']}"
+        platforms, hw_cat, hw_src = nintendo_platform_fields(it["id"], title, hw_map)
         out.append({
             "id": f"nintendo-{it['id']}",
             "store": "nintendo",
             "store_name": "닌텐도 e숍",
-            "title": it.get("name") or f"닌텐도 e숍 {it['id']}",
+            "title": title,
             "name": it.get("name"),
             "price": price,
             "original_price": reg,
             "discount": discount,
             "endIso": end,
             "sales_status": p.get("sales_status"),
+            # Switch 1 / Switch 2 / Switch 2 Edition 구분 — 공식 API hardwareCategory 우선, 없으면 제목 추정
+            "platforms": platforms,
+            "hardware_category": hw_cat,
+            "hardware_source": hw_src,
             "image": "",
             "url": f"https://store.nintendo.co.kr/{it['id']}",
         })
@@ -990,10 +1035,24 @@ def _collect_nintendo():
     try:
         deals, note = fetch_nintendo_deals()
         seed_n = len(load_nintendo_seed())
+        hw_cats = Counter(d.get("hardware_category") for d in deals)
+        hw_srcs = Counter(d.get("hardware_source") for d in deals)
+        plat = Counter((d.get("platforms") or ["?"])[0] for d in deals)
+        detail = (f"공식 가격 API(api.ec.nintendo.com/v1/price?country=KR) nsuid 시드 {seed_n}개 중 할인 {len(deals)}개"
+                  + (f" · {note}" if note else "")
+                  + f" · 구분: Switch {plat.get('Switch', 0)} / Switch 2 {plat.get('Switch 2', 0)}"
+                  + f" (Switch 2 Edition {hw_cats.get('Nintendo Switch 2 Edition', 0)})·"
+                  + f" 공식 API hardwareCategory {hw_srcs.get('nintendo_api', 0)} / 제목 추정 {hw_srcs.get('title_fallback', 0)}")
         status = {
             "ok": bool(deals), "count": len(deals),
-            "detail": f"공식 가격 API(api.ec.nintendo.com/v1/price?country=KR) nsuid 시드 {seed_n}개 중 할인 {len(deals)}개"
-                      + (f" · {note}" if note else ""),
+            "detail": detail,
+            "hardware": {
+                "official": hw_srcs.get("nintendo_api", 0),
+                "title_fallback": hw_srcs.get("title_fallback", 0),
+                "switch": hw_cats.get("Nintendo Switch", 0),
+                "switch2": hw_cats.get("Nintendo Switch 2", 0),
+                "switch2_edition": hw_cats.get("Nintendo Switch 2 Edition", 0),
+            },
         }
         return deals, status
     except Exception as e:
