@@ -1,6 +1,6 @@
 {
   "starts_from": "2027-01-01",
-  "updated_at": "2027-01-01T00:08:08+09:00",
+  "updated_at": "2027-01-01T00:19:48+09:00",
   "note": "2027-01-01(Asia/Seoul) 자정부터 자체 수집한 가격만 기록합니다. 과거 이력은 채우지 않습니다. 용량 절약을 위해 직전 기록과 price·discount가 달라진 날만 새 스냅샷을 추가합니다(첫 수집은 항상 추가).",
   "games": {
     "cat-factorio": [
@@ -99593,6 +99593,16 @@
         "store": "steam"
       }
     ],
+    "steam-22300": [
+      {
+        "date": "2027-01-01",
+        "price": 2750,
+        "discount": 75,
+        "original_price": 11000,
+        "name": "Fallout 3",
+        "store": "steam"
+      }
+    ],
     "steam-2230110": [
       {
         "date": "2026-12-31",
@@ -104973,6 +104983,16 @@
         "store": "steam"
       }
     ],
+    "steam-2530980": [
+      {
+        "date": "2027-01-01",
+        "price": 12450,
+        "discount": 75,
+        "original_price": 49800,
+        "name": "테일즈 오브 그레이세스 f 리마스터",
+        "store": "steam"
+      }
+    ],
     "steam-253110": [
       {
         "date": "2026-12-31",
@@ -106970,6 +106990,16 @@
         "discount": 80,
         "original_price": 8000,
         "name": "마법소녀 카와이 러블리 즈큥도큥 바큥부큥 루루핑",
+        "store": "steam"
+      }
+    ],
+    "steam-269670": [
+      {
+        "date": "2027-01-01",
+        "price": 1000,
+        "discount": 92,
+        "original_price": 12500,
+        "name": "BADLAND: Game of the Year Edition",
         "store": "steam"
       }
     ],
@@ -116983,6 +117013,16 @@
         "store": "steam"
       }
     ],
+    "steam-3470960": [
+      {
+        "date": "2027-01-01",
+        "price": 31840,
+        "discount": 20,
+        "original_price": 39800,
+        "name": "테일즈 오브 이터니아 리마스터",
+        "store": "steam"
+      }
+    ],
     "steam-3471800": [
       {
         "date": "2026-12-31",
@@ -122433,6 +122473,16 @@
         "store": "steam"
       }
     ],
+    "steam-39500": [
+      {
+        "date": "2027-01-01",
+        "price": 5370,
+        "discount": 75,
+        "original_price": 21500,
+        "name": "Gothic 3 Classic",
+        "store": "steam"
+      }
+    ],
     "steam-3950050": [
       {
         "date": "2026-12-31",
@@ -122450,6 +122500,16 @@
         "discount": 25,
         "original_price": 12500,
         "name": "Database Detective: Minor Crimes Division",
+        "store": "steam"
+      }
+    ],
+    "steam-39510": [
+      {
+        "date": "2027-01-01",
+        "price": 5370,
+        "discount": 75,
+        "original_price": 21500,
+        "name": "Gothic II: Gold Edition",
         "store": "steam"
       }
     ],
@@ -123493,6 +123553,16 @@
         "store": "steam"
       }
     ],
+    "steam-405640": [
+      {
+        "date": "2027-01-01",
+        "price": 820,
+        "discount": 85,
+        "original_price": 5500,
+        "name": "Pony Island",
+        "store": "steam"
+      }
+    ],
     "steam-4057050": [
       {
         "date": "2026-12-31",
@@ -123890,6 +123960,16 @@
         "discount": 25,
         "original_price": 9650,
         "name": "Void Reaver",
+        "store": "steam"
+      }
+    ],
+    "steam-40970": [
+      {
+        "date": "2027-01-01",
+        "price": 2100,
+        "discount": 80,
+        "original_price": 10500,
+        "name": "Stronghold Crusader HD (2012)",
         "store": "steam"
       }
     ],
@@ -136393,6 +136473,16 @@
         "store": "steam"
       }
     ],
+    "steam-628770": [
+      {
+        "date": "2027-01-01",
+        "price": 3870,
+        "discount": 75,
+        "original_price": 15500,
+        "name": "Tangledeep",
+        "store": "steam"
+      }
+    ],
     "steam-629730": [
       {
         "date": "2026-12-31",
@@ -136860,6 +136950,16 @@
         "discount": 33,
         "original_price": 21500,
         "name": "Return of the Obra Dinn",
+        "store": "steam"
+      }
+    ],
+    "steam-65540": [
+      {
+        "date": "2027-01-01",
+        "price": 5370,
+        "discount": 75,
+        "original_price": 21500,
+        "name": "Gothic 1 Classic",
         "store": "steam"
       }
     ],
@@ -145571,6 +145671,16 @@
         "store": "stove"
       }
     ],
+    "stove-105847": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "직업소개소에 속아 망해가는 상단에 취업해버렸다",
+        "store": "stove"
+      }
+    ],
     "stove-105848": [
       {
         "date": "2026-12-31",
@@ -145608,6 +145718,26 @@
         "discount": 25,
         "original_price": 8000,
         "name": "TIG(테일즈 잉크 가디언)",
+        "store": "stove"
+      }
+    ],
+    "stove-105876": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "불정령키우기",
+        "store": "stove"
+      }
+    ],
+    "stove-105878": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "비트디펜스",
         "store": "stove"
       }
     ],
@@ -146065,6 +146195,16 @@
         "store": "stove"
       }
     ],
+    "stove-106410": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "유령함대",
+        "store": "stove"
+      }
+    ],
     "stove-106424": [
       {
         "date": "2026-12-31",
@@ -146208,6 +146348,16 @@
         "discount": 20,
         "original_price": 2200,
         "name": "디펜스 듀오",
+        "store": "stove"
+      }
+    ],
+    "stove-106592": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "스카이 프론티어",
         "store": "stove"
       }
     ],
@@ -146434,6 +146584,16 @@
         "discount": 20,
         "original_price": 5680,
         "name": "플라워 서바이버스  DLC 영웅 팩 - 스파클링",
+        "store": "stove"
+      }
+    ],
+    "stove-106832": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "사제인데 정화도 운빨임",
         "store": "stove"
       }
     ],
@@ -146675,6 +146835,16 @@
         "store": "stove"
       }
     ],
+    "stove-107299": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "쥬얼위자드",
+        "store": "stove"
+      }
+    ],
     "stove-107340": [
       {
         "date": "2026-12-31",
@@ -146783,6 +146953,16 @@
         "store": "stove"
       }
     ],
+    "stove-107503": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "모모헤어클럽",
+        "store": "stove"
+      }
+    ],
     "stove-107504": [
       {
         "date": "2026-12-31",
@@ -146790,6 +146970,16 @@
         "discount": 90,
         "original_price": 11000,
         "name": "크레이지스톤",
+        "store": "stove"
+      }
+    ],
+    "stove-107505": [
+      {
+        "date": "2027-01-01",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "드래그 디펜스",
         "store": "stove"
       }
     ],
