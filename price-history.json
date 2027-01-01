@@ -1,6 +1,6 @@
 {
   "starts_from": "2027-01-01",
-  "updated_at": "2027-01-02T00:40:05+09:00",
+  "updated_at": "2027-01-02T06:26:38+09:00",
   "note": "2027-01-01(Asia/Seoul) 자정부터 자체 수집한 가격만 기록합니다. 과거 이력은 채우지 않습니다. 용량 절약을 위해 직전 기록과 price·discount가 달라진 날만 새 스냅샷을 추가합니다(첫 수집은 항상 추가).",
   "games": {
     "cat-factorio": [
@@ -590,6 +590,16 @@
         "discount": 90,
         "original_price": 19000,
         "name": "VELONE",
+        "store": "epic"
+      }
+    ],
+    "epic-04fa9783aae04b2bbb8377754f220d8f": [
+      {
+        "date": "2027-01-02",
+        "price": 3060,
+        "discount": 40,
+        "original_price": 5100,
+        "name": "Voxel Survival: Night Siege",
         "store": "epic"
       }
     ],
@@ -3210,6 +3220,16 @@
         "discount": 90,
         "original_price": 77000,
         "name": "Need for Speed™ Unbound 스탠다드 에디션",
+        "store": "epic"
+      }
+    ],
+    "epic-2099f4d1b81340feacd28541ee3d3bdc": [
+      {
+        "date": "2027-01-02",
+        "price": 5100,
+        "discount": 50,
+        "original_price": 10200,
+        "name": "웨기스의 전설적인 전쟁 게임",
         "store": "epic"
       }
     ],
@@ -18930,6 +18950,16 @@
         "discount": 25,
         "original_price": 30700,
         "name": "Stargate: Timekeepers",
+        "store": "epic"
+      }
+    ],
+    "epic-c40044449eec40008b0ab720893d57b5": [
+      {
+        "date": "2027-01-02",
+        "price": 3280,
+        "discount": 20,
+        "original_price": 4100,
+        "name": "Backrooms: Red Door",
         "store": "epic"
       }
     ],
@@ -79783,6 +79813,16 @@
         "store": "steam"
       }
     ],
+    "steam-1004490": [
+      {
+        "date": "2027-01-02",
+        "price": 5100,
+        "discount": 80,
+        "original_price": 25500,
+        "name": "Tools Up!",
+        "store": "steam"
+      }
+    ],
     "steam-1004640": [
       {
         "date": "2026-12-31",
@@ -79850,6 +79890,16 @@
         "discount": 65,
         "original_price": 20600,
         "name": "The Tenants",
+        "store": "steam"
+      }
+    ],
+    "steam-1011590": [
+      {
+        "date": "2027-01-02",
+        "price": 10800,
+        "discount": 60,
+        "original_price": 27000,
+        "name": "Night is Coming",
         "store": "steam"
       }
     ],
@@ -80140,6 +80190,16 @@
         "discount": 20,
         "original_price": 8500,
         "name": "Shadow Corridor",
+        "store": "steam"
+      }
+    ],
+    "steam-1025600": [
+      {
+        "date": "2027-01-02",
+        "price": 14850,
+        "discount": 10,
+        "original_price": 16500,
+        "name": "Battle Realms: Zen Edition",
         "store": "steam"
       }
     ],
@@ -80540,6 +80600,16 @@
         "discount": 90,
         "original_price": 54800,
         "name": "Digimon Story Cyber Sleuth: Complete Edition",
+        "store": "steam"
+      }
+    ],
+    "steam-1042600": [
+      {
+        "date": "2027-01-02",
+        "price": 14350,
+        "discount": 30,
+        "original_price": 20500,
+        "name": "Demon Queen Melissa",
         "store": "steam"
       }
     ],
@@ -81203,6 +81273,16 @@
         "store": "steam"
       }
     ],
+    "steam-1065970": [
+      {
+        "date": "2027-01-02",
+        "price": 5200,
+        "discount": 80,
+        "original_price": 26000,
+        "name": "狼と香辛料VR/Spice&WolfVR",
+        "store": "steam"
+      }
+    ],
     "steam-1066780": [
       {
         "date": "2026-12-31",
@@ -81230,6 +81310,16 @@
         "discount": 20,
         "original_price": 31000,
         "name": "Pax Autocratica",
+        "store": "steam"
+      }
+    ],
+    "steam-1067540": [
+      {
+        "date": "2027-01-02",
+        "price": 2600,
+        "discount": 90,
+        "original_price": 26000,
+        "name": "Röki",
         "store": "steam"
       }
     ],
@@ -81463,6 +81553,16 @@
         "store": "steam"
       }
     ],
+    "steam-1079200": [
+      {
+        "date": "2027-01-02",
+        "price": 6600,
+        "discount": 60,
+        "original_price": 16500,
+        "name": "Piko Piko",
+        "store": "steam"
+      }
+    ],
     "steam-1079260": [
       {
         "date": "2026-12-31",
@@ -81650,6 +81750,16 @@
         "discount": 33,
         "original_price": 26500,
         "name": "Project Zomboid",
+        "store": "steam"
+      }
+    ],
+    "steam-1086010": [
+      {
+        "date": "2027-01-02",
+        "price": 5250,
+        "discount": 50,
+        "original_price": 10500,
+        "name": "198X",
         "store": "steam"
       }
     ],
@@ -81860,6 +81970,16 @@
         "discount": 60,
         "original_price": 15500,
         "name": "Fisher Online",
+        "store": "steam"
+      }
+    ],
+    "steam-1094820": [
+      {
+        "date": "2027-01-02",
+        "price": 7400,
+        "discount": 60,
+        "original_price": 18500,
+        "name": "徒花異譚 / Adabana Odd Tales",
         "store": "steam"
       }
     ],
@@ -82223,6 +82343,16 @@
         "store": "steam"
       }
     ],
+    "steam-1107820": [
+      {
+        "date": "2027-01-02",
+        "price": 4200,
+        "discount": 60,
+        "original_price": 10500,
+        "name": "Pushy and Pully in Blockland",
+        "store": "steam"
+      }
+    ],
     "steam-110800": [
       {
         "date": "2026-12-31",
@@ -82323,6 +82453,16 @@
         "store": "steam"
       }
     ],
+    "steam-1112240": [
+      {
+        "date": "2027-01-02",
+        "price": 5400,
+        "discount": 60,
+        "original_price": 13500,
+        "name": "Wonder Boy Returns Remix",
+        "store": "steam"
+      }
+    ],
     "steam-1112890": [
       {
         "date": "2026-12-31",
@@ -82360,6 +82500,16 @@
         "discount": 60,
         "original_price": 69800,
         "name": "NieR Replicant™ ver.1.22474487139...",
+        "store": "steam"
+      }
+    ],
+    "steam-1113780": [
+      {
+        "date": "2027-01-02",
+        "price": 4120,
+        "discount": 75,
+        "original_price": 16500,
+        "name": "Uncharted Tides: Port Royal",
         "store": "steam"
       }
     ],
@@ -82653,6 +82803,16 @@
         "store": "steam"
       }
     ],
+    "steam-1125710": [
+      {
+        "date": "2027-01-02",
+        "price": 8100,
+        "discount": 70,
+        "original_price": 27000,
+        "name": "Gatewalkers",
+        "store": "steam"
+      }
+    ],
     "steam-1126190": [
       {
         "date": "2027-01-01",
@@ -82840,6 +83000,16 @@
         "discount": 65,
         "original_price": 21500,
         "name": "Ember Knights",
+        "store": "steam"
+      }
+    ],
+    "steam-1135240": [
+      {
+        "date": "2027-01-02",
+        "price": 2100,
+        "discount": 90,
+        "original_price": 21000,
+        "name": "Men of War: Assault Squad 2 - Cold War",
         "store": "steam"
       }
     ],
@@ -84201,6 +84371,16 @@
         "store": "steam"
       }
     ],
+    "steam-1174500": [
+      {
+        "date": "2027-01-02",
+        "price": 1650,
+        "discount": 90,
+        "original_price": 16500,
+        "name": "Yuletide Legends: Who Framed Santa Claus",
+        "store": "steam"
+      }
+    ],
     "steam-1174640": [
       {
         "date": "2026-12-31",
@@ -84481,6 +84661,16 @@
         "store": "steam"
       }
     ],
+    "steam-1189440": [
+      {
+        "date": "2027-01-02",
+        "price": 26650,
+        "discount": 35,
+        "original_price": 41000,
+        "name": "VenusBlood FRONTIER International",
+        "store": "steam"
+      }
+    ],
     "steam-1189490": [
       {
         "date": "2026-12-31",
@@ -84591,6 +84781,26 @@
         "store": "steam"
       }
     ],
+    "steam-1194810": [
+      {
+        "date": "2027-01-02",
+        "price": 6390,
+        "discount": 70,
+        "original_price": 21300,
+        "name": "Meet Your Maker",
+        "store": "steam"
+      }
+    ],
+    "steam-1194930": [
+      {
+        "date": "2027-01-02",
+        "price": 16200,
+        "discount": 40,
+        "original_price": 27000,
+        "name": "블랙 쏜 아레나",
+        "store": "steam"
+      }
+    ],
     "steam-1195290": [
       {
         "date": "2026-12-31",
@@ -84678,6 +84888,16 @@
         "discount": 80,
         "original_price": 41000,
         "name": "メモリーズオフ-Innocent Fille- for Dearest",
+        "store": "steam"
+      }
+    ],
+    "steam-1200720": [
+      {
+        "date": "2027-01-02",
+        "price": 14400,
+        "discount": 55,
+        "original_price": 32000,
+        "name": "Making*Lovers",
         "store": "steam"
       }
     ],
@@ -85391,6 +85611,16 @@
         "store": "steam"
       }
     ],
+    "steam-1227780": [
+      {
+        "date": "2027-01-02",
+        "price": 13000,
+        "discount": 50,
+        "original_price": 26000,
+        "name": "Taur",
+        "store": "steam"
+      }
+    ],
     "steam-1227890": [
       {
         "date": "2026-12-31",
@@ -85408,6 +85638,16 @@
         "discount": 25,
         "original_price": 3400,
         "name": "[Chilla's Art] The Convenience Store | 夜勤事件",
+        "store": "steam"
+      }
+    ],
+    "steam-1229020": [
+      {
+        "date": "2027-01-02",
+        "price": 9000,
+        "discount": 60,
+        "original_price": 22500,
+        "name": "Kona II: Brume",
         "store": "steam"
       }
     ],
@@ -85448,6 +85688,16 @@
         "discount": 25,
         "original_price": 24500,
         "name": "ULTRAKILL",
+        "store": "steam"
+      }
+    ],
+    "steam-1229580": [
+      {
+        "date": "2027-01-02",
+        "price": 2470,
+        "discount": 85,
+        "original_price": 16500,
+        "name": "Disc Room",
         "store": "steam"
       }
     ],
@@ -86511,6 +86761,16 @@
         "store": "steam"
       }
     ],
+    "steam-1268960": [
+      {
+        "date": "2027-01-02",
+        "price": 1640,
+        "discount": 75,
+        "original_price": 6550,
+        "name": "pureya",
+        "store": "steam"
+      }
+    ],
     "steam-1269020": [
       {
         "date": "2027-01-02",
@@ -86578,6 +86838,26 @@
         "discount": 50,
         "original_price": 30400,
         "name": "PAYDAY 3",
+        "store": "steam"
+      }
+    ],
+    "steam-1272110": [
+      {
+        "date": "2027-01-02",
+        "price": 8400,
+        "discount": 80,
+        "original_price": 42000,
+        "name": "Close Combat: Wacht am Rhein",
+        "store": "steam"
+      }
+    ],
+    "steam-1272130": [
+      {
+        "date": "2027-01-02",
+        "price": 8400,
+        "discount": 80,
+        "original_price": 42000,
+        "name": "Close Combat: The Longest Day",
         "store": "steam"
       }
     ],
@@ -86918,6 +87198,16 @@
         "discount": 50,
         "original_price": 25000,
         "name": "DEEMO -Reborn-",
+        "store": "steam"
+      }
+    ],
+    "steam-1282410": [
+      {
+        "date": "2027-01-02",
+        "price": 6400,
+        "discount": 80,
+        "original_price": 32000,
+        "name": "Hard West 2",
         "store": "steam"
       }
     ],
@@ -87308,6 +87598,16 @@
         "discount": 50,
         "original_price": 26000,
         "name": "The Mortuary Assistant",
+        "store": "steam"
+      }
+    ],
+    "steam-1296360": [
+      {
+        "date": "2027-01-02",
+        "price": 6200,
+        "discount": 60,
+        "original_price": 15500,
+        "name": "Archvale",
         "store": "steam"
       }
     ],
@@ -88231,6 +88531,16 @@
         "store": "steam"
       }
     ],
+    "steam-1338580": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 80,
+        "original_price": 11000,
+        "name": "McPixel 3",
+        "store": "steam"
+      }
+    ],
     "steam-1338770": [
       {
         "date": "2026-12-31",
@@ -88308,6 +88618,16 @@
         "discount": 75,
         "original_price": 29900,
         "name": "As Dusk Falls",
+        "store": "steam"
+      }
+    ],
+    "steam-1342090": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 50,
+        "original_price": 16500,
+        "name": "PRIMITIVE HEARTS",
         "store": "steam"
       }
     ],
@@ -88571,6 +88891,16 @@
         "store": "steam"
       }
     ],
+    "steam-1356280": [
+      {
+        "date": "2027-01-02",
+        "price": 5620,
+        "discount": 75,
+        "original_price": 22500,
+        "name": "냥자의모험",
+        "store": "steam"
+      }
+    ],
     "steam-1356670": [
       {
         "date": "2026-12-31",
@@ -88638,6 +88968,16 @@
         "discount": 70,
         "original_price": 45800,
         "name": "STRANGER OF PARADISE FINAL FANTASY ORIGIN",
+        "store": "steam"
+      }
+    ],
+    "steam-1358750": [
+      {
+        "date": "2027-01-02",
+        "price": 32400,
+        "discount": 50,
+        "original_price": 64800,
+        "name": "드래곤 퀘스트 X 다섯 종족의 각성 오프라인",
         "store": "steam"
       }
     ],
@@ -88821,6 +89161,26 @@
         "store": "steam"
       }
     ],
+    "steam-1367320": [
+      {
+        "date": "2027-01-02",
+        "price": 8400,
+        "discount": 80,
+        "original_price": 42000,
+        "name": "Close Combat: Cross of Iron",
+        "store": "steam"
+      }
+    ],
+    "steam-1367330": [
+      {
+        "date": "2027-01-02",
+        "price": 8000,
+        "discount": 75,
+        "original_price": 32000,
+        "name": "Close Combat: Modern Tactics",
+        "store": "steam"
+      }
+    ],
     "steam-1367550": [
       {
         "date": "2026-12-31",
@@ -88878,6 +89238,16 @@
         "discount": 76,
         "original_price": 7350,
         "name": "Cursed Treasure 2 Ultimate Edition - Tower Defense",
+        "store": "steam"
+      }
+    ],
+    "steam-1369520": [
+      {
+        "date": "2027-01-02",
+        "price": 4650,
+        "discount": 70,
+        "original_price": 15500,
+        "name": "Strangeland",
         "store": "steam"
       }
     ],
@@ -89311,6 +89681,16 @@
         "store": "steam"
       }
     ],
+    "steam-1386750": [
+      {
+        "date": "2027-01-02",
+        "price": 9670,
+        "discount": 65,
+        "original_price": 27500,
+        "name": "Spindle",
+        "store": "steam"
+      }
+    ],
     "steam-1386780": [
       {
         "date": "2027-01-01",
@@ -89681,6 +90061,16 @@
         "store": "steam"
       }
     ],
+    "steam-1408080": [
+      {
+        "date": "2027-01-02",
+        "price": 6600,
+        "discount": 40,
+        "original_price": 11000,
+        "name": "Minigame Madness",
+        "store": "steam"
+      }
+    ],
     "steam-1408230": [
       {
         "date": "2027-01-01",
@@ -89768,6 +90158,16 @@
         "discount": 85,
         "original_price": 20500,
         "name": "Shadow Man Remastered",
+        "store": "steam"
+      }
+    ],
+    "steam-1413980": [
+      {
+        "date": "2027-01-02",
+        "price": 15600,
+        "discount": 40,
+        "original_price": 26000,
+        "name": "The Demon Lord is New in Town!",
         "store": "steam"
       }
     ],
@@ -90031,6 +90431,16 @@
         "store": "steam"
       }
     ],
+    "steam-1425980": [
+      {
+        "date": "2027-01-02",
+        "price": 3080,
+        "discount": 30,
+        "original_price": 4400,
+        "name": "Stone Simulator – Just Be a Rock",
+        "store": "steam"
+      }
+    ],
     "steam-1426210": [
       {
         "date": "2026-12-31",
@@ -90058,6 +90468,26 @@
         "discount": 50,
         "original_price": 21500,
         "name": "Instruments of Destruction",
+        "store": "steam"
+      }
+    ],
+    "steam-1428780": [
+      {
+        "date": "2027-01-02",
+        "price": 1550,
+        "discount": 90,
+        "original_price": 15500,
+        "name": "Animal Rescuer",
+        "store": "steam"
+      }
+    ],
+    "steam-1429500": [
+      {
+        "date": "2027-01-02",
+        "price": 10530,
+        "discount": 61,
+        "original_price": 27000,
+        "name": "프런티어 헌터： 엘사의 운명의 바퀴",
         "store": "steam"
       }
     ],
@@ -90361,6 +90791,16 @@
         "store": "steam"
       }
     ],
+    "steam-1443200": [
+      {
+        "date": "2027-01-02",
+        "price": 5250,
+        "discount": 50,
+        "original_price": 10500,
+        "name": "Class of '09",
+        "store": "steam"
+      }
+    ],
     "steam-1443430": [
       {
         "date": "2027-01-02",
@@ -90658,6 +91098,16 @@
         "discount": 75,
         "original_price": 4400,
         "name": "Frincess&Cnight",
+        "store": "steam"
+      }
+    ],
+    "steam-1454010": [
+      {
+        "date": "2027-01-02",
+        "price": 4350,
+        "discount": 70,
+        "original_price": 14500,
+        "name": "루시의 일기",
         "store": "steam"
       }
     ],
@@ -91221,6 +91671,16 @@
         "store": "steam"
       }
     ],
+    "steam-1479500": [
+      {
+        "date": "2027-01-02",
+        "price": 4590,
+        "discount": 66,
+        "original_price": 13500,
+        "name": "湛藍牢籠 Rail of Möbius",
+        "store": "steam"
+      }
+    ],
     "steam-1479730": [
       {
         "date": "2026-12-31",
@@ -91228,6 +91688,16 @@
         "discount": 40,
         "original_price": 59000,
         "name": "Commandos: Origins",
+        "store": "steam"
+      }
+    ],
+    "steam-1480830": [
+      {
+        "date": "2027-01-02",
+        "price": 10720,
+        "discount": 35,
+        "original_price": 16500,
+        "name": "Evil Tonight",
         "store": "steam"
       }
     ],
@@ -91381,6 +91851,16 @@
         "store": "steam"
       }
     ],
+    "steam-1487680": [
+      {
+        "date": "2027-01-02",
+        "price": 4750,
+        "discount": 50,
+        "original_price": 9500,
+        "name": "브로큰 유니버스 - 타워 디펜스",
+        "store": "steam"
+      }
+    ],
     "steam-1488200": [
       {
         "date": "2026-12-31",
@@ -91421,6 +91901,16 @@
         "store": "steam"
       }
     ],
+    "steam-1489410": [
+      {
+        "date": "2027-01-02",
+        "price": 10750,
+        "discount": 50,
+        "original_price": 21500,
+        "name": "Alice Escaped!",
+        "store": "steam"
+      }
+    ],
     "steam-1489970": [
       {
         "date": "2026-12-31",
@@ -91438,6 +91928,16 @@
         "discount": 30,
         "original_price": 3300,
         "name": "Disillusion",
+        "store": "steam"
+      }
+    ],
+    "steam-1490610": [
+      {
+        "date": "2027-01-02",
+        "price": 15300,
+        "discount": 40,
+        "original_price": 25500,
+        "name": "메탈릭 차일드",
         "store": "steam"
       }
     ],
@@ -91548,6 +92048,26 @@
         "discount": 75,
         "original_price": 58000,
         "name": "Banishers: Ghosts of New Eden",
+        "store": "steam"
+      }
+    ],
+    "steam-1494110": [
+      {
+        "date": "2027-01-02",
+        "price": 4440,
+        "discount": 70,
+        "original_price": 14800,
+        "name": "QV(큐브이)",
+        "store": "steam"
+      }
+    ],
+    "steam-1494140": [
+      {
+        "date": "2027-01-02",
+        "price": 2850,
+        "discount": 70,
+        "original_price": 9500,
+        "name": "세븐데이즈 오리진",
         "store": "steam"
       }
     ],
@@ -91841,6 +92361,26 @@
         "store": "steam"
       }
     ],
+    "steam-1514360": [
+      {
+        "date": "2027-01-02",
+        "price": 12300,
+        "discount": 50,
+        "original_price": 24600,
+        "name": "유루캠Δ VIRTUAL CAMP ～모토스호 편～",
+        "store": "steam"
+      }
+    ],
+    "steam-1514370": [
+      {
+        "date": "2027-01-02",
+        "price": 12300,
+        "discount": 50,
+        "original_price": 24600,
+        "name": "유루캠Δ VIRTUAL CAMP ～산기슭 캠핑장 편～",
+        "store": "steam"
+      }
+    ],
     "steam-1514840": [
       {
         "date": "2027-01-01",
@@ -91848,6 +92388,16 @@
         "discount": 50,
         "original_price": 20000,
         "name": "올인원 스포츠 VR / All-In-One Sports VR",
+        "store": "steam"
+      }
+    ],
+    "steam-1514950": [
+      {
+        "date": "2027-01-02",
+        "price": 4950,
+        "discount": 70,
+        "original_price": 16500,
+        "name": "Neodash",
         "store": "steam"
       }
     ],
@@ -92501,6 +93051,16 @@
         "store": "steam"
       }
     ],
+    "steam-1546920": [
+      {
+        "date": "2027-01-02",
+        "price": 6200,
+        "discount": 60,
+        "original_price": 15500,
+        "name": "Overboard!",
+        "store": "steam"
+      }
+    ],
     "steam-1547000": [
       {
         "date": "2026-12-31",
@@ -92638,6 +93198,16 @@
         "discount": 25,
         "original_price": 47900,
         "name": "Clive Barker's Hellraiser: Revival",
+        "store": "steam"
+      }
+    ],
+    "steam-1552140": [
+      {
+        "date": "2027-01-02",
+        "price": 9450,
+        "discount": 65,
+        "original_price": 27000,
+        "name": "Suzukuri Dungeon: Karin in the Mountain",
         "store": "steam"
       }
     ],
@@ -92861,6 +93431,16 @@
         "store": "steam"
       }
     ],
+    "steam-1562910": [
+      {
+        "date": "2027-01-02",
+        "price": 8700,
+        "discount": 40,
+        "original_price": 14500,
+        "name": "MAKOTO WAKAIDO’s Case Files TRILOGY DELUXE",
+        "store": "steam"
+      }
+    ],
     "steam-1562940": [
       {
         "date": "2026-12-31",
@@ -93041,6 +93621,26 @@
         "store": "steam"
       }
     ],
+    "steam-1571460": [
+      {
+        "date": "2027-01-02",
+        "price": 1550,
+        "discount": 95,
+        "original_price": 31000,
+        "name": "Zorro The Chronicles",
+        "store": "steam"
+      }
+    ],
+    "steam-1571990": [
+      {
+        "date": "2027-01-02",
+        "price": 3000,
+        "discount": 75,
+        "original_price": 12000,
+        "name": "Galaxy Pass Station",
+        "store": "steam"
+      }
+    ],
     "steam-1573090": [
       {
         "date": "2027-01-01",
@@ -93098,6 +93698,16 @@
         "discount": 70,
         "original_price": 10500,
         "name": "Sucker for Love: First Date",
+        "store": "steam"
+      }
+    ],
+    "steam-1574570": [
+      {
+        "date": "2027-01-02",
+        "price": 3020,
+        "discount": 46,
+        "original_price": 5600,
+        "name": "Choice of Life: Samosbor",
         "store": "steam"
       }
     ],
@@ -93691,6 +94301,16 @@
         "store": "steam"
       }
     ],
+    "steam-1599420": [
+      {
+        "date": "2027-01-02",
+        "price": 6600,
+        "discount": 68,
+        "original_price": 19800,
+        "name": "Rusty Rangers",
+        "store": "steam"
+      }
+    ],
     "steam-1599470": [
       {
         "date": "2026-12-31",
@@ -93818,6 +94438,16 @@
         "discount": 70,
         "original_price": 12500,
         "name": "The Many Pieces of Mr. Coo",
+        "store": "steam"
+      }
+    ],
+    "steam-1603180": [
+      {
+        "date": "2027-01-02",
+        "price": 800,
+        "discount": 80,
+        "original_price": 3990,
+        "name": "Mining Mechs",
         "store": "steam"
       }
     ],
@@ -94191,6 +94821,16 @@
         "store": "steam"
       }
     ],
+    "steam-1618290": [
+      {
+        "date": "2027-01-02",
+        "price": 15170,
+        "discount": 18,
+        "original_price": 18500,
+        "name": "TRAIN CREW",
+        "store": "steam"
+      }
+    ],
     "steam-1619230": [
       {
         "date": "2027-01-01",
@@ -94208,6 +94848,16 @@
         "discount": 81,
         "original_price": 67500,
         "name": "SWAT Commander",
+        "store": "steam"
+      }
+    ],
+    "steam-1619520": [
+      {
+        "date": "2027-01-02",
+        "price": 6210,
+        "discount": 75,
+        "original_price": 24840,
+        "name": "Cross Blitz",
         "store": "steam"
       }
     ],
@@ -94388,6 +95038,16 @@
         "discount": 75,
         "original_price": 32000,
         "name": "견습 기사 모험기",
+        "store": "steam"
+      }
+    ],
+    "steam-1627680": [
+      {
+        "date": "2027-01-02",
+        "price": 3960,
+        "discount": 40,
+        "original_price": 6600,
+        "name": "Love n War: Hero by Chance II",
         "store": "steam"
       }
     ],
@@ -94621,6 +95281,16 @@
         "store": "steam"
       }
     ],
+    "steam-1644150": [
+      {
+        "date": "2027-01-02",
+        "price": 6750,
+        "discount": 50,
+        "original_price": 13500,
+        "name": "최애의 러브보다 사랑의 러브 ~사랑 or 죽음~",
+        "store": "steam"
+      }
+    ],
     "steam-1644940": [
       {
         "date": "2026-12-31",
@@ -94698,6 +95368,26 @@
         "discount": 70,
         "original_price": 69800,
         "name": "NEO: The World Ends with You",
+        "store": "steam"
+      }
+    ],
+    "steam-1647920": [
+      {
+        "date": "2027-01-02",
+        "price": 4050,
+        "discount": 85,
+        "original_price": 27000,
+        "name": "Valfaris: Mecha Therion",
+        "store": "steam"
+      }
+    ],
+    "steam-1648590": [
+      {
+        "date": "2027-01-02",
+        "price": 4250,
+        "discount": 50,
+        "original_price": 8500,
+        "name": "Undercover Agent",
         "store": "steam"
       }
     ],
@@ -94978,6 +95668,16 @@
         "discount": 75,
         "original_price": 11000,
         "name": "KarmaZoo",
+        "store": "steam"
+      }
+    ],
+    "steam-1662480": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 80,
+        "original_price": 11000,
+        "name": "Nuclear Blaze",
         "store": "steam"
       }
     ],
@@ -95681,6 +96381,16 @@
         "store": "steam"
       }
     ],
+    "steam-1694510": [
+      {
+        "date": "2027-01-02",
+        "price": 6600,
+        "discount": 60,
+        "original_price": 16500,
+        "name": "Barista Simulator",
+        "store": "steam"
+      }
+    ],
     "steam-1694600": [
       {
         "date": "2026-12-31",
@@ -95758,6 +96468,16 @@
         "discount": 60,
         "original_price": 11000,
         "name": "클레트카 - KLETKA",
+        "store": "steam"
+      }
+    ],
+    "steam-1699710": [
+      {
+        "date": "2027-01-02",
+        "price": 6080,
+        "discount": 20,
+        "original_price": 7600,
+        "name": "The Dream Of A Cockspur",
         "store": "steam"
       }
     ],
@@ -96178,6 +96898,26 @@
         "discount": 30,
         "original_price": 17000,
         "name": "Colossus - Eternal Blight",
+        "store": "steam"
+      }
+    ],
+    "steam-1722840": [
+      {
+        "date": "2027-01-02",
+        "price": 10250,
+        "discount": 50,
+        "original_price": 20500,
+        "name": "Everdell",
+        "store": "steam"
+      }
+    ],
+    "steam-1724140": [
+      {
+        "date": "2027-01-02",
+        "price": 11040,
+        "discount": 31,
+        "original_price": 16000,
+        "name": "Craftomation 101: Programming & Craft",
         "store": "steam"
       }
     ],
@@ -96941,6 +97681,16 @@
         "store": "steam"
       }
     ],
+    "steam-1770050": [
+      {
+        "date": "2027-01-02",
+        "price": 10800,
+        "discount": 60,
+        "original_price": 27000,
+        "name": "토탈 탱크 제너럴스 Total Tank Generals",
+        "store": "steam"
+      }
+    ],
     "steam-1771300": [
       {
         "date": "2026-12-31",
@@ -97251,6 +98001,16 @@
         "store": "steam"
       }
     ],
+    "steam-1788780": [
+      {
+        "date": "2027-01-02",
+        "price": 32200,
+        "discount": 30,
+        "original_price": 46000,
+        "name": "VenusBlood HOLLOW International",
+        "store": "steam"
+      }
+    ],
     "steam-1789030": [
       {
         "date": "2026-12-31",
@@ -97431,6 +98191,26 @@
         "store": "steam"
       }
     ],
+    "steam-1796790": [
+      {
+        "date": "2027-01-02",
+        "price": 15050,
+        "discount": 30,
+        "original_price": 21500,
+        "name": "Chef RPG",
+        "store": "steam"
+      }
+    ],
+    "steam-1797480": [
+      {
+        "date": "2027-01-02",
+        "price": 1680,
+        "discount": 70,
+        "original_price": 5600,
+        "name": "Hailing from the Abyss",
+        "store": "steam"
+      }
+    ],
     "steam-1798010": [
       {
         "date": "2026-12-31",
@@ -97468,6 +98248,16 @@
         "discount": 20,
         "original_price": 26500,
         "name": "ATMOSFAR",
+        "store": "steam"
+      }
+    ],
+    "steam-1799380": [
+      {
+        "date": "2027-01-02",
+        "price": 17920,
+        "discount": 60,
+        "original_price": 44800,
+        "name": "MAGLAM LORD／매그램 로드",
         "store": "steam"
       }
     ],
@@ -97668,6 +98458,16 @@
         "discount": 75,
         "original_price": 13500,
         "name": "South of the Circle",
+        "store": "steam"
+      }
+    ],
+    "steam-1811500": [
+      {
+        "date": "2027-01-02",
+        "price": 7170,
+        "discount": 65,
+        "original_price": 20500,
+        "name": "LOOPERS",
         "store": "steam"
       }
     ],
@@ -97951,6 +98751,16 @@
         "store": "steam"
       }
     ],
+    "steam-1822550": [
+      {
+        "date": "2027-01-02",
+        "price": 8550,
+        "discount": 55,
+        "original_price": 19000,
+        "name": "Microcivilization",
+        "store": "steam"
+      }
+    ],
     "steam-1823390": [
       {
         "date": "2027-01-02",
@@ -98071,6 +98881,16 @@
         "store": "steam"
       }
     ],
+    "steam-1832040": [
+      {
+        "date": "2027-01-02",
+        "price": 10500,
+        "discount": 75,
+        "original_price": 42000,
+        "name": "Flintlock: The Siege of Dawn",
+        "store": "steam"
+      }
+    ],
     "steam-1833200": [
       {
         "date": "2026-12-31",
@@ -98148,6 +98968,16 @@
         "discount": 20,
         "original_price": 21500,
         "name": "Dolls Nest",
+        "store": "steam"
+      }
+    ],
+    "steam-1839950": [
+      {
+        "date": "2027-01-02",
+        "price": 25200,
+        "discount": 40,
+        "original_price": 42000,
+        "name": "Terminator: Dark Fate - Defiance",
         "store": "steam"
       }
     ],
@@ -98291,6 +99121,26 @@
         "store": "steam"
       }
     ],
+    "steam-18470": [
+      {
+        "date": "2027-01-02",
+        "price": 2620,
+        "discount": 75,
+        "original_price": 10500,
+        "name": "Helldorado",
+        "store": "steam"
+      }
+    ],
+    "steam-1847120": [
+      {
+        "date": "2027-01-02",
+        "price": 2970,
+        "discount": 70,
+        "original_price": 9900,
+        "name": "11층",
+        "store": "steam"
+      }
+    ],
     "steam-1847240": [
       {
         "date": "2026-12-31",
@@ -98428,6 +99278,16 @@
         "discount": 60,
         "original_price": 8900,
         "name": "후 이즈 좀비",
+        "store": "steam"
+      }
+    ],
+    "steam-1853410": [
+      {
+        "date": "2027-01-02",
+        "price": 3000,
+        "discount": 60,
+        "original_price": 7500,
+        "name": "The Shape of Things",
         "store": "steam"
       }
     ],
@@ -98751,6 +99611,16 @@
         "store": "steam"
       }
     ],
+    "steam-1866430": [
+      {
+        "date": "2027-01-02",
+        "price": 10250,
+        "discount": 50,
+        "original_price": 20500,
+        "name": "Rhapsody: A Musical Adventure",
+        "store": "steam"
+      }
+    ],
     "steam-1866980": [
       {
         "date": "2026-12-31",
@@ -98858,6 +99728,26 @@
         "discount": 30,
         "original_price": 21500,
         "name": "UnderMine 2",
+        "store": "steam"
+      }
+    ],
+    "steam-1871510": [
+      {
+        "date": "2027-01-02",
+        "price": 1400,
+        "discount": 75,
+        "original_price": 5600,
+        "name": "Within Skerry",
+        "store": "steam"
+      }
+    ],
+    "steam-1872510": [
+      {
+        "date": "2027-01-02",
+        "price": 3370,
+        "discount": 25,
+        "original_price": 4500,
+        "name": "Working Daily",
         "store": "steam"
       }
     ],
@@ -99071,6 +99961,16 @@
         "store": "steam"
       }
     ],
+    "steam-1880930": [
+      {
+        "date": "2027-01-02",
+        "price": 12300,
+        "discount": 70,
+        "original_price": 41000,
+        "name": "Rugby Union Team Manager 4",
+        "store": "steam"
+      }
+    ],
     "steam-1881200": [
       {
         "date": "2027-01-01",
@@ -99241,6 +100141,16 @@
         "store": "steam"
       }
     ],
+    "steam-1890740": [
+      {
+        "date": "2027-01-02",
+        "price": 13920,
+        "discount": 60,
+        "original_price": 34800,
+        "name": "Voice of Cards: The Beasts of Burden",
+        "store": "steam"
+      }
+    ],
     "steam-1891090": [
       {
         "date": "2027-01-01",
@@ -99381,6 +100291,16 @@
         "store": "steam"
       }
     ],
+    "steam-1897110": [
+      {
+        "date": "2027-01-02",
+        "price": 7200,
+        "discount": 70,
+        "original_price": 24000,
+        "name": "Edge of Sanity",
+        "store": "steam"
+      }
+    ],
     "steam-1897650": [
       {
         "date": "2026-12-31",
@@ -99458,6 +100378,16 @@
         "discount": 25,
         "original_price": 24900,
         "name": "Demonschool",
+        "store": "steam"
+      }
+    ],
+    "steam-1900340": [
+      {
+        "date": "2027-01-02",
+        "price": 2970,
+        "discount": 10,
+        "original_price": 3300,
+        "name": "Ten Trials of Babel: The Doppelganger Maze",
         "store": "steam"
       }
     ],
@@ -99751,6 +100681,16 @@
         "store": "steam"
       }
     ],
+    "steam-1915510": [
+      {
+        "date": "2027-01-02",
+        "price": 13610,
+        "discount": 25,
+        "original_price": 18150,
+        "name": "항요산기",
+        "store": "steam"
+      }
+    ],
     "steam-1915550": [
       {
         "date": "2026-12-31",
@@ -99811,6 +100751,26 @@
         "store": "steam"
       }
     ],
+    "steam-1918680": [
+      {
+        "date": "2027-01-02",
+        "price": 4100,
+        "discount": 80,
+        "original_price": 20500,
+        "name": "仙剑客栈2",
+        "store": "steam"
+      }
+    ],
+    "steam-1919470": [
+      {
+        "date": "2027-01-02",
+        "price": 12300,
+        "discount": 70,
+        "original_price": 41000,
+        "name": "Atari 50: The Anniversary Celebration",
+        "store": "steam"
+      }
+    ],
     "steam-1919600": [
       {
         "date": "2026-12-31",
@@ -99821,6 +100781,16 @@
         "store": "steam"
       }
     ],
+    "steam-1920120": [
+      {
+        "date": "2027-01-02",
+        "price": 1600,
+        "discount": 90,
+        "original_price": 16000,
+        "name": "맛있는 사랑",
+        "store": "steam"
+      }
+    ],
     "steam-1920490": [
       {
         "date": "2026-12-31",
@@ -99828,6 +100798,16 @@
         "discount": 75,
         "original_price": 44800,
         "name": "The Outer Worlds: Spacer's Choice Edition",
+        "store": "steam"
+      }
+    ],
+    "steam-1921480": [
+      {
+        "date": "2027-01-02",
+        "price": 13500,
+        "discount": 50,
+        "original_price": 27000,
+        "name": "#BLUD",
         "store": "steam"
       }
     ],
@@ -99888,6 +100868,16 @@
         "discount": 70,
         "original_price": 33000,
         "name": "Plants vs. Zombies™ Garden Warfare 2: Deluxe Edition",
+        "store": "steam"
+      }
+    ],
+    "steam-1923670": [
+      {
+        "date": "2027-01-02",
+        "price": 5160,
+        "discount": 57,
+        "original_price": 12000,
+        "name": "재벌도시 스토리 (Venture Towns)",
         "store": "steam"
       }
     ],
@@ -100018,6 +101008,16 @@
         "discount": 60,
         "original_price": 21500,
         "name": "Demonologist",
+        "store": "steam"
+      }
+    ],
+    "steam-1930580": [
+      {
+        "date": "2027-01-02",
+        "price": 7950,
+        "discount": 45,
+        "original_price": 14450,
+        "name": "Devil's 5 Days Mischief Game",
         "store": "steam"
       }
     ],
@@ -100271,6 +101271,16 @@
         "store": "steam"
       }
     ],
+    "steam-1939100": [
+      {
+        "date": "2027-01-02",
+        "price": 11250,
+        "discount": 50,
+        "original_price": 22500,
+        "name": "어둠 속의 애니: SCP 게임",
+        "store": "steam"
+      }
+    ],
     "steam-1939160": [
       {
         "date": "2026-12-31",
@@ -100288,6 +101298,16 @@
         "discount": 50,
         "original_price": 10500,
         "name": "종이 혼례복 3 원앙빚",
+        "store": "steam"
+      }
+    ],
+    "steam-1939890": [
+      {
+        "date": "2027-01-02",
+        "price": 16200,
+        "discount": 40,
+        "original_price": 27000,
+        "name": "Simon the Sorcerer Origins",
         "store": "steam"
       }
     ],
@@ -101321,6 +102341,16 @@
         "store": "steam"
       }
     ],
+    "steam-1990110": [
+      {
+        "date": "2027-01-02",
+        "price": 8600,
+        "discount": 60,
+        "original_price": 21500,
+        "name": "SpellRogue",
+        "store": "steam"
+      }
+    ],
     "steam-1990590": [
       {
         "date": "2027-01-01",
@@ -101641,6 +102671,16 @@
         "store": "steam"
       }
     ],
+    "steam-2004640": [
+      {
+        "date": "2027-01-02",
+        "price": 5250,
+        "discount": 75,
+        "original_price": 21000,
+        "name": "Svarog's Dream",
+        "store": "steam"
+      }
+    ],
     "steam-2004680": [
       {
         "date": "2026-12-31",
@@ -101841,6 +102881,16 @@
         "store": "steam"
       }
     ],
+    "steam-2013650": [
+      {
+        "date": "2027-01-02",
+        "price": 4250,
+        "discount": 50,
+        "original_price": 8500,
+        "name": "Logicality",
+        "store": "steam"
+      }
+    ],
     "steam-2013730": [
       {
         "date": "2026-12-31",
@@ -101981,6 +103031,16 @@
         "store": "steam"
       }
     ],
+    "steam-2021880": [
+      {
+        "date": "2027-01-02",
+        "price": 21920,
+        "discount": 60,
+        "original_price": 54800,
+        "name": "Ara History Untold: Anniversary Edition",
+        "store": "steam"
+      }
+    ],
     "steam-2022180": [
       {
         "date": "2026-12-31",
@@ -102078,6 +103138,16 @@
         "discount": 70,
         "original_price": 16500,
         "name": "Our Adventurer Guild: 우리 모험가 길드",
+        "store": "steam"
+      }
+    ],
+    "steam-2026820": [
+      {
+        "date": "2027-01-02",
+        "price": 9070,
+        "discount": 45,
+        "original_price": 16500,
+        "name": "Die in the Dungeon",
         "store": "steam"
       }
     ],
@@ -102308,6 +103378,16 @@
         "discount": 70,
         "original_price": 39800,
         "name": "소닉 컬러즈 얼티밋",
+        "store": "steam"
+      }
+    ],
+    "steam-2055410": [
+      {
+        "date": "2027-01-02",
+        "price": 2240,
+        "discount": 60,
+        "original_price": 5600,
+        "name": "The Kindeman Remedy",
         "store": "steam"
       }
     ],
@@ -102861,6 +103941,16 @@
         "store": "steam"
       }
     ],
+    "steam-2077380": [
+      {
+        "date": "2027-01-02",
+        "price": 2340,
+        "discount": 70,
+        "original_price": 7800,
+        "name": "The Multi-Medium",
+        "store": "steam"
+      }
+    ],
     "steam-2077400": [
       {
         "date": "2027-01-01",
@@ -102918,6 +104008,16 @@
         "discount": 62,
         "original_price": 8500,
         "name": "苦主救助中心Ⅰ",
+        "store": "steam"
+      }
+    ],
+    "steam-2079480": [
+      {
+        "date": "2027-01-02",
+        "price": 9450,
+        "discount": 30,
+        "original_price": 13500,
+        "name": "The Third Shift",
         "store": "steam"
       }
     ],
@@ -102988,6 +104088,16 @@
         "discount": 59,
         "original_price": 12000,
         "name": "야구부 스토리 (Home Run High)",
+        "store": "steam"
+      }
+    ],
+    "steam-2085100": [
+      {
+        "date": "2027-01-02",
+        "price": 6430,
+        "discount": 10,
+        "original_price": 7140,
+        "name": "鬼湧村 -ホラーゲーム-",
         "store": "steam"
       }
     ],
@@ -103088,6 +104198,16 @@
         "discount": 20,
         "original_price": 10950,
         "name": "Escape from Playtime",
+        "store": "steam"
+      }
+    ],
+    "steam-2088160": [
+      {
+        "date": "2027-01-02",
+        "price": 13500,
+        "discount": 50,
+        "original_price": 27000,
+        "name": "天外武林 (Traveler of Wuxia)",
         "store": "steam"
       }
     ],
@@ -103331,6 +104451,16 @@
         "store": "steam"
       }
     ],
+    "steam-2099900": [
+      {
+        "date": "2027-01-02",
+        "price": 2750,
+        "discount": 50,
+        "original_price": 5500,
+        "name": "4X4",
+        "store": "steam"
+      }
+    ],
     "steam-2100": [
       {
         "date": "2026-12-31",
@@ -103428,6 +104558,26 @@
         "discount": 65,
         "original_price": 28000,
         "name": "해적 공화국",
+        "store": "steam"
+      }
+    ],
+    "steam-2103480": [
+      {
+        "date": "2027-01-02",
+        "price": 2100,
+        "discount": 80,
+        "original_price": 10500,
+        "name": "Summer Trip Cruise",
+        "store": "steam"
+      }
+    ],
+    "steam-2103950": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "Kritter: Defend Together",
         "store": "steam"
       }
     ],
@@ -103678,6 +104828,16 @@
         "discount": 60,
         "original_price": 12000,
         "name": "Spirit City: Lofi Sessions",
+        "store": "steam"
+      }
+    ],
+    "steam-2113900": [
+      {
+        "date": "2027-01-02",
+        "price": 13200,
+        "discount": 20,
+        "original_price": 16500,
+        "name": "Touge Shakai",
         "store": "steam"
       }
     ],
@@ -104141,6 +105301,16 @@
         "store": "steam"
       }
     ],
+    "steam-2133850": [
+      {
+        "date": "2027-01-02",
+        "price": 12800,
+        "discount": 20,
+        "original_price": 16000,
+        "name": "Broken Reality 2000",
+        "store": "steam"
+      }
+    ],
     "steam-2134770": [
       {
         "date": "2026-12-31",
@@ -104278,6 +105448,16 @@
         "discount": 90,
         "original_price": 10500,
         "name": "Deponia",
+        "store": "steam"
+      }
+    ],
+    "steam-2144460": [
+      {
+        "date": "2027-01-02",
+        "price": 3350,
+        "discount": 50,
+        "original_price": 6700,
+        "name": "Path To Purge",
         "store": "steam"
       }
     ],
@@ -104501,6 +105681,16 @@
         "store": "steam"
       }
     ],
+    "steam-2157680": [
+      {
+        "date": "2027-01-02",
+        "price": 4930,
+        "discount": 53,
+        "original_price": 10500,
+        "name": "Lunar Mirror:The Pavilion of Desire",
+        "store": "steam"
+      }
+    ],
     "steam-2157830": [
       {
         "date": "2026-12-31",
@@ -104711,6 +105901,16 @@
         "store": "steam"
       }
     ],
+    "steam-216890": [
+      {
+        "date": "2027-01-02",
+        "price": 1600,
+        "discount": 90,
+        "original_price": 16000,
+        "name": "Blood Bowl: Chaos Edition (Classic)",
+        "store": "steam"
+      }
+    ],
     "steam-21690": [
       {
         "date": "2026-12-31",
@@ -104768,6 +105968,16 @@
         "discount": 75,
         "original_price": 59800,
         "name": "스파이 패밀리 오퍼레이션 다이어리",
+        "store": "steam"
+      }
+    ],
+    "steam-2171560": [
+      {
+        "date": "2027-01-02",
+        "price": 4050,
+        "discount": 85,
+        "original_price": 27000,
+        "name": "Morbid: The Lords of Ire",
         "store": "steam"
       }
     ],
@@ -104921,6 +106131,16 @@
         "store": "steam"
       }
     ],
+    "steam-2177570": [
+      {
+        "date": "2027-01-02",
+        "price": 13130,
+        "discount": 34,
+        "original_price": 19900,
+        "name": "Stone Age: Digital Edition",
+        "store": "steam"
+      }
+    ],
     "steam-2178480": [
       {
         "date": "2026-12-31",
@@ -105071,6 +106291,16 @@
         "store": "steam"
       }
     ],
+    "steam-2184080": [
+      {
+        "date": "2027-01-02",
+        "price": 17200,
+        "discount": 20,
+        "original_price": 21500,
+        "name": "Echo Weaver",
+        "store": "steam"
+      }
+    ],
     "steam-2184350": [
       {
         "date": "2027-01-01",
@@ -105188,6 +106418,16 @@
         "discount": 90,
         "original_price": 21000,
         "name": "Scribblenauts Unlimited",
+        "store": "steam"
+      }
+    ],
+    "steam-2186990": [
+      {
+        "date": "2027-01-02",
+        "price": 11220,
+        "discount": 34,
+        "original_price": 17000,
+        "name": "Fatekeeper",
         "store": "steam"
       }
     ],
@@ -105318,6 +106558,16 @@
         "discount": 30,
         "original_price": 12500,
         "name": "Yog-Sothoth’s Yard",
+        "store": "steam"
+      }
+    ],
+    "steam-2194730": [
+      {
+        "date": "2027-01-02",
+        "price": 7250,
+        "discount": 50,
+        "original_price": 14500,
+        "name": "ServiceIT: You can do IT",
         "store": "steam"
       }
     ],
@@ -105518,6 +106768,16 @@
         "discount": 80,
         "original_price": 11000,
         "name": "Half-Life 2",
+        "store": "steam"
+      }
+    ],
+    "steam-2200": [
+      {
+        "date": "2027-01-02",
+        "price": 6920,
+        "discount": 60,
+        "original_price": 17300,
+        "name": "Quake III Arena",
         "store": "steam"
       }
     ],
@@ -105881,6 +107141,16 @@
         "store": "steam"
       }
     ],
+    "steam-22130": [
+      {
+        "date": "2027-01-02",
+        "price": 4250,
+        "discount": 75,
+        "original_price": 17000,
+        "name": "Hearts of Iron 2 Complete",
+        "store": "steam"
+      }
+    ],
     "steam-2213120": [
       {
         "date": "2026-12-31",
@@ -106161,6 +107431,16 @@
         "store": "steam"
       }
     ],
+    "steam-2222950": [
+      {
+        "date": "2027-01-02",
+        "price": 2600,
+        "discount": 90,
+        "original_price": 26000,
+        "name": "Captain Velvet Meteor: The Jump+ Dimensions",
+        "store": "steam"
+      }
+    ],
     "steam-22230": [
       {
         "date": "2026-12-31",
@@ -106251,6 +107531,16 @@
         "store": "steam"
       }
     ],
+    "steam-2224790": [
+      {
+        "date": "2027-01-02",
+        "price": 4050,
+        "discount": 10,
+        "original_price": 4500,
+        "name": "PIEN-힝- & PAON plus",
+        "store": "steam"
+      }
+    ],
     "steam-222480": [
       {
         "date": "2026-12-31",
@@ -106331,6 +107621,16 @@
         "store": "steam"
       }
     ],
+    "steam-2229300": [
+      {
+        "date": "2027-01-02",
+        "price": 3220,
+        "discount": 85,
+        "original_price": 21500,
+        "name": "Iragon",
+        "store": "steam"
+      }
+    ],
     "steam-2229350": [
       {
         "date": "2027-01-01",
@@ -106378,6 +107678,16 @@
         "discount": 66,
         "original_price": 45500,
         "name": "TEVI",
+        "store": "steam"
+      }
+    ],
+    "steam-2230960": [
+      {
+        "date": "2027-01-02",
+        "price": 8070,
+        "discount": 75,
+        "original_price": 32300,
+        "name": "Sports: Renovations",
         "store": "steam"
       }
     ],
@@ -107031,6 +108341,16 @@
         "store": "steam"
       }
     ],
+    "steam-2256450": [
+      {
+        "date": "2027-01-02",
+        "price": 6600,
+        "discount": 60,
+        "original_price": 16500,
+        "name": "RAM: Random Access Mayhem",
+        "store": "steam"
+      }
+    ],
     "steam-2257440": [
       {
         "date": "2026-12-31",
@@ -107068,6 +108388,16 @@
         "discount": 35,
         "original_price": 8900,
         "name": "富甲天下3",
+        "store": "steam"
+      }
+    ],
+    "steam-2259260": [
+      {
+        "date": "2027-01-02",
+        "price": 3850,
+        "discount": 65,
+        "original_price": 11000,
+        "name": "Tyrant's Realm",
         "store": "steam"
       }
     ],
@@ -107338,6 +108668,16 @@
         "discount": 60,
         "original_price": 24900,
         "name": "과몰입금지",
+        "store": "steam"
+      }
+    ],
+    "steam-2274530": [
+      {
+        "date": "2027-01-02",
+        "price": 7750,
+        "discount": 50,
+        "original_price": 15500,
+        "name": "GOMA AYAKAZE",
         "store": "steam"
       }
     ],
@@ -107831,6 +109171,16 @@
         "store": "steam"
       }
     ],
+    "steam-2295970": [
+      {
+        "date": "2027-01-02",
+        "price": 6140,
+        "discount": 80,
+        "original_price": 30700,
+        "name": "UFO ROBOT GRENDIZER - The Feast of the Wolves",
+        "store": "steam"
+      }
+    ],
     "steam-2296380": [
       {
         "date": "2027-01-01",
@@ -107858,6 +109208,16 @@
         "discount": 50,
         "original_price": 4500,
         "name": "우리는 여기에 있었다 탐험대 - 우정의 배",
+        "store": "steam"
+      }
+    ],
+    "steam-2298620": [
+      {
+        "date": "2027-01-02",
+        "price": 1590,
+        "discount": 89,
+        "original_price": 14500,
+        "name": "발할라의 약탈자들",
         "store": "steam"
       }
     ],
@@ -107908,6 +109268,16 @@
         "discount": 60,
         "original_price": 16500,
         "name": "The Age of Decadence",
+        "store": "steam"
+      }
+    ],
+    "steam-2300840": [
+      {
+        "date": "2027-01-02",
+        "price": 7700,
+        "discount": 30,
+        "original_price": 11000,
+        "name": "Subliminal",
         "store": "steam"
       }
     ],
@@ -108081,6 +109451,16 @@
         "store": "steam"
       }
     ],
+    "steam-2307300": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 50,
+        "original_price": 16500,
+        "name": "Kurone's Feelings",
+        "store": "steam"
+      }
+    ],
     "steam-2307350": [
       {
         "date": "2026-12-31",
@@ -108108,6 +109488,16 @@
         "discount": 40,
         "original_price": 12500,
         "name": "Dawnfolk",
+        "store": "steam"
+      }
+    ],
+    "steam-2310160": [
+      {
+        "date": "2027-01-02",
+        "price": 6820,
+        "discount": 65,
+        "original_price": 19500,
+        "name": "군단의 돌격: 현대 전술",
         "store": "steam"
       }
     ],
@@ -108218,6 +109608,16 @@
         "discount": 25,
         "original_price": 8900,
         "name": "[Chilla's Art] Parasocial | パラソーシャル",
+        "store": "steam"
+      }
+    ],
+    "steam-2314820": [
+      {
+        "date": "2027-01-02",
+        "price": 14850,
+        "discount": 45,
+        "original_price": 27000,
+        "name": "ヒラヒラヒヒル",
         "store": "steam"
       }
     ],
@@ -108621,6 +110021,16 @@
         "store": "steam"
       }
     ],
+    "steam-2337090": [
+      {
+        "date": "2027-01-02",
+        "price": 10750,
+        "discount": 50,
+        "original_price": 21500,
+        "name": "Real Dive World",
+        "store": "steam"
+      }
+    ],
     "steam-233720": [
       {
         "date": "2027-01-02",
@@ -108758,6 +110168,16 @@
         "discount": 75,
         "original_price": 17000,
         "name": "Shadowrun Returns",
+        "store": "steam"
+      }
+    ],
+    "steam-2346500": [
+      {
+        "date": "2027-01-02",
+        "price": 6750,
+        "discount": 50,
+        "original_price": 13500,
+        "name": "Desert Island in Summer?",
         "store": "steam"
       }
     ],
@@ -108948,6 +110368,16 @@
         "discount": 60,
         "original_price": 37500,
         "name": "KAMITSUBAKI CITY REGENERATE",
+        "store": "steam"
+      }
+    ],
+    "steam-2354000": [
+      {
+        "date": "2027-01-02",
+        "price": 7250,
+        "discount": 50,
+        "original_price": 14500,
+        "name": "Slackers - Carts of Glory",
         "store": "steam"
       }
     ],
@@ -109321,6 +110751,26 @@
         "store": "steam"
       }
     ],
+    "steam-2372170": [
+      {
+        "date": "2027-01-02",
+        "price": 1980,
+        "discount": 80,
+        "original_price": 9900,
+        "name": "NIDUS",
+        "store": "steam"
+      }
+    ],
+    "steam-2372330": [
+      {
+        "date": "2027-01-02",
+        "price": 10720,
+        "discount": 35,
+        "original_price": 16500,
+        "name": "피의 시: 월식",
+        "store": "steam"
+      }
+    ],
     "steam-2372870": [
       {
         "date": "2026-12-31",
@@ -109338,6 +110788,16 @@
         "discount": 30,
         "original_price": 46000,
         "name": "나 혼자만 레벨업:어라이즈 오버드라이브",
+        "store": "steam"
+      }
+    ],
+    "steam-2374280": [
+      {
+        "date": "2027-01-02",
+        "price": 2150,
+        "discount": 90,
+        "original_price": 21500,
+        "name": "The King's Campaign",
         "store": "steam"
       }
     ],
@@ -109498,6 +110958,16 @@
         "discount": 90,
         "original_price": 21990,
         "name": "Deus Ex: Human Revolution - Director's Cut",
+        "store": "steam"
+      }
+    ],
+    "steam-2380360": [
+      {
+        "date": "2027-01-02",
+        "price": 5020,
+        "discount": 25,
+        "original_price": 6700,
+        "name": "MathLand",
         "store": "steam"
       }
     ],
@@ -109831,6 +111301,16 @@
         "store": "steam"
       }
     ],
+    "steam-239700": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 80,
+        "original_price": 11000,
+        "name": "Hate Plus",
+        "store": "steam"
+      }
+    ],
     "steam-2397300": [
       {
         "date": "2026-12-31",
@@ -110031,6 +111511,16 @@
         "store": "steam"
       }
     ],
+    "steam-2404110": [
+      {
+        "date": "2027-01-02",
+        "price": 1530,
+        "discount": 55,
+        "original_price": 3400,
+        "name": "镜花饴情 Mirage Sugar Acacia",
+        "store": "steam"
+      }
+    ],
     "steam-2404370": [
       {
         "date": "2026-12-31",
@@ -110188,6 +111678,16 @@
         "discount": 80,
         "original_price": 21000,
         "name": "AMEDAMA",
+        "store": "steam"
+      }
+    ],
+    "steam-2412490": [
+      {
+        "date": "2027-01-02",
+        "price": 2800,
+        "discount": 50,
+        "original_price": 5600,
+        "name": "Abandoned Souls",
         "store": "steam"
       }
     ],
@@ -110811,6 +112311,16 @@
         "store": "steam"
       }
     ],
+    "steam-2435180": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "Neyasnoe",
+        "store": "steam"
+      }
+    ],
     "steam-2435900": [
       {
         "date": "2026-12-31",
@@ -110851,6 +112361,16 @@
         "store": "steam"
       }
     ],
+    "steam-2437040": [
+      {
+        "date": "2027-01-02",
+        "price": 1700,
+        "discount": 50,
+        "original_price": 3400,
+        "name": "Reigns: Three Kingdoms",
+        "store": "steam"
+      }
+    ],
     "steam-2437570": [
       {
         "date": "2026-12-31",
@@ -110888,6 +112408,16 @@
         "discount": 73,
         "original_price": 17500,
         "name": "A Void Hope",
+        "store": "steam"
+      }
+    ],
+    "steam-2438110": [
+      {
+        "date": "2027-01-02",
+        "price": 18550,
+        "discount": 30,
+        "original_price": 26500,
+        "name": "응급실 시뮬레이터",
         "store": "steam"
       }
     ],
@@ -111731,6 +113261,16 @@
         "store": "steam"
       }
     ],
+    "steam-2473640": [
+      {
+        "date": "2027-01-02",
+        "price": 8570,
+        "discount": 65,
+        "original_price": 24500,
+        "name": "땅요정 탐험회사",
+        "store": "steam"
+      }
+    ],
     "steam-2473710": [
       {
         "date": "2026-12-31",
@@ -112441,6 +113981,16 @@
         "store": "steam"
       }
     ],
+    "steam-2499820": [
+      {
+        "date": "2027-01-02",
+        "price": 3600,
+        "discount": 20,
+        "original_price": 4500,
+        "name": "융합마스터:로빈후드 표류기",
+        "store": "steam"
+      }
+    ],
     "steam-2499860": [
       {
         "date": "2026-12-31",
@@ -112868,6 +114418,16 @@
         "discount": 45,
         "original_price": 47000,
         "name": "7 Days to Die",
+        "store": "steam"
+      }
+    ],
+    "steam-2516170": [
+      {
+        "date": "2027-01-02",
+        "price": 16200,
+        "discount": 40,
+        "original_price": 27000,
+        "name": "G.I. Joe: Wrath of Cobra",
         "store": "steam"
       }
     ],
@@ -113351,6 +114911,16 @@
         "store": "steam"
       }
     ],
+    "steam-2537470": [
+      {
+        "date": "2027-01-02",
+        "price": 10200,
+        "discount": 63,
+        "original_price": 27000,
+        "name": "전염병 발생 지역 조사보고",
+        "store": "steam"
+      }
+    ],
     "steam-253750": [
       {
         "date": "2026-12-31",
@@ -113378,6 +114948,16 @@
         "discount": 60,
         "original_price": 21500,
         "name": "까마귀의 깜찍한 모험",
+        "store": "steam"
+      }
+    ],
+    "steam-2539820": [
+      {
+        "date": "2027-01-02",
+        "price": 4450,
+        "discount": 50,
+        "original_price": 8900,
+        "name": "LAPIDARY: Jewel Craft Simulator",
         "store": "steam"
       }
     ],
@@ -113601,6 +115181,16 @@
         "store": "steam"
       }
     ],
+    "steam-2552420": [
+      {
+        "date": "2027-01-02",
+        "price": 6470,
+        "discount": 65,
+        "original_price": 18500,
+        "name": "Tenioha! feat. Mami",
+        "store": "steam"
+      }
+    ],
     "steam-2552430": [
       {
         "date": "2026-12-31",
@@ -113718,6 +115308,16 @@
         "discount": 10,
         "original_price": 6700,
         "name": "스시 소울 유니버스",
+        "store": "steam"
+      }
+    ],
+    "steam-256290": [
+      {
+        "date": "2027-01-02",
+        "price": 4950,
+        "discount": 70,
+        "original_price": 16500,
+        "name": "Child of Light",
         "store": "steam"
       }
     ],
@@ -114381,6 +115981,16 @@
         "store": "steam"
       }
     ],
+    "steam-2607320": [
+      {
+        "date": "2027-01-02",
+        "price": 4680,
+        "discount": 40,
+        "original_price": 7800,
+        "name": "Illegal Mahjong",
+        "store": "steam"
+      }
+    ],
     "steam-2607870": [
       {
         "date": "2027-01-02",
@@ -114538,6 +116148,16 @@
         "discount": 40,
         "original_price": 11000,
         "name": "末世少女 Zombie Girl",
+        "store": "steam"
+      }
+    ],
+    "steam-2619240": [
+      {
+        "date": "2027-01-02",
+        "price": 20250,
+        "discount": 25,
+        "original_price": 27000,
+        "name": "Daymare Town",
         "store": "steam"
       }
     ],
@@ -115241,6 +116861,16 @@
         "store": "steam"
       }
     ],
+    "steam-2659960": [
+      {
+        "date": "2027-01-02",
+        "price": 11550,
+        "discount": 30,
+        "original_price": 16500,
+        "name": "Let's Go! My Harem Farm",
+        "store": "steam"
+      }
+    ],
     "steam-266010": [
       {
         "date": "2026-12-31",
@@ -115711,6 +117341,16 @@
         "store": "steam"
       }
     ],
+    "steam-2686250": [
+      {
+        "date": "2027-01-02",
+        "price": 5370,
+        "discount": 75,
+        "original_price": 21500,
+        "name": "Morels: The Hunt 2",
+        "store": "steam"
+      }
+    ],
     "steam-268650": [
       {
         "date": "2026-12-31",
@@ -115718,6 +117358,16 @@
         "discount": 60,
         "original_price": 26500,
         "name": "From the Depths",
+        "store": "steam"
+      }
+    ],
+    "steam-2686580": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "트리니티 서바이버즈",
         "store": "steam"
       }
     ],
@@ -115788,6 +117438,16 @@
         "discount": 30,
         "original_price": 11000,
         "name": "CRUEL",
+        "store": "steam"
+      }
+    ],
+    "steam-26900": [
+      {
+        "date": "2027-01-02",
+        "price": 2100,
+        "discount": 90,
+        "original_price": 21000,
+        "name": "Crayon Physics Deluxe",
         "store": "steam"
       }
     ],
@@ -116008,6 +117668,16 @@
         "discount": 40,
         "original_price": 10800,
         "name": "Restore Your Island",
+        "store": "steam"
+      }
+    ],
+    "steam-2698460": [
+      {
+        "date": "2027-01-02",
+        "price": 3000,
+        "discount": 75,
+        "original_price": 12000,
+        "name": "Shift'n Slay",
         "store": "steam"
       }
     ],
@@ -116501,6 +118171,16 @@
         "store": "steam"
       }
     ],
+    "steam-2722360": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "Escape Memoirs: Safe House",
+        "store": "steam"
+      }
+    ],
     "steam-2722610": [
       {
         "date": "2027-01-01",
@@ -116521,6 +118201,16 @@
         "store": "steam"
       }
     ],
+    "steam-2723430": [
+      {
+        "date": "2027-01-02",
+        "price": 15750,
+        "discount": 25,
+        "original_price": 21000,
+        "name": "inKONBINI: One Store. Many Stories",
+        "store": "steam"
+      }
+    ],
     "steam-2725090": [
       {
         "date": "2026-12-31",
@@ -116528,6 +118218,16 @@
         "discount": 20,
         "original_price": 2300,
         "name": "HER TREES : THE PUZZLE HOUSE",
+        "store": "steam"
+      }
+    ],
+    "steam-272510": [
+      {
+        "date": "2027-01-02",
+        "price": 10560,
+        "discount": 67,
+        "original_price": 32000,
+        "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM Revolution",
         "store": "steam"
       }
     ],
@@ -116971,6 +118671,16 @@
         "store": "steam"
       }
     ],
+    "steam-2748830": [
+      {
+        "date": "2027-01-02",
+        "price": 12900,
+        "discount": 40,
+        "original_price": 21500,
+        "name": "たねつみの歌",
+        "store": "steam"
+      }
+    ],
     "steam-2749000": [
       {
         "date": "2026-12-31",
@@ -117068,6 +118778,16 @@
         "discount": 65,
         "original_price": 42000,
         "name": "No Sleep For Kaname Date - From AI: THE SOMNIUM FILES",
+        "store": "steam"
+      }
+    ],
+    "steam-2752720": [
+      {
+        "date": "2027-01-02",
+        "price": 9900,
+        "discount": 40,
+        "original_price": 16500,
+        "name": "Dice Player One",
         "store": "steam"
       }
     ],
@@ -118151,6 +119871,16 @@
         "store": "steam"
       }
     ],
+    "steam-2817620": [
+      {
+        "date": "2027-01-02",
+        "price": 4900,
+        "discount": 65,
+        "original_price": 14000,
+        "name": "Machinika: Atlas",
+        "store": "steam"
+      }
+    ],
     "steam-2818450": [
       {
         "date": "2027-01-01",
@@ -118238,6 +119968,16 @@
         "discount": 50,
         "original_price": 16500,
         "name": "자인언트 슬레이어: 저승의 물결",
+        "store": "steam"
+      }
+    ],
+    "steam-2820940": [
+      {
+        "date": "2027-01-02",
+        "price": 3300,
+        "discount": 70,
+        "original_price": 11000,
+        "name": "Minako: Beloved Wife in the Countryside",
         "store": "steam"
       }
     ],
@@ -118421,6 +120161,16 @@
         "store": "steam"
       }
     ],
+    "steam-2826800": [
+      {
+        "date": "2027-01-02",
+        "price": 4400,
+        "discount": 60,
+        "original_price": 11000,
+        "name": "Amanda the Adventurer 2",
+        "store": "steam"
+      }
+    ],
     "steam-2827200": [
       {
         "date": "2026-12-31",
@@ -118458,6 +120208,26 @@
         "discount": 65,
         "original_price": 36500,
         "name": "The Relic: First Guardian",
+        "store": "steam"
+      }
+    ],
+    "steam-2827860": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 50,
+        "original_price": 16500,
+        "name": "꽃의 새벽",
+        "store": "steam"
+      }
+    ],
+    "steam-2827960": [
+      {
+        "date": "2027-01-02",
+        "price": 10720,
+        "discount": 60,
+        "original_price": 26000,
+        "name": "House Builder 2: Casual Construction",
         "store": "steam"
       }
     ],
@@ -118601,6 +120371,16 @@
         "store": "steam"
       }
     ],
+    "steam-283680": [
+      {
+        "date": "2027-01-02",
+        "price": 4100,
+        "discount": 80,
+        "original_price": 20500,
+        "name": "Astebreed: Definitive Edition",
+        "store": "steam"
+      }
+    ],
     "steam-2836860": [
       {
         "date": "2026-12-31",
@@ -118618,6 +120398,16 @@
         "discount": 20,
         "original_price": 10500,
         "name": "Drunken Rogue",
+        "store": "steam"
+      }
+    ],
+    "steam-283820": [
+      {
+        "date": "2027-01-02",
+        "price": 4450,
+        "discount": 50,
+        "original_price": 8900,
+        "name": "KAMUI",
         "store": "steam"
       }
     ],
@@ -118698,6 +120488,16 @@
         "discount": 25,
         "original_price": 11000,
         "name": "尸姬之梦",
+        "store": "steam"
+      }
+    ],
+    "steam-2843190": [
+      {
+        "date": "2027-01-02",
+        "price": 6600,
+        "discount": 60,
+        "original_price": 16500,
+        "name": "Camper Van: Make it Home",
         "store": "steam"
       }
     ],
@@ -118828,6 +120628,16 @@
         "discount": 65,
         "original_price": 32000,
         "name": "Kanon",
+        "store": "steam"
+      }
+    ],
+    "steam-2851150": [
+      {
+        "date": "2027-01-02",
+        "price": 5370,
+        "discount": 75,
+        "original_price": 21500,
+        "name": "Tomba! Special Edition",
         "store": "steam"
       }
     ],
@@ -119261,6 +121071,16 @@
         "store": "steam"
       }
     ],
+    "steam-2871980": [
+      {
+        "date": "2027-01-02",
+        "price": 3360,
+        "discount": 40,
+        "original_price": 5600,
+        "name": "Fearbonding",
+        "store": "steam"
+      }
+    ],
     "steam-2872750": [
       {
         "date": "2026-12-31",
@@ -119308,6 +121128,16 @@
         "discount": 52,
         "original_price": 42500,
         "name": "Global Rescue",
+        "store": "steam"
+      }
+    ],
+    "steam-2873750": [
+      {
+        "date": "2027-01-02",
+        "price": 9900,
+        "discount": 10,
+        "original_price": 11000,
+        "name": "Pool of Madness",
         "store": "steam"
       }
     ],
@@ -119581,6 +121411,16 @@
         "store": "steam"
       }
     ],
+    "steam-2887690": [
+      {
+        "date": "2027-01-02",
+        "price": 4450,
+        "discount": 50,
+        "original_price": 8900,
+        "name": "Cheese Moon",
+        "store": "steam"
+      }
+    ],
     "steam-2889980": [
       {
         "date": "2027-01-01",
@@ -119638,6 +121478,16 @@
         "discount": 60,
         "original_price": 37500,
         "name": "Riviera: The Promised Land",
+        "store": "steam"
+      }
+    ],
+    "steam-289130": [
+      {
+        "date": "2027-01-02",
+        "price": 8070,
+        "discount": 75,
+        "original_price": 32300,
+        "name": "ENDLESS Legend™",
         "store": "steam"
       }
     ],
@@ -119801,6 +121651,16 @@
         "store": "steam"
       }
     ],
+    "steam-2898270": [
+      {
+        "date": "2027-01-02",
+        "price": 7700,
+        "discount": 30,
+        "original_price": 11000,
+        "name": "Casino Simulator",
+        "store": "steam"
+      }
+    ],
     "steam-289950": [
       {
         "date": "2027-01-01",
@@ -119958,6 +121818,16 @@
         "discount": 10,
         "original_price": 8470,
         "name": "Hokko Spaces",
+        "store": "steam"
+      }
+    ],
+    "steam-2908050": [
+      {
+        "date": "2027-01-02",
+        "price": 3920,
+        "discount": 30,
+        "original_price": 5600,
+        "name": "Catto's Post Office",
         "store": "steam"
       }
     ],
@@ -120121,6 +121991,16 @@
         "store": "steam"
       }
     ],
+    "steam-2917350": [
+      {
+        "date": "2027-01-02",
+        "price": 4450,
+        "discount": 50,
+        "original_price": 8900,
+        "name": "Spin Hero",
+        "store": "steam"
+      }
+    ],
     "steam-2917740": [
       {
         "date": "2026-12-31",
@@ -120158,6 +122038,16 @@
         "discount": 50,
         "original_price": 2300,
         "name": "ChopChop",
+        "store": "steam"
+      }
+    ],
+    "steam-2918500": [
+      {
+        "date": "2027-01-02",
+        "price": 7230,
+        "discount": 27,
+        "original_price": 9900,
+        "name": "Cozy Island",
         "store": "steam"
       }
     ],
@@ -120301,6 +122191,16 @@
         "store": "steam"
       }
     ],
+    "steam-2925970": [
+      {
+        "date": "2027-01-02",
+        "price": 4400,
+        "discount": 60,
+        "original_price": 11000,
+        "name": "명당 건설 주식회사",
+        "store": "steam"
+      }
+    ],
     "steam-2926900": [
       {
         "date": "2027-01-02",
@@ -120318,6 +122218,16 @@
         "discount": 75,
         "original_price": 83900,
         "name": "Call of Duty®: Infinite Warfare",
+        "store": "steam"
+      }
+    ],
+    "steam-2927700": [
+      {
+        "date": "2027-01-02",
+        "price": 8450,
+        "discount": 35,
+        "original_price": 13000,
+        "name": "Fight Life: Vanguard",
         "store": "steam"
       }
     ],
@@ -120358,6 +122268,16 @@
         "discount": 90,
         "original_price": 37000,
         "name": "Deponia: The Complete Journey",
+        "store": "steam"
+      }
+    ],
+    "steam-2929170": [
+      {
+        "date": "2027-01-02",
+        "price": 13600,
+        "discount": 60,
+        "original_price": 34000,
+        "name": "NEW MONOPOLY®",
         "store": "steam"
       }
     ],
@@ -120551,6 +122471,16 @@
         "store": "steam"
       }
     ],
+    "steam-2939490": [
+      {
+        "date": "2027-01-02",
+        "price": 14100,
+        "discount": 70,
+        "original_price": 47000,
+        "name": "アパシー 鳴神学園七不思議",
+        "store": "steam"
+      }
+    ],
     "steam-2939790": [
       {
         "date": "2027-01-01",
@@ -120671,6 +122601,16 @@
         "store": "steam"
       }
     ],
+    "steam-2949580": [
+      {
+        "date": "2027-01-02",
+        "price": 9220,
+        "discount": 55,
+        "original_price": 20500,
+        "name": "유은은 구절이다",
+        "store": "steam"
+      }
+    ],
     "steam-2950340": [
       {
         "date": "2026-12-31",
@@ -120738,6 +122678,16 @@
         "discount": 75,
         "original_price": 12500,
         "name": "Arisen Force: HeroTest",
+        "store": "steam"
+      }
+    ],
+    "steam-2951890": [
+      {
+        "date": "2027-01-02",
+        "price": 2020,
+        "discount": 55,
+        "original_price": 4500,
+        "name": "The Cursed Tape",
         "store": "steam"
       }
     ],
@@ -120868,6 +122818,16 @@
         "discount": 50,
         "original_price": 63000,
         "name": "쥬라기 월드 에볼루션 3",
+        "store": "steam"
+      }
+    ],
+    "steam-2958970": [
+      {
+        "date": "2027-01-02",
+        "price": 14400,
+        "discount": 55,
+        "original_price": 32000,
+        "name": "The Thing: Remastered",
         "store": "steam"
       }
     ],
@@ -121081,6 +123041,16 @@
         "store": "steam"
       }
     ],
+    "steam-297120": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 80,
+        "original_price": 11000,
+        "name": "Heavy Bullets",
+        "store": "steam"
+      }
+    ],
     "steam-297130": [
       {
         "date": "2026-12-31",
@@ -121141,6 +123111,16 @@
         "store": "steam"
       }
     ],
+    "steam-2974060": [
+      {
+        "date": "2027-01-02",
+        "price": 2020,
+        "discount": 55,
+        "original_price": 4500,
+        "name": "[REC] Paroxysm",
+        "store": "steam"
+      }
+    ],
     "steam-2975950": [
       {
         "date": "2026-12-31",
@@ -121188,6 +123168,16 @@
         "discount": 25,
         "original_price": 33000,
         "name": "The Guild 1 Remake: Europa 1410",
+        "store": "steam"
+      }
+    ],
+    "steam-297750": [
+      {
+        "date": "2027-01-02",
+        "price": 8400,
+        "discount": 80,
+        "original_price": 42000,
+        "name": "Close Combat - Gateway to Caen",
         "store": "steam"
       }
     ],
@@ -121398,6 +123388,16 @@
         "discount": 50,
         "original_price": 9900,
         "name": "엉망진창 Chapter:蟠",
+        "store": "steam"
+      }
+    ],
+    "steam-2988490": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 45,
+        "original_price": 15000,
+        "name": "神殺しの蒼銀",
         "store": "steam"
       }
     ],
@@ -121771,6 +123771,16 @@
         "store": "steam"
       }
     ],
+    "steam-3009920": [
+      {
+        "date": "2027-01-02",
+        "price": 1750,
+        "discount": 90,
+        "original_price": 17500,
+        "name": "Cook For Love",
+        "store": "steam"
+      }
+    ],
     "steam-3010070": [
       {
         "date": "2026-12-31",
@@ -122011,6 +124021,16 @@
         "store": "steam"
       }
     ],
+    "steam-3019800": [
+      {
+        "date": "2027-01-02",
+        "price": 2520,
+        "discount": 55,
+        "original_price": 5600,
+        "name": "Amber Alert",
+        "store": "steam"
+      }
+    ],
     "steam-3020": [
       {
         "date": "2027-01-01",
@@ -122171,6 +124191,16 @@
         "store": "steam"
       }
     ],
+    "steam-3028730": [
+      {
+        "date": "2027-01-02",
+        "price": 1950,
+        "discount": 50,
+        "original_price": 3900,
+        "name": "사랑, 인터넷, 살인 마법",
+        "store": "steam"
+      }
+    ],
     "steam-3029180": [
       {
         "date": "2027-01-01",
@@ -122248,6 +124278,16 @@
         "discount": 35,
         "original_price": 27000,
         "name": "The House in Fata Morgana",
+        "store": "steam"
+      }
+    ],
+    "steam-3034070": [
+      {
+        "date": "2027-01-02",
+        "price": 4950,
+        "discount": 70,
+        "original_price": 16500,
+        "name": "Spy Drops",
         "store": "steam"
       }
     ],
@@ -122671,6 +124711,16 @@
         "store": "steam"
       }
     ],
+    "steam-3061390": [
+      {
+        "date": "2027-01-02",
+        "price": 5770,
+        "discount": 45,
+        "original_price": 10500,
+        "name": "Inkwellers",
+        "store": "steam"
+      }
+    ],
     "steam-3061810": [
       {
         "date": "2026-12-31",
@@ -122751,6 +124801,16 @@
         "store": "steam"
       }
     ],
+    "steam-3066510": [
+      {
+        "date": "2027-01-02",
+        "price": 1560,
+        "discount": 80,
+        "original_price": 7800,
+        "name": "Home_0",
+        "store": "steam"
+      }
+    ],
     "steam-3066570": [
       {
         "date": "2026-12-31",
@@ -122788,6 +124848,16 @@
         "discount": 20,
         "original_price": 5500,
         "name": "Crusader: No Remorse™",
+        "store": "steam"
+      }
+    ],
+    "steam-3067110": [
+      {
+        "date": "2027-01-02",
+        "price": 4400,
+        "discount": 20,
+        "original_price": 5500,
+        "name": "Strike Commander™",
         "store": "steam"
       }
     ],
@@ -122901,6 +124971,16 @@
         "store": "steam"
       }
     ],
+    "steam-3069050": [
+      {
+        "date": "2027-01-02",
+        "price": 13500,
+        "discount": 25,
+        "original_price": 18000,
+        "name": "Serpent's Gaze",
+        "store": "steam"
+      }
+    ],
     "steam-3069120": [
       {
         "date": "2026-12-31",
@@ -122908,6 +124988,16 @@
         "discount": 20,
         "original_price": 17400,
         "name": "러브커스: 사랑이 아니면 죽음뿐",
+        "store": "steam"
+      }
+    ],
+    "steam-3069630": [
+      {
+        "date": "2027-01-02",
+        "price": 20250,
+        "discount": 25,
+        "original_price": 27000,
+        "name": "Galaxy Princess Zorana",
         "store": "steam"
       }
     ],
@@ -123371,6 +125461,16 @@
         "store": "steam"
       }
     ],
+    "steam-3097510": [
+      {
+        "date": "2027-01-02",
+        "price": 10200,
+        "discount": 40,
+        "original_price": 17000,
+        "name": "현상금 난투: 일급 수배",
+        "store": "steam"
+      }
+    ],
     "steam-3097560": [
       {
         "date": "2026-12-31",
@@ -123378,6 +125478,16 @@
         "discount": 50,
         "original_price": 7800,
         "name": "Liar's Bar",
+        "store": "steam"
+      }
+    ],
+    "steam-3098070": [
+      {
+        "date": "2027-01-02",
+        "price": 6750,
+        "discount": 50,
+        "original_price": 13500,
+        "name": "Cinema Simulator 2027",
         "store": "steam"
       }
     ],
@@ -123521,6 +125631,16 @@
         "store": "steam"
       }
     ],
+    "steam-3104970": [
+      {
+        "date": "2027-01-02",
+        "price": 7700,
+        "discount": 30,
+        "original_price": 11000,
+        "name": "Backyard Baseball '01",
+        "store": "steam"
+      }
+    ],
     "steam-310510": [
       {
         "date": "2026-12-31",
@@ -123548,6 +125668,16 @@
         "discount": 35,
         "original_price": 3400,
         "name": "Nodebuster",
+        "store": "steam"
+      }
+    ],
+    "steam-3107880": [
+      {
+        "date": "2027-01-02",
+        "price": 1460,
+        "discount": 74,
+        "original_price": 5600,
+        "name": "Gnomes and Knights",
         "store": "steam"
       }
     ],
@@ -123618,6 +125748,16 @@
         "discount": 15,
         "original_price": 26500,
         "name": "Alabaster Dawn",
+        "store": "steam"
+      }
+    ],
+    "steam-3111080": [
+      {
+        "date": "2027-01-02",
+        "price": 7700,
+        "discount": 30,
+        "original_price": 11000,
+        "name": "Secret Agent Wizard Boy",
         "store": "steam"
       }
     ],
@@ -123718,6 +125858,16 @@
         "discount": 25,
         "original_price": 31000,
         "name": "Town to City",
+        "store": "steam"
+      }
+    ],
+    "steam-3115240": [
+      {
+        "date": "2027-01-02",
+        "price": 8450,
+        "discount": 35,
+        "original_price": 13000,
+        "name": "Alchemist: Journey of the Soul",
         "store": "steam"
       }
     ],
@@ -124331,6 +126481,16 @@
         "store": "steam"
       }
     ],
+    "steam-314660": [
+      {
+        "date": "2027-01-02",
+        "price": 6970,
+        "discount": 66,
+        "original_price": 20500,
+        "name": "Oddworld: New 'n' Tasty",
+        "store": "steam"
+      }
+    ],
     "steam-3146610": [
       {
         "date": "2027-01-01",
@@ -124338,6 +126498,16 @@
         "discount": 30,
         "original_price": 6700,
         "name": "Spiritual Bond ～Breaking the curse, Intertwining fates～",
+        "store": "steam"
+      }
+    ],
+    "steam-3147870": [
+      {
+        "date": "2027-01-02",
+        "price": 2020,
+        "discount": 55,
+        "original_price": 4500,
+        "name": "In My Head",
         "store": "steam"
       }
     ],
@@ -124701,6 +126871,16 @@
         "store": "steam"
       }
     ],
+    "steam-3170490": [
+      {
+        "date": "2027-01-02",
+        "price": 10070,
+        "discount": 35,
+        "original_price": 15500,
+        "name": "캣미이프유캔",
+        "store": "steam"
+      }
+    ],
     "steam-3170540": [
       {
         "date": "2026-12-31",
@@ -124808,6 +126988,16 @@
         "discount": 67,
         "original_price": 29800,
         "name": "무쌍: 어비스",
+        "store": "steam"
+      }
+    ],
+    "steam-3179350": [
+      {
+        "date": "2027-01-02",
+        "price": 5440,
+        "discount": 67,
+        "original_price": 16500,
+        "name": "Long Drive North: 협동 RV 시뮬레이터",
         "store": "steam"
       }
     ],
@@ -125691,6 +127881,16 @@
         "store": "steam"
       }
     ],
+    "steam-3226060": [
+      {
+        "date": "2027-01-02",
+        "price": 11700,
+        "discount": 10,
+        "original_price": 13000,
+        "name": "梦境回响 DreamEcho",
+        "store": "steam"
+      }
+    ],
     "steam-3226530": [
       {
         "date": "2026-12-31",
@@ -125698,6 +127898,16 @@
         "discount": 40,
         "original_price": 18500,
         "name": "Tower Dominion",
+        "store": "steam"
+      }
+    ],
+    "steam-3226870": [
+      {
+        "date": "2027-01-02",
+        "price": 11600,
+        "discount": 20,
+        "original_price": 14500,
+        "name": "The Demon Lord's Daughter and the Tower of Seals",
         "store": "steam"
       }
     ],
@@ -125888,6 +128098,16 @@
         "discount": 50,
         "original_price": 21500,
         "name": "Night Shift Nurses",
+        "store": "steam"
+      }
+    ],
+    "steam-3239650": [
+      {
+        "date": "2027-01-02",
+        "price": 11760,
+        "discount": 60,
+        "original_price": 29400,
+        "name": "Garfield Kart 2 - All You Can Drift",
         "store": "steam"
       }
     ],
@@ -126098,6 +128318,16 @@
         "discount": 45,
         "original_price": 44000,
         "name": "그림 가디언즈 서번트 오브 더 다크",
+        "store": "steam"
+      }
+    ],
+    "steam-3253690": [
+      {
+        "date": "2027-01-02",
+        "price": 25600,
+        "discount": 20,
+        "original_price": 32000,
+        "name": "Castle of Shikigami 3",
         "store": "steam"
       }
     ],
@@ -126338,6 +128568,16 @@
         "discount": 20,
         "original_price": 16000,
         "name": "Shroom and Gloom",
+        "store": "steam"
+      }
+    ],
+    "steam-3272170": [
+      {
+        "date": "2027-01-02",
+        "price": 3900,
+        "discount": 50,
+        "original_price": 7800,
+        "name": "Face of Another",
         "store": "steam"
       }
     ],
@@ -126621,6 +128861,16 @@
         "store": "steam"
       }
     ],
+    "steam-3288460": [
+      {
+        "date": "2027-01-02",
+        "price": 6750,
+        "discount": 50,
+        "original_price": 13500,
+        "name": "Rolling Star",
+        "store": "steam"
+      }
+    ],
     "steam-3288510": [
       {
         "date": "2027-01-02",
@@ -126861,6 +129111,16 @@
         "store": "steam"
       }
     ],
+    "steam-3302080": [
+      {
+        "date": "2027-01-02",
+        "price": 12600,
+        "discount": 40,
+        "original_price": 21000,
+        "name": "Effulgence RPG",
+        "store": "steam"
+      }
+    ],
     "steam-3303780": [
       {
         "date": "2027-01-01",
@@ -126938,6 +129198,16 @@
         "discount": 80,
         "original_price": 4400,
         "name": "Chef Gecko",
+        "store": "steam"
+      }
+    ],
+    "steam-3308150": [
+      {
+        "date": "2027-01-02",
+        "price": 3500,
+        "discount": 30,
+        "original_price": 5000,
+        "name": "Handstand Hank",
         "store": "steam"
       }
     ],
@@ -127121,6 +129391,26 @@
         "store": "steam"
       }
     ],
+    "steam-3315600": [
+      {
+        "date": "2027-01-02",
+        "price": 3000,
+        "discount": 40,
+        "original_price": 5000,
+        "name": "Party Party Time 3",
+        "store": "steam"
+      }
+    ],
+    "steam-331600": [
+      {
+        "date": "2027-01-02",
+        "price": 4320,
+        "discount": 90,
+        "original_price": 43200,
+        "name": "One Piece Pirate Warriors 3",
+        "store": "steam"
+      }
+    ],
     "steam-3316620": [
       {
         "date": "2027-01-01",
@@ -127241,6 +129531,16 @@
         "store": "steam"
       }
     ],
+    "steam-3320840": [
+      {
+        "date": "2027-01-02",
+        "price": 3900,
+        "discount": 50,
+        "original_price": 7800,
+        "name": "오딜: 검은 오리 이야기",
+        "store": "steam"
+      }
+    ],
     "steam-3320980": [
       {
         "date": "2027-01-01",
@@ -127308,6 +129608,26 @@
         "discount": 25,
         "original_price": 27000,
         "name": "Tatsujin Extreme",
+        "store": "steam"
+      }
+    ],
+    "steam-3323850": [
+      {
+        "date": "2027-01-02",
+        "price": 8050,
+        "discount": 50,
+        "original_price": 16100,
+        "name": "Blippo+",
+        "store": "steam"
+      }
+    ],
+    "steam-3324320": [
+      {
+        "date": "2027-01-02",
+        "price": 6930,
+        "discount": 30,
+        "original_price": 9900,
+        "name": "MYRIAD DEATH",
         "store": "steam"
       }
     ],
@@ -127551,6 +129871,16 @@
         "store": "steam"
       }
     ],
+    "steam-3337180": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "Tiny Isle",
+        "store": "steam"
+      }
+    ],
     "steam-3337380": [
       {
         "date": "2026-12-31",
@@ -127631,6 +129961,16 @@
         "store": "steam"
       }
     ],
+    "steam-3341000": [
+      {
+        "date": "2027-01-02",
+        "price": 3950,
+        "discount": 30,
+        "original_price": 5650,
+        "name": "Thick As Thieves",
+        "store": "steam"
+      }
+    ],
     "steam-3341420": [
       {
         "date": "2026-12-31",
@@ -127658,6 +129998,26 @@
         "discount": 50,
         "original_price": 5500,
         "name": "Town of Salem",
+        "store": "steam"
+      }
+    ],
+    "steam-3342650": [
+      {
+        "date": "2027-01-02",
+        "price": 2520,
+        "discount": 55,
+        "original_price": 5600,
+        "name": "From The Past",
+        "store": "steam"
+      }
+    ],
+    "steam-3342800": [
+      {
+        "date": "2027-01-02",
+        "price": 9800,
+        "discount": 30,
+        "original_price": 14000,
+        "name": "代筆屋ワールドワード",
         "store": "steam"
       }
     ],
@@ -127711,6 +130071,16 @@
         "store": "steam"
       }
     ],
+    "steam-3351330": [
+      {
+        "date": "2027-01-02",
+        "price": 4290,
+        "discount": 45,
+        "original_price": 7800,
+        "name": "Clown Is Hungry",
+        "store": "steam"
+      }
+    ],
     "steam-3354220": [
       {
         "date": "2026-12-31",
@@ -127738,6 +130108,16 @@
         "discount": 40,
         "original_price": 16500,
         "name": "Bank Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-335620": [
+      {
+        "date": "2027-01-02",
+        "price": 5770,
+        "discount": 65,
+        "original_price": 16500,
+        "name": "Star Traders: Frontiers",
         "store": "steam"
       }
     ],
@@ -127798,6 +130178,16 @@
         "discount": 50,
         "original_price": 9900,
         "name": "바알의 갓템",
+        "store": "steam"
+      }
+    ],
+    "steam-3358340": [
+      {
+        "date": "2027-01-02",
+        "price": 7350,
+        "discount": 30,
+        "original_price": 10500,
+        "name": "Witchveil",
         "store": "steam"
       }
     ],
@@ -128351,6 +130741,16 @@
         "store": "steam"
       }
     ],
+    "steam-3384190": [
+      {
+        "date": "2027-01-02",
+        "price": 4690,
+        "discount": 30,
+        "original_price": 6700,
+        "name": "TrickShot Simulator",
+        "store": "steam"
+      }
+    ],
     "steam-3385670": [
       {
         "date": "2027-01-01",
@@ -128431,6 +130831,16 @@
         "store": "steam"
       }
     ],
+    "steam-339130": [
+      {
+        "date": "2027-01-02",
+        "price": 3150,
+        "discount": 70,
+        "original_price": 10500,
+        "name": "Morningstar: Descent to Deadrock",
+        "store": "steam"
+      }
+    ],
     "steam-3391500": [
       {
         "date": "2027-01-01",
@@ -128508,6 +130918,16 @@
         "discount": 40,
         "original_price": 16000,
         "name": "Ramen Shop Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-3394770": [
+      {
+        "date": "2027-01-02",
+        "price": 7420,
+        "discount": 25,
+        "original_price": 9900,
+        "name": "Menherarium: Deadly Dice",
         "store": "steam"
       }
     ],
@@ -128781,6 +131201,16 @@
         "store": "steam"
       }
     ],
+    "steam-3406620": [
+      {
+        "date": "2027-01-02",
+        "price": 25770,
+        "discount": 70,
+        "original_price": 85900,
+        "name": "VARLET",
+        "store": "steam"
+      }
+    ],
     "steam-3406810": [
       {
         "date": "2027-01-01",
@@ -128971,6 +131401,16 @@
         "store": "steam"
       }
     ],
+    "steam-3416690": [
+      {
+        "date": "2027-01-02",
+        "price": 2800,
+        "discount": 50,
+        "original_price": 5600,
+        "name": "Tales Beyond The Tomb - The Last Vigil",
+        "store": "steam"
+      }
+    ],
     "steam-3417120": [
       {
         "date": "2026-12-31",
@@ -129091,6 +131531,16 @@
         "store": "steam"
       }
     ],
+    "steam-3419810": [
+      {
+        "date": "2027-01-02",
+        "price": 15050,
+        "discount": 30,
+        "original_price": 21500,
+        "name": "はじめるセカイの理想論 -goodbye world index",
+        "store": "steam"
+      }
+    ],
     "steam-3419910": [
       {
         "date": "2026-12-31",
@@ -129138,6 +131588,16 @@
         "discount": 91,
         "original_price": 10000,
         "name": "방치형 던전: 천층의 모험",
+        "store": "steam"
+      }
+    ],
+    "steam-342560": [
+      {
+        "date": "2027-01-02",
+        "price": 10800,
+        "discount": 60,
+        "original_price": 27000,
+        "name": "Airships: Conquer the Skies",
         "store": "steam"
       }
     ],
@@ -129208,6 +131668,16 @@
         "discount": 20,
         "original_price": 8700,
         "name": "Slow Roads",
+        "store": "steam"
+      }
+    ],
+    "steam-3431930": [
+      {
+        "date": "2027-01-02",
+        "price": 1810,
+        "discount": 73,
+        "original_price": 6700,
+        "name": "Sector 404",
         "store": "steam"
       }
     ],
@@ -129641,6 +132111,16 @@
         "store": "steam"
       }
     ],
+    "steam-3453530": [
+      {
+        "date": "2027-01-02",
+        "price": 5800,
+        "discount": 42,
+        "original_price": 10000,
+        "name": "Coffie Simulator",
+        "store": "steam"
+      }
+    ],
     "steam-3453910": [
       {
         "date": "2026-12-31",
@@ -129738,6 +132218,16 @@
         "discount": 60,
         "original_price": 7800,
         "name": "바위를 부수다 | Rock Crusher",
+        "store": "steam"
+      }
+    ],
+    "steam-3458620": [
+      {
+        "date": "2027-01-02",
+        "price": 4480,
+        "discount": 20,
+        "original_price": 5600,
+        "name": "轮回修仙传",
         "store": "steam"
       }
     ],
@@ -129851,6 +132341,16 @@
         "store": "steam"
       }
     ],
+    "steam-3470170": [
+      {
+        "date": "2027-01-02",
+        "price": 8800,
+        "discount": 20,
+        "original_price": 11000,
+        "name": "Queens Casino",
+        "store": "steam"
+      }
+    ],
     "steam-3470610": [
       {
         "date": "2027-01-01",
@@ -129908,6 +132408,16 @@
         "discount": 15,
         "original_price": 3300,
         "name": "Family Manners",
+        "store": "steam"
+      }
+    ],
+    "steam-3474700": [
+      {
+        "date": "2027-01-02",
+        "price": 7250,
+        "discount": 50,
+        "original_price": 14500,
+        "name": "Plant Nursery Simulator",
         "store": "steam"
       }
     ],
@@ -130851,6 +133361,16 @@
         "store": "steam"
       }
     ],
+    "steam-3543040": [
+      {
+        "date": "2027-01-02",
+        "price": 10150,
+        "discount": 30,
+        "original_price": 14500,
+        "name": "明末：伐定天下",
+        "store": "steam"
+      }
+    ],
     "steam-354380": [
       {
         "date": "2026-12-31",
@@ -130908,6 +133428,16 @@
         "discount": 20,
         "original_price": 8700,
         "name": "Worming from Home",
+        "store": "steam"
+      }
+    ],
+    "steam-3547790": [
+      {
+        "date": "2027-01-02",
+        "price": 1490,
+        "discount": 35,
+        "original_price": 2300,
+        "name": "내 아내",
         "store": "steam"
       }
     ],
@@ -131178,6 +133708,16 @@
         "discount": 50,
         "original_price": 9900,
         "name": "러브 호스피탈",
+        "store": "steam"
+      }
+    ],
+    "steam-3561740": [
+      {
+        "date": "2027-01-02",
+        "price": 15750,
+        "discount": 25,
+        "original_price": 21000,
+        "name": "탐정 셜록: 섀도 스토커",
         "store": "steam"
       }
     ],
@@ -132101,6 +134641,16 @@
         "store": "steam"
       }
     ],
+    "steam-3609320": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 25,
+        "original_price": 11000,
+        "name": "Bombun",
+        "store": "steam"
+      }
+    ],
     "steam-3609750": [
       {
         "date": "2026-12-31",
@@ -132148,6 +134698,16 @@
         "discount": 58,
         "original_price": 22300,
         "name": "Star Ores Inc.",
+        "store": "steam"
+      }
+    ],
+    "steam-3613960": [
+      {
+        "date": "2027-01-02",
+        "price": 6430,
+        "discount": 35,
+        "original_price": 9900,
+        "name": "Resort Island Simulator",
         "store": "steam"
       }
     ],
@@ -132421,6 +134981,16 @@
         "store": "steam"
       }
     ],
+    "steam-3633250": [
+      {
+        "date": "2027-01-02",
+        "price": 9450,
+        "discount": 30,
+        "original_price": 13500,
+        "name": "이토 준지: 매니악‧끝나지 않는 감옥",
+        "store": "steam"
+      }
+    ],
     "steam-3633450": [
       {
         "date": "2026-12-31",
@@ -132458,6 +135028,16 @@
         "discount": 42,
         "original_price": 16500,
         "name": "RogueDiceR",
+        "store": "steam"
+      }
+    ],
+    "steam-3636620": [
+      {
+        "date": "2027-01-02",
+        "price": 9420,
+        "discount": 35,
+        "original_price": 14500,
+        "name": "The Last Case of John Morley",
         "store": "steam"
       }
     ],
@@ -132571,6 +135151,16 @@
         "store": "steam"
       }
     ],
+    "steam-3646020": [
+      {
+        "date": "2027-01-02",
+        "price": 3270,
+        "discount": 50,
+        "original_price": 6550,
+        "name": "Ultimate Drummer",
+        "store": "steam"
+      }
+    ],
     "steam-3647480": [
       {
         "date": "2027-01-01",
@@ -132618,6 +135208,16 @@
         "discount": 25,
         "original_price": 7800,
         "name": "3D 스티커: 힐링 스팟",
+        "store": "steam"
+      }
+    ],
+    "steam-3652460": [
+      {
+        "date": "2027-01-02",
+        "price": 14000,
+        "discount": 20,
+        "original_price": 17500,
+        "name": "G-MODEアーカイブス+ 真・女神転生-20XX",
         "store": "steam"
       }
     ],
@@ -132708,6 +135308,16 @@
         "discount": 25,
         "original_price": 10000,
         "name": "Runeveil",
+        "store": "steam"
+      }
+    ],
+    "steam-3657210": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "Amanda the Adventurer 3",
         "store": "steam"
       }
     ],
@@ -132951,6 +135561,26 @@
         "store": "steam"
       }
     ],
+    "steam-3672840": [
+      {
+        "date": "2027-01-02",
+        "price": 14700,
+        "discount": 30,
+        "original_price": 21000,
+        "name": "Joe & Mac Retro Collection",
+        "store": "steam"
+      }
+    ],
+    "steam-3673060": [
+      {
+        "date": "2027-01-02",
+        "price": 2800,
+        "discount": 30,
+        "original_price": 4000,
+        "name": "짐닭",
+        "store": "steam"
+      }
+    ],
     "steam-367450": [
       {
         "date": "2026-12-31",
@@ -132978,6 +135608,16 @@
         "discount": 50,
         "original_price": 16500,
         "name": "Hollow Knight",
+        "store": "steam"
+      }
+    ],
+    "steam-3675470": [
+      {
+        "date": "2027-01-02",
+        "price": 16120,
+        "discount": 25,
+        "original_price": 21500,
+        "name": "아쿠아리움은 춤추지 않아 스페셜 에디션",
         "store": "steam"
       }
     ],
@@ -133061,6 +135701,16 @@
         "store": "steam"
       }
     ],
+    "steam-368220": [
+      {
+        "date": "2027-01-02",
+        "price": 8400,
+        "discount": 80,
+        "original_price": 42000,
+        "name": "Close Combat - Panthers in the Fog",
+        "store": "steam"
+      }
+    ],
     "steam-3682360": [
       {
         "date": "2026-12-31",
@@ -133098,6 +135748,16 @@
         "discount": 50,
         "original_price": 11000,
         "name": "Her Story",
+        "store": "steam"
+      }
+    ],
+    "steam-3683770": [
+      {
+        "date": "2027-01-02",
+        "price": 12750,
+        "discount": 25,
+        "original_price": 17000,
+        "name": "Boba Cafe Simulator",
         "store": "steam"
       }
     ],
@@ -133308,6 +135968,16 @@
         "discount": 40,
         "original_price": 3900,
         "name": "스웜프 키퍼",
+        "store": "steam"
+      }
+    ],
+    "steam-3689520": [
+      {
+        "date": "2027-01-02",
+        "price": 2050,
+        "discount": 50,
+        "original_price": 4100,
+        "name": "Bioprototype",
         "store": "steam"
       }
     ],
@@ -133541,6 +136211,16 @@
         "store": "steam"
       }
     ],
+    "steam-3702140": [
+      {
+        "date": "2027-01-02",
+        "price": 5460,
+        "discount": 30,
+        "original_price": 7800,
+        "name": "총검사",
+        "store": "steam"
+      }
+    ],
     "steam-3702540": [
       {
         "date": "2026-12-31",
@@ -133618,6 +136298,16 @@
         "discount": 33,
         "original_price": 10950,
         "name": "마녀: 종말의 여행",
+        "store": "steam"
+      }
+    ],
+    "steam-3709650": [
+      {
+        "date": "2027-01-02",
+        "price": 5800,
+        "discount": 60,
+        "original_price": 14500,
+        "name": "百妖试禅心",
         "store": "steam"
       }
     ],
@@ -134111,6 +136801,16 @@
         "store": "steam"
       }
     ],
+    "steam-3744880": [
+      {
+        "date": "2027-01-02",
+        "price": 9370,
+        "discount": 25,
+        "original_price": 12500,
+        "name": "Yuri Blossom!",
+        "store": "steam"
+      }
+    ],
     "steam-3746950": [
       {
         "date": "2026-12-31",
@@ -134431,6 +137131,16 @@
         "store": "steam"
       }
     ],
+    "steam-3772240": [
+      {
+        "date": "2027-01-02",
+        "price": 4020,
+        "discount": 40,
+        "original_price": 6700,
+        "name": "Void Miner – Incremental Asteroids Roguelite",
+        "store": "steam"
+      }
+    ],
     "steam-3772330": [
       {
         "date": "2026-12-31",
@@ -134531,6 +137241,16 @@
         "store": "steam"
       }
     ],
+    "steam-3779570": [
+      {
+        "date": "2027-01-02",
+        "price": 13200,
+        "discount": 20,
+        "original_price": 16500,
+        "name": "Heavenly Island",
+        "store": "steam"
+      }
+    ],
     "steam-3779890": [
       {
         "date": "2027-01-01",
@@ -134628,6 +137348,16 @@
         "discount": 22,
         "original_price": 9900,
         "name": "The Narcotic Operation",
+        "store": "steam"
+      }
+    ],
+    "steam-3785640": [
+      {
+        "date": "2027-01-02",
+        "price": 15120,
+        "discount": 20,
+        "original_price": 18900,
+        "name": "Gentle Psycho :: Yan Side",
         "store": "steam"
       }
     ],
@@ -135131,6 +137861,16 @@
         "store": "steam"
       }
     ],
+    "steam-3823950": [
+      {
+        "date": "2027-01-02",
+        "price": 3640,
+        "discount": 35,
+        "original_price": 5600,
+        "name": "The Strange Lights",
+        "store": "steam"
+      }
+    ],
     "steam-3825390": [
       {
         "date": "2027-01-01",
@@ -135148,6 +137888,16 @@
         "discount": 70,
         "original_price": 10500,
         "name": "Storm Horse Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-3826670": [
+      {
+        "date": "2027-01-02",
+        "price": 10400,
+        "discount": 35,
+        "original_price": 16000,
+        "name": "Flipping is Hard",
         "store": "steam"
       }
     ],
@@ -135401,6 +138151,16 @@
         "store": "steam"
       }
     ],
+    "steam-3837380": [
+      {
+        "date": "2027-01-02",
+        "price": 25200,
+        "discount": 40,
+        "original_price": 42000,
+        "name": "마녀가미－The Witch of Luludidea－",
+        "store": "steam"
+      }
+    ],
     "steam-3838290": [
       {
         "date": "2027-01-01",
@@ -135641,6 +138401,16 @@
         "store": "steam"
       }
     ],
+    "steam-3848750": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 50,
+        "original_price": 4400,
+        "name": "Coincidences?",
+        "store": "steam"
+      }
+    ],
     "steam-3848900": [
       {
         "date": "2026-12-31",
@@ -135701,6 +138471,16 @@
         "store": "steam"
       }
     ],
+    "steam-3852060": [
+      {
+        "date": "2027-01-02",
+        "price": 10560,
+        "discount": 34,
+        "original_price": 16000,
+        "name": "Football Academy Manager",
+        "store": "steam"
+      }
+    ],
     "steam-3854020": [
       {
         "date": "2027-01-01",
@@ -135708,6 +138488,16 @@
         "discount": 85,
         "original_price": 5600,
         "name": "DACHA",
+        "store": "steam"
+      }
+    ],
+    "steam-3854410": [
+      {
+        "date": "2027-01-02",
+        "price": 2800,
+        "discount": 50,
+        "original_price": 5600,
+        "name": "ZahmahreL - Chapter 1",
         "store": "steam"
       }
     ],
@@ -135828,6 +138618,16 @@
         "discount": 25,
         "original_price": 17000,
         "name": "Otterly Lost",
+        "store": "steam"
+      }
+    ],
+    "steam-3861800": [
+      {
+        "date": "2027-01-02",
+        "price": 4690,
+        "discount": 30,
+        "original_price": 6700,
+        "name": "노이즈 캔슬러",
         "store": "steam"
       }
     ],
@@ -136071,6 +138871,16 @@
         "store": "steam"
       }
     ],
+    "steam-3883050": [
+      {
+        "date": "2027-01-02",
+        "price": 22400,
+        "discount": 20,
+        "original_price": 28000,
+        "name": "Monkeys!¡",
+        "store": "steam"
+      }
+    ],
     "steam-3883570": [
       {
         "date": "2026-12-31",
@@ -136301,6 +139111,16 @@
         "store": "steam"
       }
     ],
+    "steam-3902520": [
+      {
+        "date": "2027-01-02",
+        "price": 12370,
+        "discount": 25,
+        "original_price": 16500,
+        "name": "Ukrainian Warfare: Gostomel Heroes",
+        "store": "steam"
+      }
+    ],
     "steam-3902740": [
       {
         "date": "2026-12-31",
@@ -136481,6 +139301,16 @@
         "store": "steam"
       }
     ],
+    "steam-3915120": [
+      {
+        "date": "2027-01-02",
+        "price": 13300,
+        "discount": 30,
+        "original_price": 19000,
+        "name": "SENARA: The Sacrament",
+        "store": "steam"
+      }
+    ],
     "steam-3915140": [
       {
         "date": "2026-12-31",
@@ -136558,6 +139388,16 @@
         "discount": 30,
         "original_price": 6700,
         "name": "771: Smile and work",
+        "store": "steam"
+      }
+    ],
+    "steam-3916440": [
+      {
+        "date": "2027-01-02",
+        "price": 3430,
+        "discount": 30,
+        "original_price": 4900,
+        "name": "771",
         "store": "steam"
       }
     ],
@@ -137081,6 +139921,16 @@
         "store": "steam"
       }
     ],
+    "steam-3946750": [
+      {
+        "date": "2027-01-02",
+        "price": 9450,
+        "discount": 30,
+        "original_price": 13500,
+        "name": "Syrup 2: Candy Alchemy RPG",
+        "store": "steam"
+      }
+    ],
     "steam-3946830": [
       {
         "date": "2026-12-31",
@@ -137511,6 +140361,16 @@
         "store": "steam"
       }
     ],
+    "steam-397060": [
+      {
+        "date": "2027-01-02",
+        "price": 12900,
+        "discount": 40,
+        "original_price": 21500,
+        "name": "Faeria",
+        "store": "steam"
+      }
+    ],
     "steam-3971000": [
       {
         "date": "2026-12-31",
@@ -137901,6 +140761,26 @@
         "store": "steam"
       }
     ],
+    "steam-3990520": [
+      {
+        "date": "2027-01-02",
+        "price": 1700,
+        "discount": 50,
+        "original_price": 3400,
+        "name": "LEARNMOOR: Kids Academy",
+        "store": "steam"
+      }
+    ],
+    "steam-3990760": [
+      {
+        "date": "2027-01-02",
+        "price": 2800,
+        "discount": 50,
+        "original_price": 5600,
+        "name": "Too Well Hidden",
+        "store": "steam"
+      }
+    ],
     "steam-3990960": [
       {
         "date": "2026-12-31",
@@ -137988,6 +140868,16 @@
         "discount": 85,
         "original_price": 22800,
         "name": "Call of Cthulhu®",
+        "store": "steam"
+      }
+    ],
+    "steam-399890": [
+      {
+        "date": "2027-01-02",
+        "price": 2470,
+        "discount": 85,
+        "original_price": 16500,
+        "name": "The Secret Order 2: Masked Intent",
         "store": "steam"
       }
     ],
@@ -138561,6 +141451,16 @@
         "store": "steam"
       }
     ],
+    "steam-4041630": [
+      {
+        "date": "2027-01-02",
+        "price": 13200,
+        "discount": 20,
+        "original_price": 16500,
+        "name": "Scars of Summer: After",
+        "store": "steam"
+      }
+    ],
     "steam-404170": [
       {
         "date": "2027-01-01",
@@ -138718,6 +141618,16 @@
         "discount": 50,
         "original_price": 21500,
         "name": "쉿, 미녀는 촬영 중",
+        "store": "steam"
+      }
+    ],
+    "steam-4057940": [
+      {
+        "date": "2027-01-02",
+        "price": 7020,
+        "discount": 10,
+        "original_price": 7800,
+        "name": "看不见的我们",
         "store": "steam"
       }
     ],
@@ -139201,6 +142111,16 @@
         "store": "steam"
       }
     ],
+    "steam-4092670": [
+      {
+        "date": "2027-01-02",
+        "price": 2800,
+        "discount": 50,
+        "original_price": 5600,
+        "name": "Within of Static - Ashburg Rental",
+        "store": "steam"
+      }
+    ],
     "steam-4094120": [
       {
         "date": "2026-12-31",
@@ -139228,6 +142148,16 @@
         "discount": 40,
         "original_price": 22400,
         "name": "레이맨: 30주년 에디션",
+        "store": "steam"
+      }
+    ],
+    "steam-4095490": [
+      {
+        "date": "2027-01-02",
+        "price": 6300,
+        "discount": 30,
+        "original_price": 9000,
+        "name": "What's the Password?",
         "store": "steam"
       }
     ],
@@ -139628,6 +142558,16 @@
         "discount": 50,
         "original_price": 11000,
         "name": "Dragon Blaze",
+        "store": "steam"
+      }
+    ],
+    "steam-4124350": [
+      {
+        "date": "2027-01-02",
+        "price": 4480,
+        "discount": 20,
+        "original_price": 5600,
+        "name": "Excavator Simulator REMAKE",
         "store": "steam"
       }
     ],
@@ -140071,6 +143011,16 @@
         "store": "steam"
       }
     ],
+    "steam-4152490": [
+      {
+        "date": "2027-01-02",
+        "price": 4090,
+        "discount": 25,
+        "original_price": 5450,
+        "name": "Spy Drops Gaiden",
+        "store": "steam"
+      }
+    ],
     "steam-4152550": [
       {
         "date": "2026-12-31",
@@ -140401,6 +143351,16 @@
         "store": "steam"
       }
     ],
+    "steam-4171670": [
+      {
+        "date": "2027-01-02",
+        "price": 2620,
+        "discount": 60,
+        "original_price": 6550,
+        "name": "Veil of Mist",
+        "store": "steam"
+      }
+    ],
     "steam-4171800": [
       {
         "date": "2026-12-31",
@@ -140678,6 +143638,16 @@
         "discount": 45,
         "original_price": 8700,
         "name": "Shady job",
+        "store": "steam"
+      }
+    ],
+    "steam-4191130": [
+      {
+        "date": "2027-01-02",
+        "price": 7720,
+        "discount": 20,
+        "original_price": 9650,
+        "name": "Touhou Creator",
         "store": "steam"
       }
     ],
@@ -141308,6 +144278,16 @@
         "discount": 85,
         "original_price": 21500,
         "name": "Project Highrise",
+        "store": "steam"
+      }
+    ],
+    "steam-4236450": [
+      {
+        "date": "2027-01-02",
+        "price": 9100,
+        "discount": 35,
+        "original_price": 14000,
+        "name": "Tattoo Shop Simulator",
         "store": "steam"
       }
     ],
@@ -142001,6 +144981,16 @@
         "store": "steam"
       }
     ],
+    "steam-42850": [
+      {
+        "date": "2027-01-02",
+        "price": 2750,
+        "discount": 75,
+        "original_price": 11000,
+        "name": "Arsenal of Democracy: A Hearts of Iron Game",
+        "store": "steam"
+      }
+    ],
     "steam-4285110": [
       {
         "date": "2026-12-31",
@@ -142098,6 +145088,16 @@
         "discount": 25,
         "original_price": 3300,
         "name": "POOL LOOP",
+        "store": "steam"
+      }
+    ],
+    "steam-4289410": [
+      {
+        "date": "2027-01-02",
+        "price": 4360,
+        "discount": 20,
+        "original_price": 5450,
+        "name": "BuGarden",
         "store": "steam"
       }
     ],
@@ -142231,6 +145231,16 @@
         "store": "steam"
       }
     ],
+    "steam-429610": [
+      {
+        "date": "2027-01-02",
+        "price": 2470,
+        "discount": 85,
+        "original_price": 16500,
+        "name": "The Emerald Maiden: Symphony of Dreams",
+        "store": "steam"
+      }
+    ],
     "steam-4297050": [
       {
         "date": "2026-12-31",
@@ -142298,6 +145308,16 @@
         "discount": 60,
         "original_price": 5600,
         "name": "Pyromaniac",
+        "store": "steam"
+      }
+    ],
+    "steam-4303660": [
+      {
+        "date": "2027-01-02",
+        "price": 4200,
+        "discount": 25,
+        "original_price": 5600,
+        "name": "Wartide",
         "store": "steam"
       }
     ],
@@ -142891,6 +145911,16 @@
         "store": "steam"
       }
     ],
+    "steam-4358030": [
+      {
+        "date": "2027-01-02",
+        "price": 40780,
+        "discount": 50,
+        "original_price": 81550,
+        "name": "Scream - Steam Edition -",
+        "store": "steam"
+      }
+    ],
     "steam-4358310": [
       {
         "date": "2026-12-31",
@@ -143098,6 +146128,16 @@
         "discount": 25,
         "original_price": 9900,
         "name": "Gargadusa's Tower",
+        "store": "steam"
+      }
+    ],
+    "steam-437900": [
+      {
+        "date": "2027-01-02",
+        "price": 5240,
+        "discount": 20,
+        "original_price": 6550,
+        "name": "Party Jousting",
         "store": "steam"
       }
     ],
@@ -143791,6 +146831,16 @@
         "store": "steam"
       }
     ],
+    "steam-4453830": [
+      {
+        "date": "2027-01-02",
+        "price": 5200,
+        "discount": 20,
+        "original_price": 6500,
+        "name": "채널 453 -Channel 453",
+        "store": "steam"
+      }
+    ],
     "steam-445420": [
       {
         "date": "2026-12-31",
@@ -143888,6 +146938,16 @@
         "discount": 30,
         "original_price": 16500,
         "name": "Trap Yuri Tempest",
+        "store": "steam"
+      }
+    ],
+    "steam-4466990": [
+      {
+        "date": "2027-01-02",
+        "price": 5850,
+        "discount": 25,
+        "original_price": 7800,
+        "name": "The Guest II",
         "store": "steam"
       }
     ],
@@ -144018,6 +147078,16 @@
         "discount": 90,
         "original_price": 15500,
         "name": "Day of Infamy",
+        "store": "steam"
+      }
+    ],
+    "steam-447850": [
+      {
+        "date": "2027-01-02",
+        "price": 2600,
+        "discount": 50,
+        "original_price": 5200,
+        "name": "The Next Door",
         "store": "steam"
       }
     ],
@@ -144561,6 +147631,16 @@
         "store": "steam"
       }
     ],
+    "steam-4530880": [
+      {
+        "date": "2027-01-02",
+        "price": 3940,
+        "discount": 50,
+        "original_price": 7890,
+        "name": "BACK*SPACE",
+        "store": "steam"
+      }
+    ],
     "steam-453090": [
       {
         "date": "2026-12-31",
@@ -144618,6 +147698,26 @@
         "discount": 10,
         "original_price": 6550,
         "name": "Paper2Galgame",
+        "store": "steam"
+      }
+    ],
+    "steam-4538080": [
+      {
+        "date": "2027-01-02",
+        "price": 6960,
+        "discount": 20,
+        "original_price": 8700,
+        "name": "Kingdom Inc.",
+        "store": "steam"
+      }
+    ],
+    "steam-4538140": [
+      {
+        "date": "2027-01-02",
+        "price": 6440,
+        "discount": 26,
+        "original_price": 8700,
+        "name": "Rehaunted",
         "store": "steam"
       }
     ],
@@ -144728,6 +147828,26 @@
         "discount": 78,
         "original_price": 9900,
         "name": "Stay Close",
+        "store": "steam"
+      }
+    ],
+    "steam-4553100": [
+      {
+        "date": "2027-01-02",
+        "price": 5550,
+        "discount": 38,
+        "original_price": 8950,
+        "name": "FEED ME MORE BRAINS",
+        "store": "steam"
+      }
+    ],
+    "steam-4553610": [
+      {
+        "date": "2027-01-02",
+        "price": 6090,
+        "discount": 30,
+        "original_price": 8700,
+        "name": "History of Kingdoms: 삼국지",
         "store": "steam"
       }
     ],
@@ -145471,6 +148591,16 @@
         "store": "steam"
       }
     ],
+    "steam-4626050": [
+      {
+        "date": "2027-01-02",
+        "price": 8800,
+        "discount": 20,
+        "original_price": 11000,
+        "name": "Rise of Animals: Gang War",
+        "store": "steam"
+      }
+    ],
     "steam-4627110": [
       {
         "date": "2026-12-31",
@@ -145701,6 +148831,16 @@
         "store": "steam"
       }
     ],
+    "steam-4645200": [
+      {
+        "date": "2027-01-02",
+        "price": 5770,
+        "discount": 45,
+        "original_price": 10500,
+        "name": "로그 렐름: 가디언 그리드",
+        "store": "steam"
+      }
+    ],
     "steam-4645310": [
       {
         "date": "2027-01-02",
@@ -145728,6 +148868,16 @@
         "discount": 75,
         "original_price": 8500,
         "name": "Still Life",
+        "store": "steam"
+      }
+    ],
+    "steam-465100": [
+      {
+        "date": "2027-01-02",
+        "price": 15050,
+        "discount": 77,
+        "original_price": 43000,
+        "name": "LUNA The Shadow Dust",
         "store": "steam"
       }
     ],
@@ -146371,6 +149521,26 @@
         "store": "steam"
       }
     ],
+    "steam-4710320": [
+      {
+        "date": "2027-01-02",
+        "price": 27370,
+        "discount": 25,
+        "original_price": 36500,
+        "name": "onRails",
+        "store": "steam"
+      }
+    ],
+    "steam-4710650": [
+      {
+        "date": "2027-01-02",
+        "price": 3890,
+        "discount": 25,
+        "original_price": 5190,
+        "name": "白书传说",
+        "store": "steam"
+      }
+    ],
     "steam-4710800": [
       {
         "date": "2026-12-31",
@@ -146711,6 +149881,16 @@
         "store": "steam"
       }
     ],
+    "steam-4754260": [
+      {
+        "date": "2027-01-02",
+        "price": 3080,
+        "discount": 30,
+        "original_price": 4400,
+        "name": "해변 방어: 좀비 침공",
+        "store": "steam"
+      }
+    ],
     "steam-475550": [
       {
         "date": "2026-12-31",
@@ -146981,6 +150161,16 @@
         "store": "steam"
       }
     ],
+    "steam-4784510": [
+      {
+        "date": "2027-01-02",
+        "price": 5120,
+        "discount": 20,
+        "original_price": 6400,
+        "name": "Leviathan: Rhino",
+        "store": "steam"
+      }
+    ],
     "steam-4789240": [
       {
         "date": "2027-01-02",
@@ -147171,6 +150361,16 @@
         "store": "steam"
       }
     ],
+    "steam-4820610": [
+      {
+        "date": "2027-01-02",
+        "price": 1650,
+        "discount": 50,
+        "original_price": 3300,
+        "name": "Project Threshold",
+        "store": "steam"
+      }
+    ],
     "steam-48220": [
       {
         "date": "2026-12-31",
@@ -147288,6 +150488,16 @@
         "discount": 20,
         "original_price": 21000,
         "name": "Edge of the Blade",
+        "store": "steam"
+      }
+    ],
+    "steam-4838450": [
+      {
+        "date": "2027-01-02",
+        "price": 18550,
+        "discount": 30,
+        "original_price": 26500,
+        "name": "极乐妹土！2",
         "store": "steam"
       }
     ],
@@ -147428,6 +150638,16 @@
         "discount": 90,
         "original_price": 15000,
         "name": "클리어 체리 아이스.",
+        "store": "steam"
+      }
+    ],
+    "steam-4860520": [
+      {
+        "date": "2027-01-02",
+        "price": 4480,
+        "discount": 20,
+        "original_price": 5600,
+        "name": "Night Noodles",
         "store": "steam"
       }
     ],
@@ -147951,6 +151171,16 @@
         "store": "steam"
       }
     ],
+    "steam-4917630": [
+      {
+        "date": "2027-01-02",
+        "price": 5240,
+        "discount": 20,
+        "original_price": 6550,
+        "name": "ERLIK",
+        "store": "steam"
+      }
+    ],
     "steam-4918010": [
       {
         "date": "2027-01-01",
@@ -147988,6 +151218,16 @@
         "discount": 30,
         "original_price": 4400,
         "name": "列车怪谈：虚像之境 The Wraith Train: Illusory Domain",
+        "store": "steam"
+      }
+    ],
+    "steam-4920680": [
+      {
+        "date": "2027-01-02",
+        "price": 5500,
+        "discount": 50,
+        "original_price": 11000,
+        "name": "Warlapse",
         "store": "steam"
       }
     ],
@@ -148048,6 +151288,16 @@
         "discount": 60,
         "original_price": 5100,
         "name": "Studs Up!",
+        "store": "steam"
+      }
+    ],
+    "steam-4923480": [
+      {
+        "date": "2027-01-02",
+        "price": 8500,
+        "discount": 50,
+        "original_price": 17000,
+        "name": "FRAGLINE: Esports Manager",
         "store": "steam"
       }
     ],
@@ -148168,6 +151418,16 @@
         "discount": 80,
         "original_price": 48750,
         "name": "플래닛 코스터",
+        "store": "steam"
+      }
+    ],
+    "steam-4933810": [
+      {
+        "date": "2027-01-02",
+        "price": 12800,
+        "discount": 20,
+        "original_price": 16000,
+        "name": "아쿠로와 바하쿠 VS 오염 몬스터",
         "store": "steam"
       }
     ],
@@ -148308,6 +151568,16 @@
         "discount": 40,
         "original_price": 18000,
         "name": "Cities Designers",
+        "store": "steam"
+      }
+    ],
+    "steam-4943970": [
+      {
+        "date": "2027-01-02",
+        "price": 33500,
+        "discount": 33,
+        "original_price": 50000,
+        "name": "Franchise Hockey Manager 13",
         "store": "steam"
       }
     ],
@@ -149171,6 +152441,16 @@
         "store": "steam"
       }
     ],
+    "steam-5020610": [
+      {
+        "date": "2027-01-02",
+        "price": 3200,
+        "discount": 50,
+        "original_price": 6400,
+        "name": "혼돈의 기록 - 한국편",
+        "store": "steam"
+      }
+    ],
     "steam-5020910": [
       {
         "date": "2027-01-02",
@@ -149298,6 +152578,16 @@
         "discount": 15,
         "original_price": 4450,
         "name": "PAWN SHIFT",
+        "store": "steam"
+      }
+    ],
+    "steam-5031210": [
+      {
+        "date": "2027-01-02",
+        "price": 22400,
+        "discount": 36,
+        "original_price": 33600,
+        "name": "Rise of the Merchants",
         "store": "steam"
       }
     ],
@@ -149431,6 +152721,16 @@
         "store": "steam"
       }
     ],
+    "steam-504130": [
+      {
+        "date": "2027-01-02",
+        "price": 2100,
+        "discount": 80,
+        "original_price": 10500,
+        "name": "Manual Samuel - Last Tuesday Edition",
+        "store": "steam"
+      }
+    ],
     "steam-5041330": [
       {
         "date": "2026-12-31",
@@ -149448,6 +152748,16 @@
         "discount": 20,
         "original_price": 7700,
         "name": "다함께 장난감 정리!",
+        "store": "steam"
+      }
+    ],
+    "steam-5041750": [
+      {
+        "date": "2027-01-02",
+        "price": 7000,
+        "discount": 75,
+        "original_price": 28000,
+        "name": "Shardwatch Dominion",
         "store": "steam"
       }
     ],
@@ -149658,6 +152968,16 @@
         "discount": 40,
         "original_price": 7000,
         "name": "히어 컴즈 더 호드",
+        "store": "steam"
+      }
+    ],
+    "steam-5066540": [
+      {
+        "date": "2027-01-02",
+        "price": 10930,
+        "discount": 20,
+        "original_price": 13660,
+        "name": "Law Firm Simulator",
         "store": "steam"
       }
     ],
@@ -149931,6 +153251,16 @@
         "store": "steam"
       }
     ],
+    "steam-5101820": [
+      {
+        "date": "2027-01-02",
+        "price": 10400,
+        "discount": 35,
+        "original_price": 16000,
+        "name": "カスペナ～カスタムペナント野球",
+        "store": "steam"
+      }
+    ],
     "steam-5101960": [
       {
         "date": "2026-12-31",
@@ -149968,6 +153298,16 @@
         "discount": 50,
         "original_price": 6500,
         "name": "D: The Game",
+        "store": "steam"
+      }
+    ],
+    "steam-510650": [
+      {
+        "date": "2027-01-02",
+        "price": 4120,
+        "discount": 75,
+        "original_price": 16500,
+        "name": "Eventide 2: The Sorcerers Mirror",
         "store": "steam"
       }
     ],
@@ -150028,6 +153368,16 @@
         "discount": 75,
         "original_price": 5600,
         "name": "Glass Masquerade",
+        "store": "steam"
+      }
+    ],
+    "steam-511540": [
+      {
+        "date": "2027-01-02",
+        "price": 10250,
+        "discount": 50,
+        "original_price": 20500,
+        "name": "MoonQuest",
         "store": "steam"
       }
     ],
@@ -150288,6 +153638,16 @@
         "discount": 25,
         "original_price": 5450,
         "name": "노래 듣고 그려라 Drawaoke",
+        "store": "steam"
+      }
+    ],
+    "steam-514310": [
+      {
+        "date": "2027-01-02",
+        "price": 5120,
+        "discount": 75,
+        "original_price": 20500,
+        "name": "SENRAN KAGURA Bon Appétit! - Full Course",
         "store": "steam"
       }
     ],
@@ -151461,6 +154821,16 @@
         "store": "steam"
       }
     ],
+    "steam-5296640": [
+      {
+        "date": "2027-01-02",
+        "price": 4600,
+        "discount": 25,
+        "original_price": 6140,
+        "name": "Sort Them Fish",
+        "store": "steam"
+      }
+    ],
     "steam-5297770": [
       {
         "date": "2026-12-31",
@@ -151518,6 +154888,16 @@
         "discount": 20,
         "original_price": 26500,
         "name": "Groundwork Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-5306810": [
+      {
+        "date": "2027-01-02",
+        "price": 3780,
+        "discount": 15,
+        "original_price": 4450,
+        "name": "Just Kukuruza",
         "store": "steam"
       }
     ],
@@ -152081,6 +155461,16 @@
         "store": "steam"
       }
     ],
+    "steam-5369070": [
+      {
+        "date": "2027-01-02",
+        "price": 2670,
+        "discount": 40,
+        "original_price": 4450,
+        "name": "Lost Luggage",
+        "store": "steam"
+      }
+    ],
     "steam-5369390": [
       {
         "date": "2027-01-02",
@@ -152408,6 +155798,16 @@
         "discount": 75,
         "original_price": 43000,
         "name": "Cold Waters",
+        "store": "steam"
+      }
+    ],
+    "steam-541230": [
+      {
+        "date": "2027-01-02",
+        "price": 5250,
+        "discount": 50,
+        "original_price": 10500,
+        "name": "Alien Shooter TD",
         "store": "steam"
       }
     ],
@@ -153021,6 +156421,16 @@
         "store": "steam"
       }
     ],
+    "steam-5516730": [
+      {
+        "date": "2027-01-02",
+        "price": 5360,
+        "discount": 20,
+        "original_price": 6700,
+        "name": "개미 조심",
+        "store": "steam"
+      }
+    ],
     "steam-5518400": [
       {
         "date": "2026-12-31",
@@ -153291,6 +156701,16 @@
         "store": "steam"
       }
     ],
+    "steam-5558340": [
+      {
+        "date": "2027-01-02",
+        "price": 5370,
+        "discount": 40,
+        "original_price": 8950,
+        "name": "Fallow Age: Medieval Survival",
+        "store": "steam"
+      }
+    ],
     "steam-555880": [
       {
         "date": "2027-01-02",
@@ -153308,6 +156728,16 @@
         "discount": 80,
         "original_price": 32000,
         "name": "Danganronpa Another Episode: Ultra Despair Girls",
+        "store": "steam"
+      }
+    ],
+    "steam-557040": [
+      {
+        "date": "2027-01-02",
+        "price": 7000,
+        "discount": 50,
+        "original_price": 14000,
+        "name": "99Vidas",
         "store": "steam"
       }
     ],
@@ -153671,6 +157101,16 @@
         "store": "steam"
       }
     ],
+    "steam-5635340": [
+      {
+        "date": "2027-01-02",
+        "price": 9900,
+        "discount": 10,
+        "original_price": 11000,
+        "name": "すばらしきこの異界へ",
+        "store": "steam"
+      }
+    ],
     "steam-5642890": [
       {
         "date": "2027-01-01",
@@ -153818,6 +157258,16 @@
         "discount": 20,
         "original_price": 8950,
         "name": "Dig Through a Mountain",
+        "store": "steam"
+      }
+    ],
+    "steam-5672320": [
+      {
+        "date": "2027-01-02",
+        "price": 4420,
+        "discount": 34,
+        "original_price": 6700,
+        "name": "Mine Puncher",
         "store": "steam"
       }
     ],
@@ -154221,6 +157671,16 @@
         "store": "steam"
       }
     ],
+    "steam-5736650": [
+      {
+        "date": "2027-01-02",
+        "price": 8000,
+        "discount": 20,
+        "original_price": 10000,
+        "name": "분주",
+        "store": "steam"
+      }
+    ],
     "steam-5742380": [
       {
         "date": "2026-12-31",
@@ -154228,6 +157688,16 @@
         "discount": 30,
         "original_price": 5600,
         "name": "Raid Squad RPG",
+        "store": "steam"
+      }
+    ],
+    "steam-574260": [
+      {
+        "date": "2027-01-02",
+        "price": 4120,
+        "discount": 75,
+        "original_price": 16500,
+        "name": "The Secret Order 5: The Buried Kingdom",
         "store": "steam"
       }
     ],
@@ -154458,6 +157928,16 @@
         "discount": 85,
         "original_price": 22500,
         "name": "LEGO® City Undercover",
+        "store": "steam"
+      }
+    ],
+    "steam-5783710": [
+      {
+        "date": "2027-01-02",
+        "price": 8000,
+        "discount": 20,
+        "original_price": 10000,
+        "name": "빌린 빛",
         "store": "steam"
       }
     ],
@@ -154711,6 +158191,16 @@
         "store": "steam"
       }
     ],
+    "steam-5822800": [
+      {
+        "date": "2027-01-02",
+        "price": 5520,
+        "discount": 10,
+        "original_price": 6140,
+        "name": "Spell & Steel: The Shattered Crown",
+        "store": "steam"
+      }
+    ],
     "steam-582550": [
       {
         "date": "2026-12-31",
@@ -154961,6 +158451,16 @@
         "store": "steam"
       }
     ],
+    "steam-587520": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 80,
+        "original_price": 11000,
+        "name": "Dungeons of Sundaria",
+        "store": "steam"
+      }
+    ],
     "steam-5877630": [
       {
         "date": "2027-01-01",
@@ -154998,6 +158498,16 @@
         "discount": 70,
         "original_price": 5500,
         "name": "Peace, Death!",
+        "store": "steam"
+      }
+    ],
+    "steam-589050": [
+      {
+        "date": "2027-01-02",
+        "price": 10660,
+        "discount": 48,
+        "original_price": 20500,
+        "name": "Lords and Legions",
         "store": "steam"
       }
     ],
@@ -155078,6 +158588,16 @@
         "discount": 80,
         "original_price": 26000,
         "name": "파카사우루스",
+        "store": "steam"
+      }
+    ],
+    "steam-591630": [
+      {
+        "date": "2027-01-02",
+        "price": 6200,
+        "discount": 60,
+        "original_price": 15500,
+        "name": "Candleman: The Complete Journey",
         "store": "steam"
       }
     ],
@@ -155308,6 +158828,16 @@
         "discount": 75,
         "original_price": 21500,
         "name": "Graveyard Keeper",
+        "store": "steam"
+      }
+    ],
+    "steam-60": [
+      {
+        "date": "2027-01-02",
+        "price": 1120,
+        "discount": 80,
+        "original_price": 5600,
+        "name": "Ricochet",
         "store": "steam"
       }
     ],
@@ -156021,6 +159551,16 @@
         "store": "steam"
       }
     ],
+    "steam-623080": [
+      {
+        "date": "2027-01-02",
+        "price": 3670,
+        "discount": 65,
+        "original_price": 10500,
+        "name": "planetarian HD",
+        "store": "steam"
+      }
+    ],
     "steam-624270": [
       {
         "date": "2026-12-31",
@@ -156038,6 +159578,16 @@
         "discount": 25,
         "original_price": 24000,
         "name": "Stoneshard",
+        "store": "steam"
+      }
+    ],
+    "steam-626610": [
+      {
+        "date": "2027-01-02",
+        "price": 2050,
+        "discount": 90,
+        "original_price": 20500,
+        "name": "TT Isle of Man: Ride on the Edge",
         "store": "steam"
       }
     ],
@@ -156221,6 +159771,26 @@
         "store": "steam"
       }
     ],
+    "steam-633460": [
+      {
+        "date": "2027-01-02",
+        "price": 4300,
+        "discount": 80,
+        "original_price": 21500,
+        "name": "Tannenberg",
+        "store": "steam"
+      }
+    ],
+    "steam-634340": [
+      {
+        "date": "2027-01-02",
+        "price": 860,
+        "discount": 22,
+        "original_price": 1100,
+        "name": "Legend of Himari",
+        "store": "steam"
+      }
+    ],
     "steam-635260": [
       {
         "date": "2026-12-31",
@@ -156288,6 +159858,16 @@
         "discount": 70,
         "original_price": 6550,
         "name": "Myst: Masterpiece Edition",
+        "store": "steam"
+      }
+    ],
+    "steam-637060": [
+      {
+        "date": "2027-01-02",
+        "price": 4120,
+        "discount": 75,
+        "original_price": 16500,
+        "name": "Tiny Tales: Heart of the Forest",
         "store": "steam"
       }
     ],
@@ -156371,6 +159951,16 @@
         "store": "steam"
       }
     ],
+    "steam-638990": [
+      {
+        "date": "2027-01-02",
+        "price": 8200,
+        "discount": 60,
+        "original_price": 20500,
+        "name": "UNDYING - \"KINGDOM\"",
+        "store": "steam"
+      }
+    ],
     "steam-63910": [
       {
         "date": "2027-01-01",
@@ -156378,6 +159968,16 @@
         "discount": 85,
         "original_price": 16000,
         "name": "King's Bounty: Crossworlds",
+        "store": "steam"
+      }
+    ],
+    "steam-63940": [
+      {
+        "date": "2027-01-02",
+        "price": 870,
+        "discount": 90,
+        "original_price": 8700,
+        "name": "Men of War: Vietnam",
         "store": "steam"
       }
     ],
@@ -156971,6 +160571,16 @@
         "store": "steam"
       }
     ],
+    "steam-667720": [
+      {
+        "date": "2027-01-02",
+        "price": 4060,
+        "discount": 80,
+        "original_price": 20300,
+        "name": "Red Faction Guerrilla Re-Mars-tered",
+        "store": "steam"
+      }
+    ],
     "steam-667970": [
       {
         "date": "2026-12-31",
@@ -157078,6 +160688,16 @@
         "discount": 74,
         "original_price": 21500,
         "name": "Junkyard Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-673000": [
+      {
+        "date": "2027-01-02",
+        "price": 2200,
+        "discount": 80,
+        "original_price": 11000,
+        "name": "High Hell",
         "store": "steam"
       }
     ],
@@ -157791,6 +161411,16 @@
         "store": "steam"
       }
     ],
+    "steam-699170": [
+      {
+        "date": "2027-01-02",
+        "price": 3100,
+        "discount": 90,
+        "original_price": 31000,
+        "name": "Fell Seal: Arbiter's Mark",
+        "store": "steam"
+      }
+    ],
     "steam-699330": [
       {
         "date": "2027-01-01",
@@ -157981,6 +161611,16 @@
         "store": "steam"
       }
     ],
+    "steam-704910": [
+      {
+        "date": "2027-01-02",
+        "price": 3300,
+        "discount": 70,
+        "original_price": 11000,
+        "name": "Tenta Shooter",
+        "store": "steam"
+      }
+    ],
     "steam-70600": [
       {
         "date": "2027-01-01",
@@ -158138,6 +161778,16 @@
         "discount": 75,
         "original_price": 27000,
         "name": "Eastshade",
+        "store": "steam"
+      }
+    ],
+    "steam-716340": [
+      {
+        "date": "2027-01-02",
+        "price": 6750,
+        "discount": 50,
+        "original_price": 13500,
+        "name": "Blackberry Honey",
         "store": "steam"
       }
     ],
@@ -158531,6 +162181,16 @@
         "store": "steam"
       }
     ],
+    "steam-735280": [
+      {
+        "date": "2027-01-02",
+        "price": 20770,
+        "discount": 33,
+        "original_price": 31000,
+        "name": "EMERGENCY 20",
+        "store": "steam"
+      }
+    ],
     "steam-736190": [
       {
         "date": "2026-12-31",
@@ -158711,6 +162371,16 @@
         "store": "steam"
       }
     ],
+    "steam-741140": [
+      {
+        "date": "2027-01-02",
+        "price": 15900,
+        "discount": 70,
+        "original_price": 53000,
+        "name": "Baldr Sky",
+        "store": "steam"
+      }
+    ],
     "steam-741250": [
       {
         "date": "2027-01-01",
@@ -158858,6 +162528,16 @@
         "discount": 80,
         "original_price": 50400,
         "name": "Temtem",
+        "store": "steam"
+      }
+    ],
+    "steam-746710": [
+      {
+        "date": "2027-01-02",
+        "price": 1680,
+        "discount": 70,
+        "original_price": 5600,
+        "name": "Cypher",
         "store": "steam"
       }
     ],
@@ -159041,6 +162721,16 @@
         "store": "steam"
       }
     ],
+    "steam-753930": [
+      {
+        "date": "2027-01-02",
+        "price": 3100,
+        "discount": 80,
+        "original_price": 15500,
+        "name": "God's Basement",
+        "store": "steam"
+      }
+    ],
     "steam-754530": [
       {
         "date": "2026-12-31",
@@ -159058,6 +162748,16 @@
         "discount": 90,
         "original_price": 54800,
         "name": "ONE PIECE World Seeker",
+        "store": "steam"
+      }
+    ],
+    "steam-756500": [
+      {
+        "date": "2027-01-02",
+        "price": 4120,
+        "discount": 75,
+        "original_price": 16500,
+        "name": "Noir Chronicles: City of Crime",
         "store": "steam"
       }
     ],
@@ -159088,6 +162788,16 @@
         "discount": 80,
         "original_price": 16500,
         "name": "Atomicrops",
+        "store": "steam"
+      }
+    ],
+    "steam-757480": [
+      {
+        "date": "2027-01-02",
+        "price": 3870,
+        "discount": 75,
+        "original_price": 15500,
+        "name": "Broken Reality",
         "store": "steam"
       }
     ],
@@ -159141,6 +162851,16 @@
         "store": "steam"
       }
     ],
+    "steam-760410": [
+      {
+        "date": "2027-01-02",
+        "price": 2600,
+        "discount": 80,
+        "original_price": 13000,
+        "name": "Don't Be Afraid",
+        "store": "steam"
+      }
+    ],
     "steam-760640": [
       {
         "date": "2026-12-31",
@@ -159158,6 +162878,16 @@
         "discount": 50,
         "original_price": 4500,
         "name": "Hello Charlotte EP3: Childhood's End",
+        "store": "steam"
+      }
+    ],
+    "steam-761170": [
+      {
+        "date": "2027-01-02",
+        "price": 7250,
+        "discount": 50,
+        "original_price": 14500,
+        "name": "Radical Dungeon Sweeper",
         "store": "steam"
       }
     ],
@@ -159241,6 +162971,16 @@
         "store": "steam"
       }
     ],
+    "steam-764500": [
+      {
+        "date": "2027-01-02",
+        "price": 1980,
+        "discount": 40,
+        "original_price": 3300,
+        "name": "Deep Dark Fight",
+        "store": "steam"
+      }
+    ],
     "steam-764580": [
       {
         "date": "2027-01-02",
@@ -159321,6 +163061,16 @@
         "store": "steam"
       }
     ],
+    "steam-770100": [
+      {
+        "date": "2027-01-02",
+        "price": 1100,
+        "discount": 90,
+        "original_price": 11000,
+        "name": "One Deck Dungeon",
+        "store": "steam"
+      }
+    ],
     "steam-770390": [
       {
         "date": "2026-12-31",
@@ -159348,6 +163098,16 @@
         "discount": 20,
         "original_price": 5500,
         "name": "YumeCore",
+        "store": "steam"
+      }
+    ],
+    "steam-771370": [
+      {
+        "date": "2027-01-02",
+        "price": 2250,
+        "discount": 50,
+        "original_price": 4500,
+        "name": "Confederate Express",
         "store": "steam"
       }
     ],
@@ -159608,6 +163368,16 @@
         "discount": 67,
         "original_price": 32800,
         "name": "DOOM Eternal",
+        "store": "steam"
+      }
+    ],
+    "steam-782650": [
+      {
+        "date": "2027-01-02",
+        "price": 3870,
+        "discount": 75,
+        "original_price": 15500,
+        "name": "DRONES AND RUINS",
         "store": "steam"
       }
     ],
@@ -159931,6 +163701,16 @@
         "store": "steam"
       }
     ],
+    "steam-799600": [
+      {
+        "date": "2027-01-02",
+        "price": 13650,
+        "discount": 35,
+        "original_price": 21000,
+        "name": "Cosmoteer: Starship Architect & Commander",
+        "store": "steam"
+      }
+    ],
     "steam-799640": [
       {
         "date": "2026-12-31",
@@ -160221,6 +164001,16 @@
         "store": "steam"
       }
     ],
+    "steam-811880": [
+      {
+        "date": "2027-01-02",
+        "price": 16800,
+        "discount": 60,
+        "original_price": 42000,
+        "name": "Close Combat: The Bloody First",
+        "store": "steam"
+      }
+    ],
     "steam-812140": [
       {
         "date": "2026-12-31",
@@ -160388,6 +164178,16 @@
         "discount": 75,
         "original_price": 61000,
         "name": "STEINS;GATE ELITE",
+        "store": "steam"
+      }
+    ],
+    "steam-820540": [
+      {
+        "date": "2027-01-02",
+        "price": 3070,
+        "discount": 85,
+        "original_price": 20500,
+        "name": "Bloodroots",
         "store": "steam"
       }
     ],
@@ -160621,6 +164421,16 @@
         "store": "steam"
       }
     ],
+    "steam-834390": [
+      {
+        "date": "2027-01-02",
+        "price": 3870,
+        "discount": 75,
+        "original_price": 15500,
+        "name": "King's Heir: Rise to the Throne",
+        "store": "steam"
+      }
+    ],
     "steam-834740": [
       {
         "date": "2026-12-31",
@@ -160721,6 +164531,26 @@
         "store": "steam"
       }
     ],
+    "steam-839310": [
+      {
+        "date": "2027-01-02",
+        "price": 6400,
+        "discount": 60,
+        "original_price": 16000,
+        "name": "Signal Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-839420": [
+      {
+        "date": "2027-01-02",
+        "price": 2620,
+        "discount": 75,
+        "original_price": 10500,
+        "name": "Krampus is Home",
+        "store": "steam"
+      }
+    ],
     "steam-839450": [
       {
         "date": "2027-01-01",
@@ -160738,6 +164568,16 @@
         "discount": 60,
         "original_price": 26000,
         "name": "Phoenix Point",
+        "store": "steam"
+      }
+    ],
+    "steam-839870": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 50,
+        "original_price": 16500,
+        "name": "Wilmot's Warehouse",
         "store": "steam"
       }
     ],
@@ -160818,6 +164658,16 @@
         "discount": 92,
         "original_price": 18500,
         "name": "Tower Hunter: Erza's Trial",
+        "store": "steam"
+      }
+    ],
+    "steam-845890": [
+      {
+        "date": "2027-01-02",
+        "price": 11790,
+        "discount": 65,
+        "original_price": 33700,
+        "name": "문브레이커",
         "store": "steam"
       }
     ],
@@ -161491,6 +165341,16 @@
         "store": "steam"
       }
     ],
+    "steam-877010": [
+      {
+        "date": "2027-01-02",
+        "price": 2030,
+        "discount": 90,
+        "original_price": 20300,
+        "name": "Beyond Contact",
+        "store": "steam"
+      }
+    ],
     "steam-877200": [
       {
         "date": "2027-01-01",
@@ -161741,6 +165601,16 @@
         "store": "steam"
       }
     ],
+    "steam-887800": [
+      {
+        "date": "2027-01-02",
+        "price": 16150,
+        "discount": 50,
+        "original_price": 32300,
+        "name": "Snooker 19",
+        "store": "steam"
+      }
+    ],
     "steam-887950": [
       {
         "date": "2026-12-31",
@@ -161961,6 +165831,16 @@
         "store": "steam"
       }
     ],
+    "steam-897820": [
+      {
+        "date": "2027-01-02",
+        "price": 1480,
+        "discount": 67,
+        "original_price": 4500,
+        "name": "Reigns: Game of Thrones",
+        "store": "steam"
+      }
+    ],
     "steam-898750": [
       {
         "date": "2026-12-31",
@@ -162068,6 +165948,16 @@
         "discount": 80,
         "original_price": 27000,
         "name": "Cardpocalypse",
+        "store": "steam"
+      }
+    ],
+    "steam-9060": [
+      {
+        "date": "2027-01-02",
+        "price": 1650,
+        "discount": 70,
+        "original_price": 5500,
+        "name": "HeXen II",
         "store": "steam"
       }
     ],
@@ -162471,6 +166361,16 @@
         "store": "steam"
       }
     ],
+    "steam-931280": [
+      {
+        "date": "2027-01-02",
+        "price": 5420,
+        "discount": 65,
+        "original_price": 15500,
+        "name": "Iron Marines",
+        "store": "steam"
+      }
+    ],
     "steam-931500": [
       {
         "date": "2027-01-01",
@@ -162551,6 +166451,16 @@
         "store": "steam"
       }
     ],
+    "steam-936530": [
+      {
+        "date": "2027-01-02",
+        "price": 8400,
+        "discount": 80,
+        "original_price": 42000,
+        "name": "Close Combat: Last Stand Arnhem",
+        "store": "steam"
+      }
+    ],
     "steam-936720": [
       {
         "date": "2026-12-31",
@@ -162598,6 +166508,16 @@
         "discount": 70,
         "original_price": 15500,
         "name": "INMOST",
+        "store": "steam"
+      }
+    ],
+    "steam-939350": [
+      {
+        "date": "2027-01-02",
+        "price": 5550,
+        "discount": 70,
+        "original_price": 18500,
+        "name": "Rugby Champions",
         "store": "steam"
       }
     ],
@@ -162731,6 +166651,16 @@
         "store": "steam"
       }
     ],
+    "steam-943410": [
+      {
+        "date": "2027-01-02",
+        "price": 8500,
+        "discount": 50,
+        "original_price": 17000,
+        "name": "Istanbul: Digital Edition",
+        "store": "steam"
+      }
+    ],
     "steam-94400": [
       {
         "date": "2026-12-31",
@@ -162861,6 +166791,16 @@
         "store": "steam"
       }
     ],
+    "steam-951750": [
+      {
+        "date": "2027-01-02",
+        "price": 6000,
+        "discount": 75,
+        "original_price": 24000,
+        "name": "I Am Dead",
+        "store": "steam"
+      }
+    ],
     "steam-951770": [
       {
         "date": "2027-01-01",
@@ -162868,6 +166808,16 @@
         "discount": 35,
         "original_price": 36500,
         "name": "Forsaken Realms: Vahrin's Call",
+        "store": "steam"
+      }
+    ],
+    "steam-951820": [
+      {
+        "date": "2027-01-02",
+        "price": 8250,
+        "discount": 50,
+        "original_price": 16500,
+        "name": "Captain Bones: 해적의 여정",
         "store": "steam"
       }
     ],
@@ -163401,6 +167351,26 @@
         "store": "steam"
       }
     ],
+    "steam-970830": [
+      {
+        "date": "2027-01-02",
+        "price": 5400,
+        "discount": 85,
+        "original_price": 36000,
+        "name": "The Dungeon Of Naheulbeuk: The Amulet Of Chaos",
+        "store": "steam"
+      }
+    ],
+    "steam-9710": [
+      {
+        "date": "2027-01-02",
+        "price": 2500,
+        "discount": 75,
+        "original_price": 10000,
+        "name": "Desperados 2: Cooper's Revenge",
+        "store": "steam"
+      }
+    ],
     "steam-971160": [
       {
         "date": "2027-01-01",
@@ -163928,6 +167898,16 @@
         "discount": 65,
         "original_price": 5600,
         "name": "Blade Kitten",
+        "store": "steam"
+      }
+    ],
+    "steam-994020": [
+      {
+        "date": "2027-01-02",
+        "price": 8700,
+        "discount": 40,
+        "original_price": 14500,
+        "name": "Tempest of the Heavens and Earth",
         "store": "steam"
       }
     ],
@@ -167875,6 +171855,14 @@
         "original_price": 5600,
         "name": "캣시 길드",
         "store": "stove"
+      },
+      {
+        "date": "2027-01-02",
+        "price": 500,
+        "discount": 91,
+        "original_price": 5600,
+        "name": "캣시 길드",
+        "store": "stove"
       }
     ],
     "stove-106718": [
@@ -167890,6 +171878,14 @@
         "date": "2027-01-01",
         "price": 5600,
         "discount": 0,
+        "original_price": 5600,
+        "name": "말 잘 듣는 남자 셋과 동거 중",
+        "store": "stove"
+      },
+      {
+        "date": "2027-01-02",
+        "price": 500,
+        "discount": 91,
         "original_price": 5600,
         "name": "말 잘 듣는 남자 셋과 동거 중",
         "store": "stove"
