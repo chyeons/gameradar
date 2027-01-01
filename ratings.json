@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T11:00:44+09:00",
+ "updated_at": "2027-01-01T11:14:27+09:00",
  "source": "steam_official_api",
  "steam": {
   "578080": {
@@ -11,7 +11,11 @@
    "positive_pct": 56,
    "total_reviews": 1756583,
    "total_positive": 982064,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": null
   },
   "1049590": {
    "title": "이터널 리턴",
@@ -22,7 +26,11 @@
    "positive_pct": 83,
    "total_reviews": 102,
    "total_positive": 85,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4595270": {
    "title": "택티컬 커맨더스 R",
@@ -33,7 +41,11 @@
    "positive_pct": 94,
    "total_reviews": 161,
    "total_positive": 152,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4435490": {
    "title": "Call of Duty®: Modern Warfare® 4",
@@ -44,7 +56,11 @@
    "positive_pct": 66,
    "total_reviews": 13831,
    "total_positive": 9178,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "960170": {
    "title": "DJMAX RESPECT V",
@@ -55,7 +71,11 @@
    "positive_pct": 89,
    "total_reviews": 30482,
    "total_positive": 27153,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2139460": {
    "title": "Once Human",
@@ -66,7 +86,11 @@
    "positive_pct": 96,
    "total_reviews": 56,
    "total_positive": 54,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3932890": {
    "title": "Escape from Tarkov",
@@ -77,7 +101,11 @@
    "positive_pct": 53,
    "total_reviews": 64765,
    "total_positive": 34209,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5099290": {
    "title": "Dub Night Live",
@@ -88,7 +116,11 @@
    "positive_pct": 96,
    "total_reviews": 1993,
    "total_positive": 1908,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1245620": {
    "title": "ELDEN RING",
@@ -99,7 +131,11 @@
    "positive_pct": 93,
    "total_reviews": 846098,
    "total_positive": 788802,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 8.5,
+   "us_count": 27472,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "4530370": {
    "title": "Football Manager 27",
@@ -110,7 +146,11 @@
    "positive_pct": 82,
    "total_reviews": 4590,
    "total_positive": 3760,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1973530": {
    "title": "Limbus Company",
@@ -121,7 +161,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3321460": {
    "title": "붉은사막 Enhanced",
@@ -132,7 +176,11 @@
    "positive_pct": 84,
    "total_reviews": 129416,
    "total_positive": 109014,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1091500": {
    "title": "Cyberpunk 2077",
@@ -143,7 +191,11 @@
    "positive_pct": 88,
    "total_reviews": 925516,
    "total_positive": 813402,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.4,
+   "us_count": 41940,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "1086940": {
    "title": "Baldur's Gate 3",
@@ -154,7 +206,11 @@
    "positive_pct": 97,
    "total_reviews": 773374,
    "total_positive": 748852,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 9.1,
+   "us_count": 23069,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "2622000": {
    "title": "Astral Party",
@@ -165,7 +221,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3679080": {
    "title": "일곱 개의 대죄: Origin",
@@ -176,29 +236,41 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1623730": {
    "title": "Palworld / 팰월드",
-   "mc": null,
-   "mc_url": null,
+   "mc": 79,
+   "mc_url": "https://www.metacritic.com/game/palworld/",
    "review_desc": "Very Positive",
    "review_ko": "매우 긍정",
    "positive_pct": 95,
    "total_reviews": 434209,
    "total_positive": 411489,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.7,
+   "us_count": 457,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "730": {
    "title": "Counter-Strike 2",
-   "mc": null,
-   "mc_url": null,
+   "mc": 82,
+   "mc_url": "https://www.metacritic.com/game/counter-strike-2/",
    "review_desc": "Very Positive",
    "review_ko": "매우 긍정",
    "positive_pct": 85,
    "total_reviews": 5399667,
    "total_positive": 4580319,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 5.7,
+   "us_count": 1687,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "1621690": {
    "title": "Core Keeper",
@@ -209,7 +281,11 @@
    "positive_pct": 93,
    "total_reviews": 52306,
    "total_positive": 48598,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1174180": {
    "title": "Red Dead Redemption 2",
@@ -220,7 +296,11 @@
    "positive_pct": 93,
    "total_reviews": 900811,
    "total_positive": 835949,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 9.0,
+   "us_count": 43722,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "2358720": {
    "title": "검은 신화: 오공",
@@ -231,7 +311,11 @@
    "positive_pct": 96,
    "total_reviews": 887657,
    "total_positive": 855294,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2868840": {
    "title": "Slay the Spire 2",
@@ -242,7 +326,11 @@
    "positive_pct": 66,
    "total_reviews": 221255,
    "total_positive": 146756,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1817070": {
    "title": "Marvel’s Spider-Man Remastered",
@@ -253,7 +341,11 @@
    "positive_pct": 96,
    "total_reviews": 107074,
    "total_positive": 102968,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "294100": {
    "title": "RimWorld",
@@ -264,7 +356,11 @@
    "positive_pct": 98,
    "total_reviews": 214234,
    "total_positive": 209635,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "230410": {
    "title": "Warframe",
@@ -275,7 +371,11 @@
    "positive_pct": 88,
    "total_reviews": 2883,
    "total_positive": 2534,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "108600": {
    "title": "Project Zomboid",
@@ -286,7 +386,11 @@
    "positive_pct": 94,
    "total_reviews": 385604,
    "total_positive": 363275,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.6,
+   "us_count": 149,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": null
   },
   "985810": {
    "title": "GrandChase",
@@ -297,7 +401,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1962663": {
    "title": "콜 오브 듀티®: 워존",
@@ -308,7 +416,11 @@
    "positive_pct": 25,
    "total_reviews": 10550,
    "total_positive": 2664,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "236390": {
    "title": "War Thunder",
@@ -319,7 +431,11 @@
    "positive_pct": 70,
    "total_reviews": 1868,
    "total_positive": 1314,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "413150": {
    "title": "Stardew Valley",
@@ -330,7 +446,11 @@
    "positive_pct": 99,
    "total_reviews": 914500,
    "total_positive": 901101,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 8.8,
+   "us_count": 3828,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "4150720": {
    "title": "PUKEY GODDESS SHOT TRICK",
@@ -341,18 +461,26 @@
    "positive_pct": 96,
    "total_reviews": 61703,
    "total_positive": 58929,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "553850": {
    "title": "HELLDIVERS™ 2",
-   "mc": null,
-   "mc_url": null,
+   "mc": 82,
+   "mc_url": "https://www.metacritic.com/game/helldivers-2/",
    "review_desc": "Mostly Positive",
    "review_ko": "대체로 긍정",
    "positive_pct": 74,
    "total_reviews": 863644,
    "total_positive": 638598,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.5,
+   "us_count": 3244,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "648800": {
    "title": "Raft",
@@ -363,7 +491,11 @@
    "positive_pct": 93,
    "total_reviews": 327473,
    "total_positive": 304709,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.4,
+   "us_count": 54,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": null
   },
   "3513350": {
    "title": "Wuthering Waves",
@@ -374,7 +506,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2246340": {
    "title": "Monster Hunter Wilds",
@@ -385,7 +521,11 @@
    "positive_pct": 54,
    "total_reviews": 207444,
    "total_positive": 111965,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3240220": {
    "title": "Grand Theft Auto V 인핸스드",
@@ -396,7 +536,11 @@
    "positive_pct": 85,
    "total_reviews": 249570,
    "total_positive": 212565,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2651280": {
    "title": "마블 스파이더맨 2",
@@ -407,7 +551,11 @@
    "positive_pct": 84,
    "total_reviews": 36637,
    "total_positive": 30845,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1903340": {
    "title": "클레르 옵스퀴르: 33 원정대",
@@ -418,7 +566,11 @@
    "positive_pct": 95,
    "total_reviews": 187064,
    "total_positive": 177687,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "4080220": {
    "title": "EA SPORTS FC™ 27",
@@ -429,7 +581,11 @@
    "positive_pct": 48,
    "total_reviews": 21522,
    "total_positive": 10265,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2483190": {
    "title": "Forza Horizon 6",
@@ -440,7 +596,11 @@
    "positive_pct": 82,
    "total_reviews": 105186,
    "total_positive": 85846,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1868140": {
    "title": "데이브 더 다이버",
@@ -451,7 +611,11 @@
    "positive_pct": 97,
    "total_reviews": 147176,
    "total_positive": 142130,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "4570720": {
    "title": "드래곤소드 : 어웨이크닝",
@@ -462,7 +626,11 @@
    "positive_pct": 89,
    "total_reviews": 12235,
    "total_positive": 10840,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4356430": {
    "title": "NBA 2K27",
@@ -473,7 +641,11 @@
    "positive_pct": 50,
    "total_reviews": 5026,
    "total_positive": 2536,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1782120": {
    "title": "ZERO Sievert",
@@ -484,18 +656,26 @@
    "positive_pct": 85,
    "total_reviews": 15180,
    "total_positive": 12936,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "381210": {
    "title": "Dead by Daylight",
-   "mc": null,
-   "mc_url": null,
+   "mc": 64,
+   "mc_url": "https://www.metacritic.com/game/dead-by-daylight/",
    "review_desc": "Mostly Positive",
    "review_ko": "대체로 긍정",
    "positive_pct": 79,
    "total_reviews": 680872,
    "total_positive": 534630,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 5.5,
+   "us_count": 1084,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "4559140": {
    "title": "가디우스",
@@ -506,7 +686,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3764200": {
    "title": "BIOHAZARD requiem",
@@ -517,7 +701,11 @@
    "positive_pct": 96,
    "total_reviews": 122143,
    "total_positive": 117326,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3357650": {
    "title": "PRAGMATA",
@@ -528,7 +716,11 @@
    "positive_pct": 96,
    "total_reviews": 38603,
    "total_positive": 37235,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1771300": {
    "title": "Kingdom Come: Deliverance II",
@@ -539,7 +731,11 @@
    "positive_pct": 93,
    "total_reviews": 153231,
    "total_positive": 143161,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2001120": {
    "title": "Split Fiction",
@@ -550,7 +746,11 @@
    "positive_pct": 97,
    "total_reviews": 81064,
    "total_positive": 78681,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "552990": {
    "title": "World of Warships",
@@ -561,7 +761,11 @@
    "positive_pct": 74,
    "total_reviews": 2042,
    "total_positive": 1506,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1144200": {
    "title": "Ready or Not",
@@ -572,7 +776,11 @@
    "positive_pct": 80,
    "total_reviews": 273408,
    "total_positive": 218788,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "958260": {
    "title": "DEAD OR ALIVE Xtreme Venus Vacation",
@@ -583,7 +791,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "440": {
    "title": "Team Fortress 2",
@@ -594,7 +806,11 @@
    "positive_pct": 82,
    "total_reviews": 49040,
    "total_positive": 40071,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "261550": {
    "title": "Mount & Blade II: Bannerlord",
@@ -605,7 +821,11 @@
    "positive_pct": 88,
    "total_reviews": 235636,
    "total_positive": 207029,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1172470": {
    "title": "Apex 레전드™",
@@ -616,7 +836,11 @@
    "positive_pct": 75,
    "total_reviews": 1594,
    "total_positive": 1188,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3052450": {
    "title": "Morimens",
@@ -627,7 +851,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4004820": {
    "title": "프리스타일 풋볼 2",
@@ -638,7 +866,11 @@
    "positive_pct": 72,
    "total_reviews": 1107,
    "total_positive": 797,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1426210": {
    "title": "It Takes Two",
@@ -649,7 +881,11 @@
    "positive_pct": 96,
    "total_reviews": 226278,
    "total_positive": 216538,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3308670": {
    "title": "소녀전선2: 망명",
@@ -660,7 +896,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2399830": {
    "title": "ARK: Survival Ascended",
@@ -671,7 +911,11 @@
    "positive_pct": 60,
    "total_reviews": 113927,
    "total_positive": 68845,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "227300": {
    "title": "Euro Truck Simulator 2",
@@ -682,7 +926,11 @@
    "positive_pct": 97,
    "total_reviews": 776113,
    "total_positive": 755826,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 8.5,
+   "us_count": 2227,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "3489700": {
    "title": "스텔라 블레이드™",
@@ -693,7 +941,11 @@
    "positive_pct": 94,
    "total_reviews": 63902,
    "total_positive": 59941,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "438100": {
    "title": "VRChat",
@@ -704,7 +956,11 @@
    "positive_pct": 84,
    "total_reviews": 146,
    "total_positive": 122,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "394360": {
    "title": "Hearts of Iron IV",
@@ -715,7 +971,11 @@
    "positive_pct": 89,
    "total_reviews": 269738,
    "total_positive": 241084,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2052410": {
    "title": "마법사의 밤",
@@ -726,7 +986,11 @@
    "positive_pct": 98,
    "total_reviews": 7945,
    "total_positive": 7795,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4115450": {
    "title": "Phantom Blade Zero",
@@ -737,7 +1001,11 @@
    "positive_pct": 96,
    "total_reviews": 162557,
    "total_positive": 155772,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "814380": {
    "title": "Sekiro™: Shadows Die Twice - GOTY Edition",
@@ -748,7 +1016,11 @@
    "positive_pct": 95,
    "total_reviews": 265658,
    "total_positive": 252481,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2215430": {
    "title": "Ghost of Tsushima 디렉터스 컷",
@@ -759,7 +1031,11 @@
    "positive_pct": 94,
    "total_reviews": 68750,
    "total_positive": 64602,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "990080": {
    "title": "호그와트 레거시",
@@ -770,7 +1046,11 @@
    "positive_pct": 90,
    "total_reviews": 282477,
    "total_positive": 253566,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 8.0,
+   "us_count": 7468,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "1973710": {
    "title": "헤븐 번즈 레드",
@@ -781,7 +1061,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2349820": {
    "title": "히어로 랜드（Hero's Land）",
@@ -792,7 +1076,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1203620": {
    "title": "Enshrouded",
@@ -803,7 +1091,11 @@
    "positive_pct": 87,
    "total_reviews": 108892,
    "total_positive": 94494,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3557620": {
    "title": "블루 아카이브",
@@ -814,7 +1106,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4162040": {
    "title": "젠레스 존 제로",
@@ -825,7 +1121,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2436940": {
    "title": "세피리아",
@@ -836,7 +1136,11 @@
    "positive_pct": 95,
    "total_reviews": 14125,
    "total_positive": 13412,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4001890": {
    "title": "낚시 방법",
@@ -847,7 +1151,11 @@
    "positive_pct": 96,
    "total_reviews": 104499,
    "total_positive": 100187,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3384600": {
    "title": "레이튼 교수와 증기의 신세계",
@@ -858,7 +1166,11 @@
    "positive_pct": 72,
    "total_reviews": 673,
    "total_positive": 483,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "892970": {
    "title": "Valheim",
@@ -869,7 +1181,11 @@
    "positive_pct": 94,
    "total_reviews": 504872,
    "total_positive": 473503,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.7,
+   "us_count": 319,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "4732690": {
    "title": "명일방주: 엔드필드",
@@ -880,7 +1196,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1142710": {
    "title": "토탈워: 워해머 3",
@@ -891,7 +1211,11 @@
    "positive_pct": 73,
    "total_reviews": 109774,
    "total_positive": 80078,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1222670": {
    "title": "The Sims™ 4",
@@ -902,7 +1226,11 @@
    "positive_pct": 85,
    "total_reviews": 83570,
    "total_positive": 71337,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "949230": {
    "title": "Cities: Skylines II",
@@ -913,7 +1241,11 @@
    "positive_pct": 58,
    "total_reviews": 66439,
    "total_positive": 38626,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4656000": {
    "title": "BOMBANANA!",
@@ -924,7 +1256,11 @@
    "positive_pct": 98,
    "total_reviews": 10216,
    "total_positive": 9993,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1371980": {
    "title": "노 레스트 포 더 위키드",
@@ -935,7 +1271,11 @@
    "positive_pct": 80,
    "total_reviews": 69052,
    "total_positive": 55427,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1449850": {
    "title": "Yu-Gi-Oh! Master Duel",
@@ -946,7 +1286,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2288340": {
    "title": "에이스 컴뱃 8: 시브의 날개 (ACE COMBAT 8: WINGS OF THEVE)",
@@ -957,18 +1301,26 @@
    "positive_pct": 89,
    "total_reviews": 28021,
    "total_positive": 24876,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3527290": {
    "title": "PEAK",
-   "mc": null,
-   "mc_url": null,
+   "mc": 82,
+   "mc_url": "https://www.metacritic.com/game/peak/",
    "review_desc": "Very Positive",
    "review_ko": "매우 긍정",
    "positive_pct": 95,
    "total_reviews": 322733,
    "total_positive": 305532,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.7,
+   "us_count": 444,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "2322010": {
    "title": "갓 오브 워 라그나로크",
@@ -979,7 +1331,11 @@
    "positive_pct": 90,
    "total_reviews": 34332,
    "total_positive": 30775,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2622380": {
    "title": "ELDEN RING 밤의 통치자",
@@ -990,7 +1346,11 @@
    "positive_pct": 83,
    "total_reviews": 131637,
    "total_positive": 109793,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1145350": {
    "title": "Hades II",
@@ -1001,7 +1361,11 @@
    "positive_pct": 96,
    "total_reviews": 117699,
    "total_positive": 112629,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3241660": {
    "title": "R.E.P.O.",
@@ -1012,7 +1376,11 @@
    "positive_pct": 96,
    "total_reviews": 361831,
    "total_positive": 347605,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": null
   },
   "5266240": {
    "title": "Potato Please",
@@ -1023,7 +1391,11 @@
    "positive_pct": 91,
    "total_reviews": 5640,
    "total_positive": 5108,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5246700": {
    "title": "Defilade",
@@ -1034,7 +1406,11 @@
    "positive_pct": 81,
    "total_reviews": 9653,
    "total_positive": 7855,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2807960": {
    "title": "Battlefield™ 6",
@@ -1045,7 +1421,11 @@
    "positive_pct": 62,
    "total_reviews": 309069,
    "total_positive": 192299,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 6.7,
+   "us_count": 2437,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "4348910": {
    "title": "Probably Stolen - Cyberpunk Shopkeeper Sim",
@@ -1056,7 +1436,11 @@
    "positive_pct": 95,
    "total_reviews": 42135,
    "total_positive": 40201,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1627720": {
    "title": "P의 거짓 (Lies of P)",
@@ -1067,7 +1451,11 @@
    "positive_pct": 91,
    "total_reviews": 60682,
    "total_positive": 55497,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2344520": {
    "title": "디아블로® IV",
@@ -1078,7 +1466,11 @@
    "positive_pct": 70,
    "total_reviews": 63226,
    "total_positive": 44308,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1778820": {
    "title": "철권 8",
@@ -1089,7 +1481,11 @@
    "positive_pct": 57,
    "total_reviews": 47449,
    "total_positive": 26978,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "4260840": {
    "title": "STRANGER THAN HEAVEN",
@@ -1100,7 +1496,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1888160": {
    "title": "아머드 코어 VI 루비콘의 화염",
@@ -1111,7 +1511,11 @@
    "positive_pct": 92,
    "total_reviews": 68810,
    "total_positive": 63012,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2767030": {
    "title": "마블 라이벌즈",
@@ -1122,7 +1526,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5335510": {
    "title": "Moon Sweepers",
@@ -1133,7 +1541,11 @@
    "positive_pct": 82,
    "total_reviews": 21298,
    "total_positive": 17429,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5207980": {
    "title": "OUTLIER",
@@ -1144,7 +1556,11 @@
    "positive_pct": 94,
    "total_reviews": 207,
    "total_positive": 194,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "289070": {
    "title": "Sid Meier’s Civilization® VI",
@@ -1155,7 +1571,11 @@
    "positive_pct": 86,
    "total_reviews": 278966,
    "total_positive": 240810,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.3,
+   "us_count": 2472,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "835570": {
    "title": "컨커러스 블레이드",
@@ -1166,7 +1586,11 @@
    "positive_pct": 47,
    "total_reviews": 4135,
    "total_positive": 1961,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2074920": {
    "title": "퍼스트 디센던트",
@@ -1177,7 +1601,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "977950": {
    "title": "불과 얼음의 춤 (A Dance of Fire and Ice)",
@@ -1188,7 +1616,11 @@
    "positive_pct": 94,
    "total_reviews": 80833,
    "total_positive": 76208,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2183900": {
    "title": "Warhammer 40,000: Space Marine 2",
@@ -1199,7 +1631,11 @@
    "positive_pct": 85,
    "total_reviews": 180151,
    "total_positive": 152877,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "359550": {
    "title": "톰 클랜시의 레인보우식스 시즈",
@@ -1210,7 +1646,11 @@
    "positive_pct": 82,
    "total_reviews": 1262933,
    "total_positive": 1041743,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5458210": {
    "title": "How They Built the Pyramids",
@@ -1221,7 +1661,11 @@
    "positive_pct": 96,
    "total_reviews": 2446,
    "total_positive": 2342,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4225980": {
    "title": "하늘의 궤적 the 2nd",
@@ -1232,7 +1676,11 @@
    "positive_pct": 97,
    "total_reviews": 3698,
    "total_positive": 3593,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5228920": {
    "title": "Brick by Brick: Tidy Up the Small Town!",
@@ -1243,7 +1691,11 @@
    "positive_pct": 87,
    "total_reviews": 2547,
    "total_positive": 2226,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1665460": {
    "title": "eFootball™",
@@ -1254,7 +1706,11 @@
    "positive_pct": 31,
    "total_reviews": 1219,
    "total_positive": 373,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2050650": {
    "title": "BIOHAZARD RE:4",
@@ -1265,7 +1721,11 @@
    "positive_pct": 97,
    "total_reviews": 200747,
    "total_positive": 195539,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1477590": {
    "title": "EZ2ON REBOOT : R",
@@ -1276,7 +1736,11 @@
    "positive_pct": 91,
    "total_reviews": 6063,
    "total_positive": 5536,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "728880": {
    "title": "Overcooked! 2",
@@ -1287,7 +1751,11 @@
    "positive_pct": 91,
    "total_reviews": 63521,
    "total_positive": 57622,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "570": {
    "title": "Dota 2",
@@ -1298,7 +1766,11 @@
    "positive_pct": 85,
    "total_reviews": 14396,
    "total_positive": 12190,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "534380": {
    "title": "Dying Light 2 Stay Human: Reloaded Edition",
@@ -1309,7 +1781,11 @@
    "positive_pct": 79,
    "total_reviews": 170432,
    "total_positive": 134902,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2712460": {
    "title": "던전 슬래셔",
@@ -1320,7 +1796,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2161700": {
    "title": "페르소나3 리로드",
@@ -1331,7 +1811,11 @@
    "positive_pct": 95,
    "total_reviews": 47635,
    "total_positive": 45242,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "766570": {
    "title": "Russian Fishing 4",
@@ -1342,7 +1826,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4128400": {
    "title": "eBaseball™: PRO SPIRIT",
@@ -1353,18 +1841,26 @@
    "positive_pct": 88,
    "total_reviews": 1049,
    "total_positive": 924,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1326470": {
    "title": "Sons Of The Forest",
-   "mc": null,
-   "mc_url": null,
+   "mc": 86,
+   "mc_url": "https://www.metacritic.com/game/sons-of-the-forest/",
    "review_desc": "Very Positive",
    "review_ko": "매우 긍정",
    "positive_pct": 89,
    "total_reviews": 293474,
    "total_positive": 260201,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.2,
+   "us_count": 593,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "3768760": {
    "title": "007 퍼스트 라이트",
@@ -1375,7 +1871,11 @@
    "positive_pct": 90,
    "total_reviews": 44181,
    "total_positive": 39974,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3101040": {
    "title": "Magical Girl Witch Trials (魔法少女ノ魔女裁判)",
@@ -1386,7 +1886,11 @@
    "positive_pct": 97,
    "total_reviews": 31615,
    "total_positive": 30534,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2870790": {
    "title": "Dumpster Gang",
@@ -1397,7 +1901,11 @@
    "positive_pct": 96,
    "total_reviews": 2379,
    "total_positive": 2272,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1888930": {
    "title": "The Last of Us™ Part I",
@@ -1408,7 +1916,11 @@
    "positive_pct": 86,
    "total_reviews": 69888,
    "total_positive": 60029,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4019220": {
    "title": "Dressmaker",
@@ -1419,7 +1931,11 @@
    "positive_pct": 99,
    "total_reviews": 34251,
    "total_positive": 33902,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1030300": {
    "title": "Hollow Knight: Silksong",
@@ -1430,7 +1946,11 @@
    "positive_pct": 90,
    "total_reviews": 415490,
    "total_positive": 374045,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 8.9,
+   "us_count": 8623,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "582010": {
    "title": "Monster Hunter: World",
@@ -1441,7 +1961,11 @@
    "positive_pct": 89,
    "total_reviews": 321000,
    "total_positive": 286758,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.8,
+   "us_count": 2879,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "1966720": {
    "title": "Lethal Company",
@@ -1452,7 +1976,11 @@
    "positive_pct": 97,
    "total_reviews": 412814,
    "total_positive": 400323,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": 0,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": null
   },
   "1158310": {
    "title": "Crusader Kings III",
@@ -1463,7 +1991,11 @@
    "positive_pct": 86,
    "total_reviews": 100105,
    "total_positive": 86104,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "105600": {
    "title": "Terraria",
@@ -1474,7 +2006,11 @@
    "positive_pct": 98,
    "total_reviews": 1257640,
    "total_positive": 1226625,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3008130": {
    "title": "Dying Light: The Beast",
@@ -1485,7 +2021,11 @@
    "positive_pct": 87,
    "total_reviews": 63159,
    "total_positive": 54760,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "872410": {
    "title": "삼국지14",
@@ -1496,7 +2036,11 @@
    "positive_pct": 63,
    "total_reviews": 13346,
    "total_positive": 8417,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2661300": {
    "title": "Grounded 2",
@@ -1507,7 +2051,11 @@
    "positive_pct": 83,
    "total_reviews": 23506,
    "total_positive": 19523,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1687950": {
    "title": "페르소나 5 더 로열",
@@ -1518,7 +2066,11 @@
    "positive_pct": 96,
    "total_reviews": 96026,
    "total_positive": 92567,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2129530": {
    "title": "REANIMAL",
@@ -1529,7 +2081,11 @@
    "positive_pct": 81,
    "total_reviews": 15968,
    "total_positive": 12869,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "281990": {
    "title": "Stellaris",
@@ -1540,7 +2096,11 @@
    "positive_pct": 84,
    "total_reviews": 142556,
    "total_positive": 120152,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "252490": {
    "title": "Rust",
@@ -1551,7 +2111,11 @@
    "positive_pct": 87,
    "total_reviews": 1193934,
    "total_positive": 1037891,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 6.6,
+   "us_count": 984,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "2384580": {
    "title": "진・삼국무쌍: ORIGINS",
@@ -1562,7 +2126,11 @@
    "positive_pct": 92,
    "total_reviews": 20063,
    "total_positive": 18500,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2988580": {
    "title": "용과 같이0 맹세의 장소 Director's Cut",
@@ -1573,7 +2141,11 @@
    "positive_pct": 85,
    "total_reviews": 2507,
    "total_positive": 2124,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4126040": {
    "title": "애니모",
@@ -1584,7 +2156,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "526870": {
    "title": "Satisfactory",
@@ -1595,7 +2171,11 @@
    "positive_pct": 97,
    "total_reviews": 241278,
    "total_positive": 234901,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2537590": {
    "title": "Microsoft Flight Simulator 2024",
@@ -1606,7 +2186,11 @@
    "positive_pct": 62,
    "total_reviews": 23674,
    "total_positive": 14718,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1984270": {
    "title": "디지몬 스토리 타임 스트레인저",
@@ -1617,18 +2201,26 @@
    "positive_pct": 89,
    "total_reviews": 16396,
    "total_positive": 14668,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "250900": {
    "title": "The Binding of Isaac: Rebirth",
-   "mc": null,
-   "mc_url": null,
+   "mc": 88,
+   "mc_url": "https://www.metacritic.com/game/the-binding-of-isaac-rebirth/",
    "review_desc": "Overwhelmingly Positive",
    "review_ko": "압도적 긍정",
    "positive_pct": 96,
    "total_reviews": 435405,
    "total_positive": 420015,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 8.2,
+   "us_count": 1250,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "322330": {
    "title": "Don't Starve Together",
@@ -1639,7 +2231,11 @@
    "positive_pct": 95,
    "total_reviews": 384033,
    "total_positive": 364489,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.8,
+   "us_count": 681,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "1478500": {
    "title": "Big Walk",
@@ -1650,7 +2246,11 @@
    "positive_pct": 94,
    "total_reviews": 59592,
    "total_positive": 56037,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3020510": {
    "title": "Heroes' Vow: Three Kingdoms",
@@ -1661,7 +2261,11 @@
    "positive_pct": 88,
    "total_reviews": 8105,
    "total_positive": 7109,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1817190": {
    "title": "Marvel’s Spider-Man: Miles Morales",
@@ -1672,7 +2276,11 @@
    "positive_pct": 93,
    "total_reviews": 41076,
    "total_positive": 38321,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "881020": {
    "title": "Granblue Fantasy: Relink",
@@ -1683,7 +2291,11 @@
    "positive_pct": 90,
    "total_reviews": 41870,
    "total_positive": 37513,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1671210": {
    "title": "DELTARUNE",
@@ -1694,7 +2306,11 @@
    "positive_pct": 98,
    "total_reviews": 134627,
    "total_positive": 132039,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2456740": {
    "title": "inZOI (인조이)",
@@ -1705,7 +2321,11 @@
    "positive_pct": 78,
    "total_reviews": 31431,
    "total_positive": 24572,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "361420": {
    "title": "ASTRONEER",
@@ -1716,7 +2336,11 @@
    "positive_pct": 92,
    "total_reviews": 121729,
    "total_positive": 111754,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4508340": {
    "title": "이환",
@@ -1727,7 +2351,11 @@
    "positive_pct": 86,
    "total_reviews": 42,
    "total_positive": 36,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1407200": {
    "title": "World of Tanks",
@@ -1738,7 +2366,11 @@
    "positive_pct": 78,
    "total_reviews": 546,
    "total_positive": 425,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1446780": {
    "title": "MONSTER HUNTER RISE",
@@ -1749,7 +2381,11 @@
    "positive_pct": 85,
    "total_reviews": 82687,
    "total_positive": 69960,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "427520": {
    "title": "Factorio",
@@ -1760,7 +2396,11 @@
    "positive_pct": 98,
    "total_reviews": 195342,
    "total_positive": 190555,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2668510": {
    "title": "Red Dead Redemption",
@@ -1771,7 +2411,11 @@
    "positive_pct": 92,
    "total_reviews": 22605,
    "total_positive": 20894,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "219990": {
    "title": "Grim Dawn",
@@ -1782,7 +2426,11 @@
    "positive_pct": 93,
    "total_reviews": 95047,
    "total_positive": 88710,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2879840": {
    "title": "방 탈출 시뮬레이터2",
@@ -1793,7 +2441,11 @@
    "positive_pct": 92,
    "total_reviews": 4872,
    "total_positive": 4479,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2054970": {
    "title": "Dragon's Dogma 2",
@@ -1804,7 +2456,11 @@
    "positive_pct": 65,
    "total_reviews": 80175,
    "total_positive": 51783,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "477160": {
    "title": "Human Fall Flat",
@@ -1815,7 +2471,11 @@
    "positive_pct": 95,
    "total_reviews": 176858,
    "total_positive": 167292,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2536520": {
    "title": "디아블로 II 레저렉션 - 지옥불 에디션",
@@ -1826,7 +2486,11 @@
    "positive_pct": 87,
    "total_reviews": 7549,
    "total_positive": 6591,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2569510": {
    "title": "MLB 9이닝스 라이벌 26",
@@ -1837,7 +2501,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "251570": {
    "title": "7 Days to Die",
@@ -1848,7 +2516,11 @@
    "positive_pct": 87,
    "total_reviews": 277287,
    "total_positive": 241737,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1909950": {
    "title": "슈퍼로봇대전 Y",
@@ -1859,7 +2531,11 @@
    "positive_pct": 82,
    "total_reviews": 2235,
    "total_positive": 1836,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3892270": {
    "title": "Gamble With Your Friends",
@@ -1870,7 +2546,11 @@
    "positive_pct": 91,
    "total_reviews": 29818,
    "total_positive": 27259,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3280350": {
    "title": "DEATH STRANDING 2: ON THE BEACH",
@@ -1881,7 +2561,11 @@
    "positive_pct": 95,
    "total_reviews": 19298,
    "total_positive": 18350,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1962700": {
    "title": "서브노티카 2",
@@ -1892,7 +2576,11 @@
    "positive_pct": 92,
    "total_reviews": 134617,
    "total_positive": 123590,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3797790": {
    "title": "심연의 세공사",
@@ -1903,7 +2591,11 @@
    "positive_pct": 89,
    "total_reviews": 2145,
    "total_positive": 1914,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1285190": {
    "title": "보더랜드® 4",
@@ -1914,18 +2606,26 @@
    "positive_pct": 59,
    "total_reviews": 60436,
    "total_positive": 35711,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1808500": {
    "title": "ARC Raiders",
-   "mc": null,
-   "mc_url": null,
+   "mc": 86,
+   "mc_url": "https://www.metacritic.com/game/arc-raiders/",
    "review_desc": "Very Positive",
    "review_ko": "매우 긍정",
    "positive_pct": 82,
    "total_reviews": 315984,
    "total_positive": 258427,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 7.3,
+   "us_count": 2043,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "metacritic_page"
   },
   "1256670": {
    "title": "Library Of Ruina",
@@ -1936,7 +2636,11 @@
    "positive_pct": 95,
    "total_reviews": 42632,
    "total_positive": 40307,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "962130": {
    "title": "Grounded",
@@ -1947,7 +2651,11 @@
    "positive_pct": 91,
    "total_reviews": 77019,
    "total_positive": 69761,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2272360": {
    "title": "Warhammer 40,000: Dawn of War IV",
@@ -1958,7 +2666,11 @@
    "positive_pct": 76,
    "total_reviews": 15231,
    "total_positive": 11649,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "699130": {
    "title": "World War Z",
@@ -1969,7 +2681,11 @@
    "positive_pct": 83,
    "total_reviews": 26153,
    "total_positive": 21618,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "346110": {
    "title": "ARK: Survival Evolved",
@@ -1980,7 +2696,11 @@
    "positive_pct": 84,
    "total_reviews": 591744,
    "total_positive": 496540,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": 6.6,
+   "us_count": 1159,
+   "mc_checked_at": "2027-01-01",
+   "mc_source": "steam_api"
   },
   "529340": {
    "title": "Victoria 3",
@@ -1991,7 +2711,11 @@
    "positive_pct": 71,
    "total_reviews": 42445,
    "total_positive": 30051,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2916700": {
    "title": "진격의거인３",
@@ -2002,7 +2726,11 @@
    "positive_pct": 65,
    "total_reviews": 1825,
    "total_positive": 1187,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "3274580": {
    "title": "Anno 117: Pax Romana",
@@ -2013,7 +2741,11 @@
    "positive_pct": 70,
    "total_reviews": 13083,
    "total_positive": 9108,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "5044770": {
    "title": "데스게임 보고서",
@@ -2024,7 +2756,11 @@
    "positive_pct": 96,
    "total_reviews": 3189,
    "total_positive": 3066,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3375990": {
    "title": "PC방 시뮬레이터",
@@ -2035,7 +2771,11 @@
    "positive_pct": 93,
    "total_reviews": 372,
    "total_positive": 347,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2406770": {
    "title": "Bodycam",
@@ -2046,7 +2786,11 @@
    "positive_pct": 81,
    "total_reviews": 80894,
    "total_positive": 65558,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1859910": {
    "title": "활협전",
@@ -2057,7 +2801,11 @@
    "positive_pct": 79,
    "total_reviews": 35172,
    "total_positive": 27713,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4704690": {
    "title": "MECCHA CHAMELEON",
@@ -2068,7 +2816,11 @@
    "positive_pct": 89,
    "total_reviews": 104411,
    "total_positive": 93378,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1637320": {
    "title": "Dome Keeper 돔 키퍼",
@@ -2079,7 +2831,11 @@
    "positive_pct": 92,
    "total_reviews": 20333,
    "total_positive": 18780,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5427110": {
    "title": "Lost Bitcoin",
@@ -2090,7 +2846,11 @@
    "positive_pct": 88,
    "total_reviews": 2545,
    "total_positive": 2229,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1593500": {
    "title": "God of War",
@@ -2101,7 +2861,11 @@
    "positive_pct": 96,
    "total_reviews": 133407,
    "total_positive": 127976,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "1867240": {
    "title": "WARDOGS",
@@ -2112,7 +2876,11 @@
    "positive_pct": 71,
    "total_reviews": 193581,
    "total_positive": 137089,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1551360": {
    "title": "Forza Horizon 5",
@@ -2123,7 +2891,11 @@
    "positive_pct": 89,
    "total_reviews": 265817,
    "total_positive": 237795,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "5279840": {
    "title": "SCRAPSCRAP",
@@ -2134,7 +2906,11 @@
    "positive_pct": 98,
    "total_reviews": 9101,
    "total_positive": 8877,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2909400": {
    "title": "FINAL FANTASY VII REBIRTH",
@@ -2145,7 +2921,11 @@
    "positive_pct": 74,
    "total_reviews": 28704,
    "total_positive": 21324,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "1562700": {
    "title": "산나비",
@@ -2156,7 +2936,11 @@
    "positive_pct": 97,
    "total_reviews": 42686,
    "total_positive": 41514,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "4459590": {
    "title": "슬롯바운드 - Slotbound",
@@ -2167,7 +2951,11 @@
    "positive_pct": 82,
    "total_reviews": 3869,
    "total_positive": 3181,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "2638890": {
    "title": "귀무자 Way of the Sword",
@@ -2178,7 +2966,11 @@
    "positive_pct": 90,
    "total_reviews": 19364,
    "total_positive": 17491,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": "steam_api"
   },
   "2507950": {
    "title": "Delta Force",
@@ -2189,7 +2981,11 @@
    "positive_pct": null,
    "total_reviews": 0,
    "total_positive": 0,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   },
   "3564740": {
    "title": "연운",
@@ -2200,7 +2996,11 @@
    "positive_pct": 100,
    "total_reviews": 2,
    "total_positive": 2,
-   "checked_at": "2027-01-01"
+   "checked_at": "2027-01-01",
+   "us": null,
+   "us_count": null,
+   "mc_checked_at": null,
+   "mc_source": null
   }
  },
  "total_games": 200
