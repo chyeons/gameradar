@@ -1,0 +1,60 @@
+name: Steam Ratings Snapshot
+
+on:
+  schedule:
+    - cron: '20 21 * * *'
+    - cron: '20 9 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '이번 실행에서 새로 조회할 최대 게임 수'
+        required: false
+        default: '500'
+      refresh_days:
+        description: '이 일수 안에 확인한 게임은 건너뜀'
+        required: false
+        default: '7'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-ratings
+  cancel-in-progress: false
+
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch Steam ratings (incremental)
+        env:
+          TZ: Asia/Seoul
+          LIMIT: ${{ github.event.inputs.limit || '500' }}
+          REFRESH_DAYS: ${{ github.event.inputs.refresh_days || '7' }}
+        run: |
+          python3 scripts/fetch_ratings.py --limit "$LIMIT" --refresh-days "$REFRESH_DAYS" --delay 0.3
+      - name: Commit and push ratings.json
+        env:
+          TZ: Asia/Seoul
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ratings.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: Steam 평점 갱신 $(TZ=Asia/Seoul date +%F) $(TZ=Asia/Seoul date +%H:%M) KST"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin main; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
