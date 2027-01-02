@@ -1,6 +1,6 @@
 {
   "starts_from": "2027-01-01",
-  "updated_at": "2027-01-03T00:05:34+09:00",
+  "updated_at": "2027-01-03T00:24:30+09:00",
   "note": "2027-01-01(Asia/Seoul) 자정부터 자체 수집한 가격만 기록합니다. 과거 이력은 채우지 않습니다. 용량 절약을 위해 직전 기록과 price·discount가 달라진 날만 새 스냅샷을 추가합니다(첫 수집은 항상 추가).",
   "games": {
     "cat-factorio": [
@@ -152971,6 +152971,16 @@
         "store": "steam"
       }
     ],
+    "steam-4347010": [
+      {
+        "date": "2027-01-03",
+        "price": 5360,
+        "discount": 20,
+        "original_price": 6700,
+        "name": "Just One Bite",
+        "store": "steam"
+      }
+    ],
     "steam-434730": [
       {
         "date": "2027-01-01",
@@ -155271,6 +155281,16 @@
         "store": "steam"
       }
     ],
+    "steam-4546380": [
+      {
+        "date": "2027-01-03",
+        "price": 9850,
+        "discount": 27,
+        "original_price": 13500,
+        "name": "Zero Sum",
+        "store": "steam"
+      }
+    ],
     "steam-454650": [
       {
         "date": "2026-12-31",
@@ -155508,6 +155528,16 @@
         "discount": 75,
         "original_price": 6500,
         "name": "The Room Three",
+        "store": "steam"
+      }
+    ],
+    "steam-4568060": [
+      {
+        "date": "2027-01-03",
+        "price": 2180,
+        "discount": 60,
+        "original_price": 5450,
+        "name": "Click Build Repeat",
         "store": "steam"
       }
     ],
@@ -156041,6 +156071,16 @@
         "store": "steam"
       }
     ],
+    "steam-4615010": [
+      {
+        "date": "2027-01-03",
+        "price": 3270,
+        "discount": 40,
+        "original_price": 5450,
+        "name": "Kibble Cats",
+        "store": "steam"
+      }
+    ],
     "steam-4615780": [
       {
         "date": "2026-12-31",
@@ -156418,6 +156458,16 @@
         "discount": 20,
         "original_price": 4400,
         "name": "AMPANIC",
+        "store": "steam"
+      }
+    ],
+    "steam-4644290": [
+      {
+        "date": "2027-01-03",
+        "price": 7350,
+        "discount": 30,
+        "original_price": 10500,
+        "name": "春はあけぼの、我はバケモノ。 - Spring at Dawn, I Am a Monster.",
         "store": "steam"
       }
     ],
@@ -157641,6 +157691,16 @@
         "store": "steam"
       }
     ],
+    "steam-4755470": [
+      {
+        "date": "2027-01-03",
+        "price": 5320,
+        "discount": 30,
+        "original_price": 7600,
+        "name": "Pixel Kitten Desktop",
+        "store": "steam"
+      }
+    ],
     "steam-475550": [
       {
         "date": "2026-12-31",
@@ -158461,6 +158521,16 @@
         "store": "steam"
       }
     ],
+    "steam-4860730": [
+      {
+        "date": "2027-01-03",
+        "price": 6500,
+        "discount": 50,
+        "original_price": 13000,
+        "name": "Race Town: Kids and Toddlers Car Racing Game",
+        "store": "steam"
+      }
+    ],
     "steam-4860970": [
       {
         "date": "2026-12-31",
@@ -158771,6 +158841,16 @@
         "store": "steam"
       }
     ],
+    "steam-4888530": [
+      {
+        "date": "2027-01-03",
+        "price": 16800,
+        "discount": 20,
+        "original_price": 21000,
+        "name": "Airline Legacy",
+        "store": "steam"
+      }
+    ],
     "steam-488860": [
       {
         "date": "2026-12-31",
@@ -158908,6 +158988,16 @@
         "discount": 30,
         "original_price": 15480,
         "name": "Civitas: World Simulator",
+        "store": "steam"
+      }
+    ],
+    "steam-4907570": [
+      {
+        "date": "2027-01-03",
+        "price": 4480,
+        "discount": 20,
+        "original_price": 5600,
+        "name": "Pickup Point Simulator",
         "store": "steam"
       }
     ],
@@ -159831,6 +159921,16 @@
         "store": "steam"
       }
     ],
+    "steam-4963690": [
+      {
+        "date": "2027-01-03",
+        "price": 6500,
+        "discount": 50,
+        "original_price": 13000,
+        "name": "The Loomsong Chronicle Idle",
+        "store": "steam"
+      }
+    ],
     "steam-4964580": [
       {
         "date": "2026-12-31",
@@ -160511,6 +160611,16 @@
         "store": "steam"
       }
     ],
+    "steam-5027770": [
+      {
+        "date": "2027-01-03",
+        "price": 4360,
+        "discount": 20,
+        "original_price": 5450,
+        "name": "1.44MB RESCUE",
+        "store": "steam"
+      }
+    ],
     "steam-502800": [
       {
         "date": "2026-12-31",
@@ -160708,6 +160818,16 @@
         "discount": 50,
         "original_price": 4400,
         "name": "Pharmacy Simulator: Big Pharma",
+        "store": "steam"
+      }
+    ],
+    "steam-5041260": [
+      {
+        "date": "2027-01-03",
+        "price": 3830,
+        "discount": 14,
+        "original_price": 4450,
+        "name": "Ritual : House Sitting",
         "store": "steam"
       }
     ],
@@ -161811,6 +161931,16 @@
         "store": "steam"
       }
     ],
+    "steam-5145160": [
+      {
+        "date": "2027-01-03",
+        "price": 4200,
+        "discount": 25,
+        "original_price": 5600,
+        "name": "Set, Bounce, Cheese!",
+        "store": "steam"
+      }
+    ],
     "steam-5147000": [
       {
         "date": "2027-01-01",
@@ -162471,6 +162601,16 @@
         "store": "steam"
       }
     ],
+    "steam-5213290": [
+      {
+        "date": "2027-01-03",
+        "price": 7720,
+        "discount": 20,
+        "original_price": 9650,
+        "name": "SHADOW OF THE KINGDOM",
+        "store": "steam"
+      }
+    ],
     "steam-5215890": [
       {
         "date": "2027-01-01",
@@ -162508,6 +162648,16 @@
         "discount": 25,
         "original_price": 8400,
         "name": "Cozy Farm: Tidy Up!",
+        "store": "steam"
+      }
+    ],
+    "steam-5220240": [
+      {
+        "date": "2027-01-03",
+        "price": 7700,
+        "discount": 30,
+        "original_price": 11000,
+        "name": "Legacybound",
         "store": "steam"
       }
     ],
@@ -163398,6 +163548,16 @@
         "discount": 65,
         "original_price": 2300,
         "name": "Zup!",
+        "store": "steam"
+      }
+    ],
+    "steam-5333990": [
+      {
+        "date": "2027-01-03",
+        "price": 16800,
+        "discount": 20,
+        "original_price": 21000,
+        "name": "Habet",
         "store": "steam"
       }
     ],
@@ -164881,6 +165041,16 @@
         "store": "steam"
       }
     ],
+    "steam-5503640": [
+      {
+        "date": "2027-01-03",
+        "price": 3560,
+        "discount": 20,
+        "original_price": 4450,
+        "name": "Apartment 3502 | 3502号室",
+        "store": "steam"
+      }
+    ],
     "steam-5509420": [
       {
         "date": "2026-12-31",
@@ -165098,6 +165268,16 @@
         "discount": 25,
         "original_price": 11000,
         "name": "GET FIT - Women’s Fitness",
+        "store": "steam"
+      }
+    ],
+    "steam-5528770": [
+      {
+        "date": "2027-01-03",
+        "price": 8250,
+        "discount": 25,
+        "original_price": 11000,
+        "name": "GET FIT - Men's Fitness",
         "store": "steam"
       }
     ],
